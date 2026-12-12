@@ -1,0 +1,27 @@
+{
+	"name": "PCG.Grammar.Tests",
+	"rootNamespace": "PCG.Grammar.Tests",
+	"references": [
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG",
+		"PCG.Geometry",
+		"PCG.Geometry.Editor",
+		"PCG.Polygons",
+		"PCG.Editors",
+		"PCG.Grammar",
+		"PCG.Grammar.Editor",
+		"Unity.Mathematics",
+		"UniTask",
+		"PCG.Splines",
+		"PCG.Splines.Editor",
+		"Unity.Splines"
+	],
+	"includePlatforms": [
+		"Editor"
+	],
+	"autoReferenced": false,
+	"defineConstraints": [
+		"UNITY_INCLUDE_TESTS"
+	]
+}

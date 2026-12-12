@@ -1,0 +1,15 @@
+{
+	"name": "PCG.Geometry.Landscape.Editor",
+	"rootNamespace": "PCG.Geometry.Examples",
+	"references": [
+		"PCG",
+		"PCG.Editors",
+		"PCG.Geometry",
+		"PCG.Geometry.Editor",
+		"Unity.Mathematics",
+		"UniTask"
+	],
+	"includePlatforms": [
+		"Editor"
+	]
+}

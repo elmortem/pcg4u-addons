@@ -11,7 +11,7 @@ namespace PCG.Polygons
 {
 	public sealed class RegionsToGraphNodeExecutor : PcgAsyncPreviewNodeExecutor<RegionsToGraphNode>
 	{
-		public PcgOutput<Graph> Graph;
+		public new PcgOutput<Graph> Graph;
 
 		public override bool IsEmpty => Graph.Value == null || Graph.Value.Edges.Count == 0;
 

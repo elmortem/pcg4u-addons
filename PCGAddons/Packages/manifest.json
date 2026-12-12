@@ -51,6 +51,9 @@
     "com.unity.modules.xr": "1.0.0"
   },
   "testables": [
+    "com.elmortem.pcg.geometry",
+    "com.elmortem.pcg.terrain",
+    "com.elmortem.pcg.grammar",
     "com.elmortem.pcg.polygons",
     "com.elmortem.pcg.octree"
   ]

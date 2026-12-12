@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd72d77b2ae121479e557fb47816db8, type: 3}
+  m_Name: Pine Inlet
+  m_EditorClassIdentifier: 
+  Lighting: {fileID: 5397816386890154721, guid: aa08d818d08b1a548a8ee8b251149d1e, type: 3}
+  Layout: {fileID: 11400000, guid: 56412a05e4ff7154d82adba587039812, type: 2}
+  Models:
+  - {fileID: 11400000, guid: 818c581ee80007842a0b2617f5ce6982, type: 2}
+  - {fileID: 11400000, guid: 38aabab6bae65104f95ad48cdc1deb69, type: 2}
+  - {fileID: 11400000, guid: 0ad37332522401945804c7737848bd2b, type: 2}
+  - {fileID: 11400000, guid: ad44f08c82860d8438f8cda3f2f19a69, type: 2}
+  - {fileID: 11400000, guid: 56412a05e4ff7154d82adba587039812, type: 2}
+  - {fileID: 11400000, guid: 90101efb5fb01d24291a8c59d0ad955f, type: 2}
+  - {fileID: 11400000, guid: 3817b5b2b4986bd46b344a772caa3e66, type: 2}
+  - {fileID: 11400000, guid: f3c76aada5a83ea45ae2980aa6f95346, type: 2}
+  - {fileID: 11400000, guid: e3491f250fb4a9f4898c0a0521b3d5cd, type: 2}
+  - {fileID: 11400000, guid: 4ca1411b960f598408ba63a1ee01ba5b, type: 2}
+  - {fileID: 11400000, guid: b9c989f366a32ef4aa337a67b4c027c3, type: 2}
+  - {fileID: 11400000, guid: 7e63b8683d2201545ada29b2d1c13e98, type: 2}
+  - {fileID: 11400000, guid: 91fe45df57ed1d349882c2c4c7488d4f, type: 2}
+  - {fileID: 11400000, guid: 33aaf758d493e7546928654e65fc5dfd, type: 2}
+  Layer: 29

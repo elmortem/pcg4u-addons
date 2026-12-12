@@ -1,0 +1,479 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -524942693, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: FacetedColumn
+  m_EditorClassIdentifier:
+  GraphData:
+    Nodes:
+    - rid: 100001
+    - rid: 100002
+    - rid: 100003
+    - rid: 100004
+    - rid: 100005
+    - rid: 100006
+    - rid: 100007
+    - rid: 100008
+    - rid: 100010
+    - rid: 100011
+    - rid: 100012
+    - rid: 100013
+    - rid: 100014
+    - rid: 100015
+    - rid: 100016
+    - rid: 100017
+    - rid: 100018
+    - rid: 100020
+    - rid: 100021
+    - rid: 100022
+    Edges:
+    - FromNodeId: 1
+      FromPort: Value
+      ToNodeId: 10
+      ToPort: Scale
+    - FromNodeId: 10
+      FromPort: Profile
+      ToNodeId: 11
+      ToPort: Source
+    - FromNodeId: 2
+      FromPort: Value
+      ToNodeId: 11
+      ToPort: Station
+    - FromNodeId: 3
+      FromPort: Value
+      ToNodeId: 11
+      ToPort: Scale
+    - FromNodeId: 10
+      FromPort: Section
+      ToNodeId: 12
+      ToPort: Sections
+    - FromNodeId: 11
+      FromPort: Section
+      ToNodeId: 12
+      ToPort: Sections
+    - FromNodeId: 12
+      FromPort: Geometry
+      ToNodeId: 13
+      ToPort: Source
+    - FromNodeId: 13
+      FromPort: Geometry
+      ToNodeId: 14
+      ToPort: Source
+    - FromNodeId: 14
+      FromPort: Geometry
+      ToNodeId: 15
+      ToPort: Source
+    - FromNodeId: 4
+      FromPort: Value
+      ToNodeId: 15
+      ToPort: Seed
+    - FromNodeId: 5
+      FromPort: Value
+      ToNodeId: 15
+      ToPort: TargetArea
+    - FromNodeId: 6
+      FromPort: Value
+      ToNodeId: 15
+      ToPort: Gap
+    - FromNodeId: 13
+      FromPort: Geometry
+      ToNodeId: 16
+      ToPort: Sources
+    - FromNodeId: 15
+      FromPort: Geometry
+      ToNodeId: 16
+      ToPort: Sources
+    - FromNodeId: 16
+      FromPort: Geometry
+      ToNodeId: 17
+      ToPort: Source
+    - FromNodeId: 17
+      FromPort: Geometry
+      ToNodeId: 18
+      ToPort: Geometry
+    - FromNodeId: 7
+      FromPort: Value
+      ToNodeId: 18
+      ToPort: Material
+    - FromNodeId: 8
+      FromPort: Value
+      ToNodeId: 18
+      ToPort: PanelTopMaterial
+    - FromNodeId: 17
+      FromPort: Geometry
+      ToNodeId: 20
+      ToPort: Value
+    - FromNodeId: 18
+      FromPort: Results
+      ToNodeId: 21
+      ToPort: Value
+    - FromNodeId: 15
+      FromPort: Centers
+      ToNodeId: 22
+      ToPort: Value
+    NextNodeId: 23
+    Variables:
+    - Id: Footprint
+      Name: Base width and depth
+      Default:
+        rid: 101001
+    - Id: Height
+      Name: Column height
+      Default:
+        rid: 101002
+    - Id: Taper
+      Name: Top scale
+      Default:
+        rid: 101003
+    - Id: Pattern
+      Name: Panel seed
+      Default:
+        rid: 101004
+    - Id: Area
+      Name: Target panel area
+      Default:
+        rid: 101005
+    - Id: Gap
+      Name: Panel gap
+      Default:
+        rid: 101006
+    - Id: Base
+      Name: Base material
+      Default:
+        rid: 101007
+    - Id: Cladding
+      Name: Panel finish
+      Default:
+        rid: 101008
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.1
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+  ContentVersion: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 100001
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: -1070, y: 15}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Footprint
+    - rid: 101001
+      type: {class: Vector2Value, ns: PCG.Values, asm: PCG}
+      data:
+        Value: {x: 0.85, y: 0.85}
+    - rid: 100002
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 2
+        NodePosition: {x: -735, y: 395}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Height
+    - rid: 101002
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 3.6
+    - rid: 100003
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 3
+        NodePosition: {x: -735, y: 540}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Taper
+    - rid: 101003
+      type: {class: Vector2Value, ns: PCG.Values, asm: PCG}
+      data:
+        Value: {x: 0.78, y: 0.78}
+    - rid: 100004
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: 610, y: -60}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Pattern
+    - rid: 101004
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 71
+    - rid: 100005
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 5
+        NodePosition: {x: 610, y: 490}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Area
+    - rid: 101005
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.22
+    - rid: 100006
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: 610, y: 635}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Gap
+    - rid: 101006
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.016
+    - rid: 100007
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 7
+        NodePosition: {x: 1620, y: 405}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Base
+    - rid: 101007
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: d1732ea60ade59746933073a2792f649, type: 2}
+    - rid: 100008
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 8
+        NodePosition: {x: 1620, y: 550}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Cladding
+    - rid: 101008
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: 498f480ca1d895f4b8f7e66f420dcfa5, type: 2}
+    - rid: 100010
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 10
+        NodePosition: {x: -735, y: -120}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Cut the base corners
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.5, y: -0.5}
+        - {x: 0.5, y: -0.5}
+        - {x: 0.5, y: 0.5}
+        - {x: -0.5, y: 0.5}
+        Closed: 1
+        Scale: {x: 0.85, y: 0.85}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        Station: 0
+        CornerCut: 0.14
+        CornerSteps: 1
+    - rid: 100011
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 11
+        NodePosition: {x: -415, y: 245}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Taper the upper section
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline: []
+        Closed: 1
+        Scale: {x: 0.78, y: 0.78}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        Station: 3.6
+        CornerCut: 0
+        CornerSteps: 1
+    - rid: 100012
+      type: {class: LoftSectionsNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 12
+        NodePosition: {x: -75, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Join the two sections
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Caps: 1
+    - rid: 100013
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 13
+        NodePosition: {x: 255, y: -55}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Turn Z into vertical Y
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: -90, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 100014
+      type: {class: SelectGeometryFacesNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 14
+        NodePosition: {x: 610, y: 135}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Isolate side walls
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Surface: 0
+        Direction: {x: 0, y: 1, z: 0}
+        MaxAngle: 180
+        MinArea: 0
+    - rid: 100015
+      type: {class: PanelizeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 15
+        NodePosition: {x: 950, y: 160}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Divide and raise panels
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Seed: 71
+        TargetArea: 0.22
+        MaxDepth: 6
+        Gap: 0.016
+        Height: 0.028
+        Variation: 0.35
+        Taper: 0.04
+    - rid: 100016
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 16
+        NodePosition: {x: 1295, y: -35}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Keep the supporting surface
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 100017
+      type: {class: MapGeometryUvNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 17
+        NodePosition: {x: 1620, y: -60}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Map cladding and core
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Mode: 4
+        Origin: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+    - rid: 100018
+      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 18
+        NodePosition: {x: 1960, y: 65}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Package the column
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        DataOnly: 1
+        Name: Faceted Column
+        Collider: 0
+    - rid: 100020
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 20
+        NodePosition: {x: 2305, y: -135}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        Name: Geometry
+        Value:
+          rid: 101020
+    - rid: 101020
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG.Geometry
+        TypeName: PCG.Geometry.GeometryMesh
+    - rid: 100021
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 21
+        NodePosition: {x: 2305, y: 70}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        Name: Model
+        Value:
+          rid: 101021
+    - rid: 101021
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []
+    - rid: 100022
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 22
+        NodePosition: {x: 1300, y: 410}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        Name: Panel anchors
+        Value:
+          rid: 101022
+    - rid: 101022
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud

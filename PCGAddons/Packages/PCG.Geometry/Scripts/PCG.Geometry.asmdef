@@ -1,0 +1,5 @@
+{
+	"name": "PCG.Geometry",
+	"rootNamespace": "PCG.Geometry",
+	"references": ["PCG", "PCG.Sweep", "Unity.Mathematics", "UniTask"]
+}

@@ -1,0 +1,68 @@
+# PCG Geometry
+
+Use the Geometry category in a PCG4U graph. The package uses the profile type from PCG Sweep. Install PCG Polygons 0.0.7 for the editor operations.
+
+## Make a section and a solid
+
+1. Add **Geometry Section**. Set the points of **Outline** in tracing order. Omit the closing point. You can connect a Sweep **Profile** to **Source** to replace the outline.
+2. Set **Scale**, **Rotation** in degrees and **Offset** in the XY plane. **Corner Cut** measures distance along each incident edge. Keep it below half the shortest edge. Use one **Corner Step** for a straight cut. Use more steps to round the cut.
+3. Connect **Profile** to **Extrude Profile**. Set **Depth** along Z. Zero **Thickness** gives a solid. A positive value makes a through hole. **Caps** closes the end planes or the annular rims. The bevel must fit in half the depth and half the wall thickness. A bevel or inset that collapses an edge produces an error.
+4. For a loft, connect two or more **Section** outputs to **Loft Sections**. Give each section a distinct **Station** along Z. Use open outlines for sheets or closed outlines for tubes and solids. Put the first point of each outline on the same side to align the seam. If point counts match, the node joins points by index. If counts differ, it matches distances around the perimeter.
+5. For a surface of revolution, connect **Profile** to **Revolve Profile**. X is the radius. Y is the height. **Radius Offset** shifts all radii. Only the two ends of an open path can touch the axis. To form an open container with a bottom, trace the outside from the axis to the lip. Continue down the inside and end on the axis above the first point. Use at least three angular segments.
+
+Each profile supports up to 4096 points. Keep consecutive points at least 0.0001 units apart for the Sweep profile output. Use simple outlines without crossings. A mesh supports up to two million vertices and two million triangles. The outline checks apply to each section. They do not detect all intersections between lofted sections.
+
+## Make openings and inserts
+
+1. Use **Geometry Section** for a closed outer contour. For an 8 by 6 rectangle, keep the default outline and set **Scale** to (8, 6).
+2. Add **Arc Profile**. Set **Center** to (−2, 0), **Radii** to (1, 1), **Sweep** to 180 and **Extension** to (0, −1). Enable **Closed**. The two straight ends now extend below the arc. Add another arc at (2, 0).
+3. Connect the outer **Profile** to **Cut Profile → Profile**. Connect both arc profiles to **Cutters**. Set **Depth** to 0.2. The solid extends from −0.1 to +0.1 along Z.
+4. Use **Geometry** for the solid around the openings. Use **Removed** for the inserts. Scale or move the inserts with **Transform Geometry**. Send them to a separate **Geometry Output** for a different material.
+
+**Arc Profile** measures angles from positive X. A negative sweep traces clockwise. A full turn of ±360 degrees always closes the ellipse. Set **Extension** to zero for a full turn. Use three or more segments for an ellipse. A partial arc can stay open. Connect its **Section** port to **Loft Sections** to span several stations.
+
+**Cut Profile** combines overlapping cutters. A cutter can cross the outer boundary and divide the result into islands. A hole has interior side faces. A notch on the outer boundary has exterior side faces. A zero depth produces a single sheet facing positive Z. Use at most 4096 points across all inputs. The cut uses a grid of 0.00001 units in XY. Keep separate boundaries apart. A single point of contact can prevent a valid solid. Use this operation on planar contours before extrusion.
+
+## Carry a profile along a point path
+
+1. Connect **Profile** to **Sweep Point Path**. A closed profile forms a tube. An open profile forms a sheet. A horizontal profile from left to right gives a sheet facing the local up direction.
+2. Connect an ordered point cloud to **Path**. The node connects consecutive entries. Use separate sweeps for independent paths. Use at least two points. For a loop, enable **Close Path**, supply at least three points and omit the repeated endpoint.
+3. Set **Up** across the first tangent to orient the profile Y axis. **Roll** rotates the starting frame in degrees. **Twist** adds rotation over the length of the path. Use whole turns on a loop. The node spreads the correction at the seam over the path length. Keep the rotation per segment below half a turn.
+4. Keep **Miter** on to maintain the width at a corner. Turn it off for an unscaled section on the angle bisector. Enable **Point Scale** to multiply the point scale by the X and Y components of Scale3. Keep both factors positive. **Cap Ends** applies only to a closed profile on an open path.
+5. Connect **Geometry** to other mesh operations. U measures distance along the original profile. V measures distance along the path. The integer face attributes `pathSegment` and `profileEdge` start at zero. Caps use −1 in both columns.
+
+Remove repeated points, reversals and crossings on the path. If a section folds back across a segment, reduce the profile size or increase the bend radius. Inspect the result where distant parts of the path come close. The node does not test all intersections between the swept faces.
+
+## Edit surfaces
+
+- **Transform Geometry** applies scale, Euler rotation and translation around a pivot. It reverses the winding after a reflection. **Merge Geometry** appends the connected meshes and preserves UV seams and face attributes. Overlapping shells stay separate.
+- **Subdivide Geometry** inserts edge midpoints. Each level multiplies the triangle count by four. Use it before **Deform Geometry** for curved shapes.
+- **Split Geometry** cuts each triangle on the plane through **Origin** with the specified **Normal**. **Geometry** contains the positive side and any coplanar faces. **Remainder** contains the negative side. The cut stays open. Both sides keep the face attributes. The node interpolates UVs separately across each texture seam.
+- **Deform Geometry** measures the span along **Axis**. **Pivot** locates the axis. **End Scale** must be positive. **Twist** and **Bend** use degrees. **End Offset** shears the moving end across the axis. Set **Bend Direction** perpendicular to the axis. Reduce the bend if the mesh crosses the center of curvature.
+- **Conform Geometry** projects the plane through **Origin** onto **Target**. Point **Axis** out of the support surface. The node uses the outermost intersection along that axis. Reverse the axis to use the opposite layer. **Source** keeps its thickness along the axis. For a detail of depth 0.2 centered on Z, set **Axis** to (0, 0, 1) and **Origin** to (0, 0, −0.1) to place the back on the support. **Offset** adds clearance. **Strength** blends the displacement from zero to one. A missed vertex gives an error unless **Keep Outside** is on. Subdivide first to follow curves. The operation samples vertices and can span gaps between them.
+- **Map Geometry UV** transforms existing UVs or projects XY, XZ, YZ, box or cylinder coordinates. The cylinder axis is Y. One turn covers one U unit. Faces perpendicular to the axis use XZ coordinates. Set **Origin** in mesh coordinates. UV scale applies before rotation and translation.
+- **Select Geometry Faces** tests the integer **Surface** attribute, maximum angle to **Direction** and minimum triangle area. Set **Surface** to −1 for all faces. Use 0 for sides, 1 for caps, 2 for interior walls, 3 for bevels, 4 for panel tops and 5 for panel edges. Set **Max Angle** to 180 to ignore direction. **Remainder** contains the other faces.
+- **Panelize Geometry** groups connected coplanar triangles. It partitions convex patches along the longer dimension. A concave patch or a patch with a hole uses its original triangles to keep gaps open. Set **Max Depth** between 0 and 20, **Target Area** and **Height** above zero, and **Gap** at or above zero. **Variation** and **Taper** range from zero to less than one. Cells that disappear after the inset produce no panel. Merge the panel output with its base. The panels have open backs. Use **Centers** to place details. Each point has a normal, panelId, sourceFace and panelArea.
+- **Attach Geometry** copies **Source** to each point in **Points**. Local Y follows the normal. The point angle turns the mesh around that normal. The uniform scale multiplies the optional Scale3 attribute. The node places **Pivot** on each point. Use **Panelize Geometry → Centers** and set **Point ID** to `panelId` to keep the panel link on each triangle. A blank **Point ID** uses the point index. Use a new **Face ID** name or leave it blank to omit the link. The output contains all copies as one mesh. The vertex and triangle limits apply to the full result.
+
+## Lay out regular panels
+
+1. For a flat **Cut Profile** sheet, connect **Geometry** directly to **Panel Grid → Source**. For a solid, use **Select Geometry Faces** first. Choose **Surface** 1, **Direction** (0, 0, 1) and **Max Angle** 1 to select the front cap.
+2. Set **Right** along the rows. **Cell Size** includes the gaps. Set **Grid Origin** to the lower left corner of cell (0, 0) in the two plane axes. **Row Shift** moves odd rows along **Right**. Use 0.5 for half a cell.
+3. Set **Height** above zero. Use a **Gap** from zero to less than the smaller cell dimension. The node cuts each cell at the outer boundary and at each opening. A cell can contain a hole. A cell with two separate pieces gives two panels.
+4. Connect **Centers** to **Attach Geometry**. Local X follows the row. Local Y follows the normal. Each point lies on the top face. If the area centroid falls outside the material, the point moves to the center of the largest top triangle.
+5. Merge the panels with the base and the attachments. For a curved support, subdivide this assembly and use **Conform Geometry**.
+
+The face and point attributes `panelRow` and `panelColumn` identify the cell. They can be negative. The integer `panelId` identifies a piece within this output. The point attribute `panelArea` gives its top area. Keep at most 65536 coplanar input triangles and 100000 candidate cells. Use a common face direction. The plane coordinates use the same precision as **Cut Profile**.
+
+## Deliver the mesh
+
+To assign one material to a complete part, connect that part to **Set Geometry Surface → Source**. Choose an unused **Surface** category. For example, select **Bevel** and assign the part material to **Bevel Material** on **Geometry Output**. Use **Side** for the base material. The node copies the mesh and replaces the surface category on every triangle. It keeps UVs and all other face attributes.
+
+For a group of parts, use **Merge Geometry** before **Set Geometry Surface**. Merge its result with the rest of the model after the assignment. All faces with the same category share a material slot. If you need the original categories for a face selection, perform that selection before the assignment.
+
+Connect one or more meshes to **Geometry Output**. Set **Material** and optional surface overrides. A core with mesh sections uses a submesh per distinct material. Older cores return one mesh instance per material. Enable **Collider** to use the render geometry for collisions.
+
+Enable **Data Only** in a model subgraph. The **Results** port still supplies the mesh instances. Generation clears objects owned by this output. Other outputs keep their objects. Disable **Data Only** to create scene objects through the host.
+
+The intermediate nodes draw wire previews and keep the geometry in memory. The two-output nodes let you switch between their previews.

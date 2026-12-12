@@ -1,0 +1,23 @@
+{
+	"name": "PCG.Grammar.Editor",
+	"rootNamespace": "PCG.Grammar.Editors",
+	"references": [
+		"PCG",
+		"PCG.Geometry",
+		"PCG.Polygons",
+		"PCG.Polygons.Editor",
+		"PCG.Editors",
+		"PCG.Gizmos.Editor",
+		"PCG.Grammar",
+		"Unity.Mathematics",
+		"UniTask",
+		"PCG.Splines",
+		"PCG.Splines.Editor",
+		"Unity.Splines"
+	],
+	"includePlatforms": [
+		"Editor"
+	],
+	"autoReferenced": true,
+	"defineConstraints": []
+}

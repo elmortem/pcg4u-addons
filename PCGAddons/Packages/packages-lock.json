@@ -48,6 +48,29 @@
         "com.unity.mathematics": "1.2.6"
       }
     },
+    "com.elmortem.pcg.geometry": {
+      "version": "file:PCG.Geometry",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.mathematics": "1.2.6",
+        "com.elmortem.pcg.polygons": "0.1.0",
+        "com.elmortem.pcg.splines": "0.1.0",
+        "com.elmortem.pcg.sweep": "0.1.0"
+      }
+    },
+    "com.elmortem.pcg.grammar": {
+      "version": "file:PCG.Grammar",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.elmortem.pcg.geometry": "0.1.0",
+        "com.elmortem.pcg.polygons": "0.1.0",
+        "com.unity.mathematics": "1.2.6",
+        "com.unity.splines": "2.8.2",
+        "com.elmortem.pcg.splines": "0.1.0"
+      }
+    },
     "com.elmortem.pcg.mazes": {
       "version": "file:PCG.Mazes",
       "depth": 0,
@@ -55,7 +78,7 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.0.8"
+        "com.elmortem.pcg.splines": "0.1.0"
       }
     },
     "com.elmortem.pcg.mcp": {
@@ -83,8 +106,8 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.0.8",
-        "com.elmortem.pcg.mazes": "0.0.4"
+        "com.elmortem.pcg.splines": "0.1.0",
+        "com.elmortem.pcg.mazes": "0.1.0"
       }
     },
     "com.elmortem.pcg.splines": {
@@ -104,7 +127,7 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.unity.2d.spriteshape": "9.1.0",
-        "com.elmortem.pcg.splines": "0.0.8"
+        "com.elmortem.pcg.splines": "0.1.0"
       }
     },
     "com.elmortem.pcg.sweep": {
@@ -114,8 +137,21 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.0.8",
-        "com.elmortem.pcg.polygons": "0.0.7"
+        "com.elmortem.pcg.splines": "0.1.0",
+        "com.elmortem.pcg.polygons": "0.1.0"
+      }
+    },
+    "com.elmortem.pcg.terrain": {
+      "version": "file:PCG.Terrain",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.elmortem.pcg.splines": "0.1.0",
+        "com.unity.splines": "2.8.2",
+        "com.unity.mathematics": "1.2.6",
+        "com.unity.burst": "1.8.21",
+        "com.unity.collections": "2.5.1",
+        "com.unity.modules.terrain": "1.0.0"
       }
     },
     "com.unity.2d.common": {

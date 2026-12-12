@@ -1,0 +1,15 @@
+{
+	"name": "PCG.Grammar",
+	"rootNamespace": "PCG.Grammar",
+	"references": [
+		"PCG",
+		"PCG.Geometry",
+		"PCG.Polygons",
+		"Unity.Mathematics",
+		"PCG.Splines",
+		"Unity.Splines"
+	],
+	"includePlatforms": [],
+	"autoReferenced": true,
+	"defineConstraints": []
+}

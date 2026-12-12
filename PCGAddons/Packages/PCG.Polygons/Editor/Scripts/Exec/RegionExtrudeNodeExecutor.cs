@@ -84,7 +84,7 @@ namespace PCG.Polygons
 
 			Results.Value = meshes;
 			var container = InstanceMakerContainer;
-			if (container != null && (PcgComputeSystem.IsGenerating || IsPreviewLocal || IsPreviewGlobal))
+			if (container != null && (PcgGenerationScope.IsGeneratingFor(this) || IsPreviewLocal || IsPreviewGlobal))
 			{
 				await ClearInstancesAsync(ct);
 				container.Begin();

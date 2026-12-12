@@ -1,0 +1,296 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -524942693, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: HollowVessel
+  m_EditorClassIdentifier:
+  GraphData:
+    Nodes:
+    - rid: 100001
+    - rid: 100002
+    - rid: 100003
+    - rid: 100004
+    - rid: 100005
+    - rid: 100010
+    - rid: 100011
+    - rid: 100012
+    - rid: 100013
+    - rid: 100020
+    - rid: 100021
+    Edges:
+    - FromNodeId: 1
+      FromPort: Value
+      ToNodeId: 10
+      ToPort: Scale
+    - FromNodeId: 2
+      FromPort: Value
+      ToNodeId: 10
+      ToPort: CornerCut
+    - FromNodeId: 3
+      FromPort: Value
+      ToNodeId: 10
+      ToPort: CornerSteps
+    - FromNodeId: 4
+      FromPort: Value
+      ToNodeId: 11
+      ToPort: Segments
+    - FromNodeId: 10
+      FromPort: Profile
+      ToNodeId: 11
+      ToPort: Profile
+    - FromNodeId: 11
+      FromPort: Geometry
+      ToNodeId: 12
+      ToPort: Source
+    - FromNodeId: 12
+      FromPort: Geometry
+      ToNodeId: 13
+      ToPort: Geometry
+    - FromNodeId: 5
+      FromPort: Value
+      ToNodeId: 13
+      ToPort: Material
+    - FromNodeId: 12
+      FromPort: Geometry
+      ToNodeId: 20
+      ToPort: Value
+    - FromNodeId: 13
+      FromPort: Results
+      ToNodeId: 21
+      ToPort: Value
+    NextNodeId: 22
+    Variables:
+    - Id: Scale
+      Name: Radius and height scale
+      Default:
+        rid: 101001
+    - Id: LipCut
+      Name: Edge rounding distance
+      Default:
+        rid: 101002
+    - Id: Rounding
+      Name: Edge rounding steps
+      Default:
+        rid: 101003
+    - Id: Segments
+      Name: Radial segments
+      Default:
+        rid: 101004
+    - Id: Glaze
+      Name: Glaze
+      Default:
+        rid: 101005
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.1
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+  ContentVersion: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 100001
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: -790, y: -30}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Scale
+    - rid: 101001
+      type: {class: Vector2Value, ns: PCG.Values, asm: PCG}
+      data:
+        Value: {x: 1, y: 1}
+    - rid: 100002
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 2
+        NodePosition: {x: -790, y: 115}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: LipCut
+    - rid: 101002
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.007
+    - rid: 100003
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 3
+        NodePosition: {x: -790, y: 265}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Rounding
+    - rid: 101003
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 3
+    - rid: 100004
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: -415, y: -200}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Segments
+    - rid: 101004
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 48
+    - rid: 100005
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 5
+        NodePosition: {x: 240, y: 325}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        VariableId: Glaze
+    - rid: 101005
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: a35a69bc99dfa0e4393960086876d4f7, type: 2}
+    - rid: 100010
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 10
+        NodePosition: {x: -415, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Outer wall, lip and interior
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0, y: 0}
+        - {x: 0.28, y: 0}
+        - {x: 0.3, y: 0.025}
+        - {x: 0.3, y: 0.065}
+        - {x: 0.26, y: 0.085}
+        - {x: 0.26, y: 0.12}
+        - {x: 0.34, y: 0.21}
+        - {x: 0.43, y: 0.38}
+        - {x: 0.46, y: 0.56}
+        - {x: 0.45, y: 0.72}
+        - {x: 0.4, y: 0.81}
+        - {x: 0.24, y: 0.92}
+        - {x: 0.2, y: 0.99}
+        - {x: 0.2, y: 1.07}
+        - {x: 0.24, y: 1.1}
+        - {x: 0.24, y: 1.14}
+        - {x: 0.17, y: 1.14}
+        - {x: 0.16, y: 1.11}
+        - {x: 0.16, y: 0.98}
+        - {x: 0.21, y: 0.89}
+        - {x: 0.37, y: 0.78}
+        - {x: 0.41, y: 0.7}
+        - {x: 0.42, y: 0.56}
+        - {x: 0.39, y: 0.4}
+        - {x: 0.3, y: 0.235}
+        - {x: 0.23, y: 0.16}
+        - {x: 0, y: 0.16}
+        Closed: 0
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        Station: 0
+        CornerCut: 0.007
+        CornerSteps: 3
+    - rid: 100011
+      type: {class: RevolveProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 11
+        NodePosition: {x: -75, y: -20}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Turn the meridian
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        RadiusOffset: 0
+        Segments: 48
+        Caps: 1
+    - rid: 100012
+      type: {class: MapGeometryUvNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 12
+        NodePosition: {x: 240, y: -35}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Wrap around Y
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Mode: 5
+        Origin: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+    - rid: 100013
+      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 13
+        NodePosition: {x: 610, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Package the vessel
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        DataOnly: 1
+        Name: Hollow Vessel
+        Collider: 0
+    - rid: 100020
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 20
+        NodePosition: {x: 970, y: -165}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        Name: Geometry
+        Value:
+          rid: 101020
+    - rid: 101020
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG.Geometry
+        TypeName: PCG.Geometry.GeometryMesh
+    - rid: 100021
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 21
+        NodePosition: {x: 970, y: 90}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle:
+        Name: Model
+        Value:
+          rid: 101021
+    - rid: 101021
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []

@@ -1,0 +1,5 @@
+{
+	"name": "PCG.Terrain",
+	"rootNamespace": "PCG.Terrain",
+	"references": ["PCG", "PCG.Splines", "Unity.Mathematics"]
+}

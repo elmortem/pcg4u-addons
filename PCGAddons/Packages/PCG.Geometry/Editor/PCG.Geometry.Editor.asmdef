@@ -1,0 +1,6 @@
+{
+	"name": "PCG.Geometry.Editor",
+	"rootNamespace": "PCG.Geometry",
+	"references": ["PCG", "PCG.Editors", "PCG.Gizmos.Editor", "PCG.Geometry", "PCG.Polygons", "PCG.Splines.Editor", "PCG.Sweep", "Unity.Mathematics", "UniTask"],
+	"includePlatforms": ["Editor"]
+}

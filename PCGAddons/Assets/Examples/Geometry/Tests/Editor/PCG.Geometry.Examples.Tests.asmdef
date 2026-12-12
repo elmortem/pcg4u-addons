@@ -1,0 +1,12 @@
+{
+	"name": "PCG.Geometry.Examples.Tests",
+	"rootNamespace": "PCG.Geometry.Examples.Tests",
+	"references": [
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG", "PCG.Editors", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Sweep", "Unity.Mathematics", "UniTask"
+	],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -1,0 +1,228 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using PCG.Exec;
+using PCG.GraphModel;
+using PCG.Points;
+using PCG.Splines;
+using PCG.Splines.Utilities;
+using PCG.Utilities;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Splines;
+using Object = UnityEngine.Object;
+
+namespace PCG.Terrain
+{
+	public abstract class TerrainLayerExecutor<T> : PcgAsyncPreviewNodeExecutor<T>, INodeInfo where T : TerrainLayerNode
+	{
+		public PcgOutput<PcgTerrainPatch> Layer;
+		private TerrainPreview _preview;
+		public override bool CanCache => false;
+		public override bool IsEmpty => Layer.Value == null;
+		public bool HasNodeInfo => !string.IsNullOrEmpty(NodeInfo);
+		public string NodeInfo { get; private set; }
+
+		protected virtual TerrainLayer Paint => null;
+		protected virtual PcgTerrainChannel Channel => PcgTerrainChannel.Height;
+		protected virtual PcgTerrainHeightMode HeightMode => PcgTerrainHeightMode.Alpha;
+		protected virtual PcgTerrainHoleMode HoleMode => PcgTerrainHoleMode.Cut;
+		protected virtual PcgTerrainSplatMode SplatMode => PcgTerrainSplatMode.Alpha;
+		protected virtual float Falloff => 0;
+		protected virtual float HeightOffset => 0;
+		protected virtual float Opacity => 1;
+		protected virtual float[] Profile => Array.Empty<float>();
+		protected virtual bool BySlope => false;
+		protected virtual Vector2 Degrees => default;
+		protected virtual float Feather => 0;
+		protected abstract UniTask<List<TerrainBrush>> Brushes(CancellationToken ct);
+
+		private PcgTerrainTile Previous => GetInputValue(nameof(Data.PreviousTile), Data.PreviousTile);
+		private TerrainData Source => Previous?.Surface ?? GetInputValue(nameof(Data.Terrain), Data.Terrain);
+
+		public override int GetVersionSalt()
+		{
+			return TerrainInput.Version(Source, Paint);
+		}
+
+		public override void CollectExternalObjects(List<Object> result)
+		{
+			TerrainInput.Collect(Source, Paint, result);
+		}
+
+		protected override async UniTask DoComputeAsync(CancellationToken ct)
+		{
+			Layer.Value = null;
+			_preview = null;
+			NodeInfo = null;
+			if (!Data.Enabled)
+			{
+				NodeInfo = "Disabled";
+				return;
+			}
+			var previous = Previous;
+			if (previous != null && !previous.IsCurrent)
+			{
+				throw new InvalidOperationException("Recompute the previous terrain stage before reading it.");
+			}
+			var source = Source;
+			if (source == null)
+			{
+				NodeInfo = "Connect terrain data.";
+				return;
+			}
+			var paint = Paint;
+			string guid = "";
+			var channel = Channel;
+			if (channel == PcgTerrainChannel.Splat)
+			{
+				if (paint == null || !AssetDatabase.IsMainAsset(paint))
+				{
+					NodeInfo = "Select a saved Terrain Layer.";
+					return;
+				}
+				guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(paint));
+			}
+			var order = new PcgTerrainOrder(GetInputValue(nameof(Data.Stage), Data.Stage),
+				GetInputValue(nameof(Data.Priority), Data.Priority), Address.ToKey());
+			var origin = previous?.Origin ?? GetInputValue(nameof(Data.Offset), Data.Offset);
+			int resolution = channel == PcgTerrainChannel.Height ? source.heightmapResolution :
+				channel == PcgTerrainChannel.Splat ? source.alphamapResolution : source.holesResolution;
+			var size = source.size;
+			var grid = PcgTerrainGrid.Create(origin.x, origin.z, size.x, size.z, resolution, channel != PcgTerrainChannel.Height);
+			float falloff = Falloff;
+			float offset = HeightOffset;
+			float opacity = Opacity;
+			var profile = Profile;
+			var heightMode = HeightMode;
+			var holeMode = HoleMode;
+			var splatMode = SplatMode;
+			bool slope = BySlope;
+			var degrees = Degrees;
+			float feather = Feather;
+			int salt = TerrainInput.Version(source, paint);
+			var brushes = await Brushes(ct);
+			var heights = slope ? source.GetHeights(0, 0, source.heightmapResolution, source.heightmapResolution) : null;
+			var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
+			var raster = await PcgWorkerScheduler.RunWithProgressAsync(this,
+				() => new TerrainRaster(grid, resolution, brushes, falloff, offset, heightMode, profile, slope, work), ct);
+			await PcgWorkerScheduler.RunIndexedWithProgressAsync(this, raster.BandCount, band =>
+			{
+				if (slope)
+				{
+					raster.SlopeBand(band, heights, size, degrees, feather, work);
+				}
+				else
+				{
+					raster.PaintBand(band, work);
+				}
+			}, ct);
+			var patch = await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
+			{
+				switch (channel)
+				{
+					case PcgTerrainChannel.Height:
+						return PcgTerrainLayerPayload.Height(order, raster.Window, raster.Meters, raster.Mask, heightMode, opacity, work);
+					case PcgTerrainChannel.Splat:
+						return PcgTerrainLayerPayload.Splat(order, raster.Window, guid, raster.Mask, splatMode, opacity, work);
+					default:
+						return PcgTerrainLayerPayload.Holes(order, raster.Window, raster.Mask, holeMode, work);
+				}
+			}, ct);
+			ct.ThrowIfCancellationRequested();
+			_preview = new TerrainPreview(source, origin, grid, raster.Window, patch);
+			Layer.Value = new PcgTerrainPatch(source, origin, paint, patch, salt);
+			NodeInfo = $"{channel} · {patch.Bounds.width} × {patch.Bounds.height}";
+		}
+
+		protected async UniTask<List<TerrainBrush>> Centers(Vector3 fallback, float radius, CancellationToken ct)
+		{
+			var brushes = new List<TerrainBrush>();
+			if (GetInputPort("Points").Connections.Count == 0)
+			{
+				brushes.Add(new TerrainBrush(fallback, fallback, radius, radius));
+				return brushes;
+			}
+			using var scope = OperationScope.Start(this);
+			foreach (var cloud in GetInputValues<PcgPointCloud>("Points"))
+			{
+				if (cloud == null)
+				{
+					continue;
+				}
+				for (int i = 0; i < cloud.Count; i++)
+				{
+					var point = cloud[i];
+					float scaled = radius * Math.Abs(point.Scale);
+					brushes.Add(new TerrainBrush(point.Position, point.Position, scaled, scaled));
+					if (scope.ShouldYield(ct: ct))
+					{
+						await scope.YieldAsync(ct);
+					}
+				}
+			}
+			return brushes;
+		}
+
+		protected async UniTask<List<TerrainBrush>> Corridors(float width, bool channel, int segments, CancellationToken ct)
+		{
+			if (segments < 2 || segments > 4096)
+			{
+				throw new ArgumentOutOfRangeException(nameof(segments), "Use 2 to 4096 samples per curve.");
+			}
+			var brushes = new List<TerrainBrush>();
+			using var scope = OperationScope.Start(this);
+			foreach (var set in GetInputValues<PcgSplineSet>("Splines"))
+			{
+				if (set == null)
+				{
+					continue;
+				}
+				foreach (var spline in set.Splines)
+				{
+					if (spline.Count < 2)
+					{
+						continue;
+					}
+					SplinesCache.GetCachedPositions(spline, segments, out var positions);
+					float r = Width(0);
+					for (int i = 1; i < positions.Length; i++)
+					{
+						int sample = i % segments;
+						float t = i / segments + sample / (segments - 1f);
+						float next = Width(t);
+						if (sample > 0)
+						{
+							brushes.Add(new TerrainBrush(positions[i - 1], positions[i], r, next));
+						}
+						r = next;
+						if (scope.ShouldYield(ct: ct))
+						{
+							await scope.YieldAsync(ct);
+						}
+					}
+
+					float Width(float knot)
+					{
+						if (!channel)
+						{
+							return width * 0.5f;
+						}
+						float t = SplineUtility.ConvertIndexUnit(spline, knot, PathIndexUnit.Knot, PathIndexUnit.Normalized);
+						return SplineWidthUtility.Evaluate(spline, t, width) * 0.5f;
+					}
+				}
+			}
+			return brushes;
+		}
+
+		public override void DrawPreview(Transform transform)
+		{
+			if (!IsEmpty)
+			{
+				_preview.Draw(GetGizmosOptions().Color);
+			}
+		}
+	}
+}

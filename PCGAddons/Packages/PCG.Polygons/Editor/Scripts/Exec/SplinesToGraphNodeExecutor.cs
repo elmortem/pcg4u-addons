@@ -13,7 +13,7 @@ namespace PCG.Polygons
 {
 	public sealed class SplinesToGraphNodeExecutor : PcgAsyncPreviewNodeExecutor<SplinesToGraphNode>
 	{
-		public PcgOutput<Graph> Graph;
+		public new PcgOutput<Graph> Graph;
 
 		public override bool IsEmpty => Graph.Value == null || Graph.Value.Edges.Count == 0;
 

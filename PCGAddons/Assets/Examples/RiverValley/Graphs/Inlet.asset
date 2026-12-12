@@ -1,0 +1,663 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -524942693, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: Inlet
+  m_EditorClassIdentifier: 
+  GraphData:
+    Nodes:
+    - rid: 778510594478703109
+    - rid: 778510594478703110
+    - rid: 778510594478703111
+    - rid: 778510594478703112
+    - rid: 778510594478703121
+    - rid: 778510594478703122
+    Edges:
+    - FromNodeId: 1
+      FromPort: Geometry
+      ToNodeId: 2
+      ToPort: Geometry
+    - FromNodeId: 2
+      FromPort: Results
+      ToNodeId: 3
+      ToPort: Value
+    - FromNodeId: 1
+      FromPort: Geometry
+      ToNodeId: 4
+      ToPort: Value
+    - FromNodeId: 1
+      FromPort: Geometry
+      ToNodeId: 5
+      ToPort: Source
+    - FromNodeId: 5
+      FromPort: Results
+      ToNodeId: 6
+      ToPort: Value
+    NextNodeId: 7
+    Variables: []
+  ContentVersion: 4
+  references:
+    version: 2
+    RefIds:
+    - rid: 778510594478703109
+      type: {class: HeightPatchNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 1
+        NodePosition: {x: 0, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Inlet
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Center: {x: 0, y: 0, z: 0}
+        Size: {x: 385, y: 385}
+        Resolution: 498
+        Seed: 72
+        Layers:
+        - Center: {x: 0, y: 0}
+          Size: {x: 420, y: 420}
+          Rotation: 0
+          Feather: 0
+          Roundness: 0
+          Height: 40
+          Slope: {x: 0, y: 0.045}
+          Amplitude: 13
+          Wavelength: 120
+          Warp: 0
+          WarpLength: 25
+          Relative: 0
+          Surface: 37
+        - Center: {x: 0, y: 0}
+          Size: {x: 185, y: 156}
+          Rotation: 0
+          Feather: 70
+          Roundness: 60
+          Height: 19
+          Slope: {x: 0, y: 0.048}
+          Amplitude: 12
+          Wavelength: 39
+          Warp: 7
+          WarpLength: 40
+          Relative: 0
+          Surface: 36
+        - Center: {x: 0, y: 0}
+          Size: {x: 112, y: 117}
+          Rotation: 0
+          Feather: 53
+          Roundness: 46
+          Height: 1
+          Slope: {x: 0, y: 0}
+          Amplitude: 2.7
+          Wavelength: 29
+          Warp: 6
+          WarpLength: 38
+          Relative: 0
+          Surface: 36
+        - Center: {x: 0, y: 0}
+          Size: {x: 99, y: 99}
+          Rotation: 0
+          Feather: 8
+          Roundness: 45
+          Height: -3
+          Slope: {x: 0, y: 0}
+          Amplitude: 0.75
+          Wavelength: 14
+          Warp: 8
+          WarpLength: 25
+          Relative: 0
+          Surface: 40
+        - Center: {x: -2, y: 5}
+          Size: {x: 35, y: 28}
+          Rotation: 15
+          Feather: 4.8
+          Roundness: 12
+          Height: -0.41
+          Slope: {x: 0, y: 0}
+          Amplitude: 0.63
+          Wavelength: 7
+          Warp: 1.8
+          WarpLength: 10
+          Relative: 0
+          Surface: 40
+        - Center: {x: -2, y: 5}
+          Size: {x: 31, y: 23}
+          Rotation: 15
+          Feather: 3.2
+          Roundness: 8
+          Height: 1.21
+          Slope: {x: 0, y: 0.05}
+          Amplitude: 0.7
+          Wavelength: 9
+          Warp: 1
+          WarpLength: 9
+          Relative: 0
+          Surface: 36
+        - Center: {x: -6, y: 5.4}
+          Size: {x: 10.4, y: 9.4}
+          Rotation: -9
+          Feather: 2.2
+          Roundness: 1
+          Height: 1.82
+          Slope: {x: 0, y: 0}
+          Amplitude: 0.027
+          Wavelength: 2
+          Warp: 0
+          WarpLength: 25
+          Relative: 0
+          Surface: 35
+        - Center: {x: 4, y: 6}
+          Size: {x: 7, y: 10}
+          Rotation: 14
+          Feather: 2.5
+          Roundness: 1
+          Height: 1.3
+          Slope: {x: 0, y: 0}
+          Amplitude: 0.036
+          Wavelength: 3
+          Warp: 0
+          WarpLength: 25
+          Relative: 0
+          Surface: 35
+        - Center: {x: -1.6, y: -3}
+          Size: {x: 2.7, y: 10}
+          Rotation: -14
+          Feather: 1.6
+          Roundness: 1
+          Height: 1.1
+          Slope: {x: 0, y: 0.135}
+          Amplitude: 0.032
+          Wavelength: 2
+          Warp: 0
+          WarpLength: 25
+          Relative: 0
+          Surface: 35
+        - Center: {x: -1, y: -7.6}
+          Size: {x: 3.9, y: 3}
+          Rotation: 0
+          Feather: 1.7
+          Roundness: 1
+          Height: 0.445
+          Slope: {x: 0, y: 0}
+          Amplitude: 0.08
+          Wavelength: 3
+          Warp: 0
+          WarpLength: 25
+          Relative: 0
+          Surface: 35
+    - rid: 778510594478703110
+      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 2
+        NodePosition: {x: 775, y: 90}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Material palette
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        DataOnly: 1
+        Name: Inlet
+        Material: {fileID: 2100000, guid: 7c81972ec5cb9fe40994680f70ba4fa8, type: 2}
+        CapMaterial: {fileID: 0}
+        InteriorMaterial: {fileID: 0}
+        BevelMaterial: {fileID: 0}
+        PanelTopMaterial: {fileID: 0}
+        PanelEdgeMaterial: {fileID: 0}
+        ExtraMaterials:
+        - {fileID: 2100000, guid: cda9835754f551f4189e184db7ab6905, type: 2}
+        - {fileID: 2100000, guid: d9fc86a7d0fd1bb43a81f773222e86bd, type: 2}
+        - {fileID: 2100000, guid: 1362d46cc3b176846bdb1463c4fbfb26, type: 2}
+        - {fileID: 2100000, guid: 2316f3f57e107ba439a8eb5405004b22, type: 2}
+        - {fileID: 2100000, guid: 5c2427516ae83dd4fbe27940f030fd7f, type: 2}
+        - {fileID: 2100000, guid: 93f337e503e7e8d4dba3843017eca065, type: 2}
+        - {fileID: 2100000, guid: 7c81972ec5cb9fe40994680f70ba4fa8, type: 2}
+        - {fileID: 2100000, guid: 46e1c53a18b50284d967d27b96b05d9a, type: 2}
+        - {fileID: 2100000, guid: 15da78783c1059e439bb526610e65526, type: 2}
+        - {fileID: 2100000, guid: facb9867eb601464294f2bdab716511c, type: 2}
+        - {fileID: 2100000, guid: 91dd106f057e0ed4cb4f4440e475a8cd, type: 2}
+        - {fileID: 2100000, guid: b1cd50d39eb92454ca9389816fa4dc72, type: 2}
+        - {fileID: 2100000, guid: 3dc084a9ede01284fa0bd0a35b4c8033, type: 2}
+        - {fileID: 2100000, guid: 046c47ff1a9c50a47b4a32e16b30f686, type: 2}
+        - {fileID: 2100000, guid: cf54bdac149736e47968ceb717d2d9cc, type: 2}
+        - {fileID: 2100000, guid: 3580ce70137c89f47ac34a6847083c6a, type: 2}
+        - {fileID: 2100000, guid: 086d815b0bc4429488f44ac4fe86664f, type: 2}
+        - {fileID: 2100000, guid: c6b652604bf701f4cb6ce53c98599812, type: 2}
+        - {fileID: 2100000, guid: e9bafe77b3425d245a59635314af1ed4, type: 2}
+        - {fileID: 2100000, guid: eefacbdf1ab38774194e28fde6be5524, type: 2}
+        - {fileID: 2100000, guid: d4c36f607d4418e4badb8ccbf8f5fb68, type: 2}
+        - {fileID: 2100000, guid: e2c0c3d27be38a14ba3f6e2970eb6469, type: 2}
+        - {fileID: 2100000, guid: da7cf192b2310994bb66368431778d86, type: 2}
+        - {fileID: 2100000, guid: 69d2d7cf0d00ccf40b67ecfeb334d5a3, type: 2}
+        - {fileID: 2100000, guid: 1aa247d2af348cf47b6cc4d087047838, type: 2}
+        - {fileID: 2100000, guid: 8960b0f3ae078a44c96f12d18b84c637, type: 2}
+        - {fileID: 2100000, guid: 066fdefa0263e0945a48c9d33c42d837, type: 2}
+        - {fileID: 2100000, guid: 7e640e1e2a245644a889f16d3816c229, type: 2}
+        - {fileID: 2100000, guid: ec57614be5dc1d84182e1b5688e54ca2, type: 2}
+        - {fileID: 2100000, guid: b9de80dcea1002b479d651db7be8367d, type: 2}
+        - {fileID: 2100000, guid: 47adc942134884b41b3467491a660554, type: 2}
+        - {fileID: 2100000, guid: 0570df60dd874a940bbba99bd131e83f, type: 2}
+        - {fileID: 2100000, guid: 1161cc93259481a4c8efba285b086f6e, type: 2}
+        - {fileID: 2100000, guid: cdbe1d30542a8cf4ba5ff994e7bc736b, type: 2}
+        - {fileID: 2100000, guid: 6b86ff7fd087edc4fa73c73c75a041e1, type: 2}
+        - {fileID: 2100000, guid: a02c64f03a498b5469d55825b99c47a5, type: 2}
+        - {fileID: 2100000, guid: 188dbc3eaeec7c544b5246aebe79a84c, type: 2}
+        - {fileID: 2100000, guid: 69b2d426db4f88f4c89fa3cc0f2537f9, type: 2}
+        - {fileID: 2100000, guid: c17c6853ec9d35e46b08d1a350ab958a, type: 2}
+        Collider: 0
+    - rid: 778510594478703111
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 3
+        NodePosition: {x: 1160, y: 90}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: 
+        Name: Model
+        Value:
+          rid: 778510594478703113
+    - rid: 778510594478703112
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: 1160, y: -180}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: 
+        Name: Geometry
+        Value:
+          rid: 778510594478703114
+    - rid: 778510594478703113
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []
+    - rid: 778510594478703114
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG.Geometry
+        TypeName: PCG.Geometry.GeometryMesh
+    - rid: 778510594478703121
+      type: {class: SurfaceScatterNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 5
+        NodePosition: {x: 408, y: -360}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Placement by surface
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Seed: 7248
+        Rules:
+        - Id: 0
+          Attempts: 1
+          Surface: -1
+          Center: {x: -6, y: 1.82, z: 5.4}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: -9, y: -9}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 1
+          Attempts: 1
+          Surface: -1
+          Center: {x: 4, y: 1.3, z: 6}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: 14, y: 14}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 2
+          Attempts: 1
+          Surface: -1
+          Center: {x: -1, y: 0.47, z: -13.8}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 3
+          Attempts: 1
+          Surface: -1
+          Center: {x: 0, y: -28, z: 0}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 4
+          Attempts: 1
+          Surface: -1
+          Center: {x: 0, y: 0, z: 0}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 5
+          Attempts: 1
+          Surface: -1
+          Center: {x: 0, y: 0, z: 0}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1, y: 1}
+          YawRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 1
+        - Id: 6
+          Attempts: 1
+          Surface: -1
+          Center: {x: -12, y: -0.21, z: 3}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 0.88, y: 0.88}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 6
+          Attempts: 1
+          Surface: -1
+          Center: {x: 11, y: -0.21, z: 7}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1.05, y: 1.05}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 6
+          Attempts: 1
+          Surface: -1
+          Center: {x: 0.5, y: -0.21, z: 13}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1.2, y: 1.2}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 8
+          Attempts: 1
+          Surface: -1
+          Center: {x: -15, y: -0.21, z: 0}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 0.91, y: 0.91}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 8
+          Attempts: 1
+          Surface: -1
+          Center: {x: -13, y: -0.21, z: 6}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1.29, y: 1.29}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 8
+          Attempts: 1
+          Surface: -1
+          Center: {x: 12, y: -0.21, z: 4}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 0.86, y: 0.86}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 7
+          Attempts: 1
+          Surface: -1
+          Center: {x: 7.8, y: -0.21, z: 1}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 0.98, y: 0.98}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 7
+          Attempts: 1
+          Surface: -1
+          Center: {x: 8.8, y: -0.21, z: 1}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 1.25, y: 1.25}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 7
+          Attempts: 1
+          Surface: -1
+          Center: {x: -0.05, y: -0.21, z: 3}
+          Size: {x: 0, y: 0}
+          ScaleRange: {x: 0.9, y: 0.9}
+          YawRange: {x: 60, y: 60}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0
+          Spacing: 1
+          Absolute: 0
+        - Id: 8
+          Attempts: 492
+          Surface: 36
+          Center: {x: -70, y: -0.63, z: 0}
+          Size: {x: 98, y: 204}
+          ScaleRange: {x: 0.62, y: 1.17}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0.38, y: 48}
+          MinUp: 0.46
+          Spacing: 1.48
+          Absolute: 0
+        - Id: 8
+          Attempts: 103
+          Surface: 36
+          Center: {x: 0, y: -0.6, z: -63}
+          Size: {x: 40, y: 80}
+          ScaleRange: {x: 0.58, y: 1.19}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0.21, y: 48}
+          MinUp: 0.46
+          Spacing: 1.45
+          Absolute: 0
+        - Id: 8
+          Attempts: 492
+          Surface: 36
+          Center: {x: 70, y: -0.63, z: 0}
+          Size: {x: 98, y: 204}
+          ScaleRange: {x: 0.62, y: 1.17}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0.38, y: 48}
+          MinUp: 0.46
+          Spacing: 1.48
+          Absolute: 0
+        - Id: 8
+          Attempts: 103
+          Surface: 36
+          Center: {x: 0, y: -0.6, z: 63}
+          Size: {x: 40, y: 80}
+          ScaleRange: {x: 0.58, y: 1.19}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0.21, y: 48}
+          MinUp: 0.46
+          Spacing: 1.45
+          Absolute: 0
+        - Id: 8
+          Attempts: 695
+          Surface: 36
+          Center: {x: 0, y: -0.6, z: 76}
+          Size: {x: 191, y: 52}
+          ScaleRange: {x: 0.57, y: 1.32}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 1.2, y: 55}
+          MinUp: 0.33
+          Spacing: 1.67
+          Absolute: 0
+        - Id: 8
+          Attempts: 18
+          Surface: 36
+          Center: {x: 0, y: -0.45, z: 15}
+          Size: {x: 25, y: 7}
+          ScaleRange: {x: 0.7, y: 1.25}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0.7
+          Spacing: 1.2
+          Absolute: 0
+        - Id: 13
+          Attempts: 144
+          Surface: 36
+          Center: {x: 0, y: -0.14, z: 5}
+          Size: {x: 34, y: 27}
+          ScaleRange: {x: 0.44, y: 1.5}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0.5
+          Spacing: 0.45
+          Absolute: 0
+        - Id: 10
+          Attempts: 580
+          Surface: 36
+          Center: {x: 0, y: -0.08, z: 5}
+          Size: {x: 35, y: 26}
+          ScaleRange: {x: 0.58, y: 1.44}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0.6
+          Spacing: 0
+          Absolute: 0
+        - Id: 11
+          Attempts: 321
+          Surface: 36
+          Center: {x: 0, y: -0.09, z: 5}
+          Size: {x: 35, y: 26}
+          ScaleRange: {x: 0.57, y: 1.25}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0, y: 0}
+          MinUp: 0.66
+          Spacing: 0
+          Absolute: 0
+        - Id: 12
+          Attempts: 1620
+          Surface: 40
+          Center: {x: 0, y: -0.17, z: 4}
+          Size: {x: 42, y: 36}
+          ScaleRange: {x: 0.78, y: 1.38}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: -0.34, y: 0.45}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 9
+          Attempts: 552
+          Surface: 40
+          Center: {x: -13, y: -0.17, z: 4}
+          Size: {x: 20, y: 40}
+          ScaleRange: {x: 0.46, y: 1.43}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: -0.78, y: 0.32}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 9
+          Attempts: 552
+          Surface: 40
+          Center: {x: 11, y: -0.17, z: 4}
+          Size: {x: 20, y: 40}
+          ScaleRange: {x: 0.46, y: 1.43}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: -0.78, y: 0.32}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 9
+          Attempts: 990
+          Surface: 40
+          Center: {x: 0, y: -0.35, z: -45}
+          Size: {x: 137, y: 50}
+          ScaleRange: {x: 0.73, y: 3.31}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: -1.12, y: 1.1}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 9
+          Attempts: 990
+          Surface: 40
+          Center: {x: 0, y: -0.35, z: 45}
+          Size: {x: 137, y: 50}
+          ScaleRange: {x: 0.73, y: 3.31}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: -1.12, y: 1.1}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 13
+          Attempts: 900
+          Surface: 40
+          Center: {x: 0, y: -0.26, z: 5}
+          Size: {x: 44, y: 40}
+          ScaleRange: {x: 0.48, y: 1.31}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 0.12, y: 0.87}
+          MinUp: 0
+          Spacing: 0
+          Absolute: 0
+        - Id: 9
+          Attempts: 400
+          Surface: 36
+          Center: {x: 0, y: -0.26, z: 5}
+          Size: {x: 224, y: 224}
+          ScaleRange: {x: 1.35, y: 4.25}
+          YawRange: {x: 0, y: 360}
+          HeightRange: {x: 3, y: 80}
+          MinUp: 0.83
+          Spacing: 1
+          Absolute: 0
+    - rid: 778510594478703122
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: 1160, y: -434}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: 
+        Name: Sites
+        Value:
+          rid: 778510594478703123
+    - rid: 778510594478703123
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud

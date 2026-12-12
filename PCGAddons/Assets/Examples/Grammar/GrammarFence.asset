@@ -1,0 +1,1589 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -524942693, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: GrammarFence
+  m_EditorClassIdentifier: 
+  GraphData:
+    Nodes:
+    - rid: 778510594478702688
+    - rid: 778510594478702689
+    - rid: 778510594478702690
+    - rid: 778510594478702691
+    - rid: 778510594478702692
+    - rid: 778510594478702693
+    - rid: 778510594478702694
+    - rid: 778510594478702695
+    - rid: 778510594478702696
+    - rid: 778510594478702697
+    - rid: 778510594478702698
+    - rid: 778510594478702699
+    - rid: 778510594478702700
+    - rid: 778510594478702701
+    - rid: 778510594478702702
+    - rid: 778510594478702703
+    - rid: 778510594478702704
+    - rid: 778510594478702705
+    - rid: 778510594478702706
+    - rid: 778510594478702707
+    - rid: 778510594478702708
+    - rid: 778510594478702709
+    - rid: 778510594478702710
+    - rid: 778510594478702711
+    - rid: 778510594478702712
+    - rid: 778510594478702713
+    - rid: 778510594478702714
+    - rid: 778510594478702715
+    - rid: 778510594478702716
+    - rid: 778510594478702717
+    - rid: 778510594478702718
+    - rid: 778510594478702719
+    - rid: 778510594478702720
+    - rid: 778510594478702721
+    - rid: 778510594478702722
+    - rid: 778510594478702723
+    - rid: 778510594478702724
+    - rid: 778510594478702725
+    - rid: 778510594478702726
+    - rid: 778510594478702727
+    - rid: 778510594478702728
+    - rid: 778510594478702729
+    - rid: 778510594478702730
+    - rid: 778510594478702731
+    - rid: 778510594478702732
+    - rid: 778510594478702733
+    - rid: 778510594478702734
+    - rid: 778510594478702735
+    - rid: 778510594478702736
+    - rid: 778510594478702737
+    - rid: 778510594478702738
+    - rid: 778510594478702739
+    - rid: 778510594478702740
+    - rid: 778510594478702741
+    - rid: 778510594478702742
+    - rid: 778510594478702743
+    - rid: 778510594478702744
+    - rid: 778510594478702745
+    - rid: 778510594478702746
+    - rid: 778510594478702747
+    - rid: 778510594478702748
+    - rid: 778510594478702749
+    Edges:
+    - FromNodeId: 1
+      FromPort: Value
+      ToNodeId: 7
+      ToPort: Scale
+    - FromNodeId: 2
+      FromPort: Value
+      ToNodeId: 7
+      ToPort: Rotation
+    - FromNodeId: 7
+      FromPort: Regions
+      ToNodeId: 8
+      ToPort: Regions
+    - FromNodeId: 8
+      FromPort: Results
+      ToNodeId: 9
+      ToPort: Segments
+    - FromNodeId: 9
+      FromPort: Results
+      ToNodeId: 10
+      ToPort: Segments
+    - FromNodeId: 10
+      FromPort: Results
+      ToNodeId: 11
+      ToPort: Points
+    - FromNodeId: 12
+      FromPort: Profile
+      ToNodeId: 13
+      ToPort: Profile
+    - FromNodeId: 14
+      FromPort: Profile
+      ToNodeId: 15
+      ToPort: Profile
+    - FromNodeId: 15
+      FromPort: Geometry
+      ToNodeId: 16
+      ToPort: Source
+    - FromNodeId: 15
+      FromPort: Geometry
+      ToNodeId: 17
+      ToPort: Source
+    - FromNodeId: 13
+      FromPort: Geometry
+      ToNodeId: 18
+      ToPort: Sources
+    - FromNodeId: 16
+      FromPort: Geometry
+      ToNodeId: 18
+      ToPort: Sources
+    - FromNodeId: 17
+      FromPort: Geometry
+      ToNodeId: 18
+      ToPort: Sources
+    - FromNodeId: 18
+      FromPort: Geometry
+      ToNodeId: 19
+      ToPort: Source
+    - FromNodeId: 11
+      FromPort: Rejected
+      ToNodeId: 19
+      ToPort: Points
+    - FromNodeId: 21
+      FromPort: Profile
+      ToNodeId: 22
+      ToPort: Profile
+    - FromNodeId: 23
+      FromPort: Profile
+      ToNodeId: 24
+      ToPort: Profile
+    - FromNodeId: 25
+      FromPort: Profile
+      ToNodeId: 26
+      ToPort: Profile
+    - FromNodeId: 20
+      FromPort: Profile
+      ToNodeId: 27
+      ToPort: Profile
+    - FromNodeId: 21
+      FromPort: Profile
+      ToNodeId: 27
+      ToPort: Cutters
+    - FromNodeId: 23
+      FromPort: Profile
+      ToNodeId: 27
+      ToPort: Cutters
+    - FromNodeId: 25
+      FromPort: Profile
+      ToNodeId: 27
+      ToPort: Cutters
+    - FromNodeId: 28
+      FromPort: Profile
+      ToNodeId: 29
+      ToPort: Profile
+    - FromNodeId: 29
+      FromPort: Geometry
+      ToNodeId: 30
+      ToPort: Source
+    - FromNodeId: 29
+      FromPort: Geometry
+      ToNodeId: 31
+      ToPort: Source
+    - FromNodeId: 32
+      FromPort: Profile
+      ToNodeId: 33
+      ToPort: Profile
+    - FromNodeId: 34
+      FromPort: Profile
+      ToNodeId: 35
+      ToPort: Profile
+    - FromNodeId: 35
+      FromPort: Geometry
+      ToNodeId: 36
+      ToPort: Source
+    - FromNodeId: 37
+      FromPort: Profile
+      ToNodeId: 38
+      ToPort: Profile
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 39
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 40
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 41
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 42
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 43
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 44
+      ToPort: Source
+    - FromNodeId: 38
+      FromPort: Geometry
+      ToNodeId: 45
+      ToPort: Source
+    - FromNodeId: 36
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 39
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 40
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 41
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 42
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 43
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 44
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 45
+      FromPort: Geometry
+      ToNodeId: 46
+      ToPort: Sources
+    - FromNodeId: 46
+      FromPort: Geometry
+      ToNodeId: 47
+      ToPort: Source
+    - FromNodeId: 33
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 22
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 24
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 26
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 30
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 31
+      FromPort: Geometry
+      ToNodeId: 48
+      ToPort: Sources
+    - FromNodeId: 48
+      FromPort: Geometry
+      ToNodeId: 49
+      ToPort: Source
+    - FromNodeId: 27
+      FromPort: Geometry
+      ToNodeId: 50
+      ToPort: Sources
+    - FromNodeId: 49
+      FromPort: Geometry
+      ToNodeId: 50
+      ToPort: Sources
+    - FromNodeId: 47
+      FromPort: Geometry
+      ToNodeId: 50
+      ToPort: Sources
+    - FromNodeId: 50
+      FromPort: Geometry
+      ToNodeId: 51
+      ToPort: Source
+    - FromNodeId: 11
+      FromPort: Results
+      ToNodeId: 51
+      ToPort: Points
+    - FromNodeId: 52
+      FromPort: Profile
+      ToNodeId: 53
+      ToPort: Profile
+    - FromNodeId: 53
+      FromPort: Geometry
+      ToNodeId: 54
+      ToPort: Source
+    - FromNodeId: 54
+      FromPort: Geometry
+      ToNodeId: 55
+      ToPort: Source
+    - FromNodeId: 8
+      FromPort: Corners
+      ToNodeId: 55
+      ToPort: Points
+    - FromNodeId: 19
+      FromPort: Geometry
+      ToNodeId: 56
+      ToPort: Sources
+    - FromNodeId: 51
+      FromPort: Geometry
+      ToNodeId: 56
+      ToPort: Sources
+    - FromNodeId: 55
+      FromPort: Geometry
+      ToNodeId: 56
+      ToPort: Sources
+    - FromNodeId: 56
+      FromPort: Geometry
+      ToNodeId: 57
+      ToPort: Geometry
+    - FromNodeId: 3
+      FromPort: Value
+      ToNodeId: 57
+      ToPort: Material
+    - FromNodeId: 4
+      FromPort: Value
+      ToNodeId: 57
+      ToPort: CapMaterial
+    - FromNodeId: 6
+      FromPort: Value
+      ToNodeId: 57
+      ToPort: PanelTopMaterial
+    - FromNodeId: 5
+      FromPort: Value
+      ToNodeId: 57
+      ToPort: PanelEdgeMaterial
+    - FromNodeId: 56
+      FromPort: Geometry
+      ToNodeId: 58
+      ToPort: Value
+    - FromNodeId: 57
+      FromPort: Results
+      ToNodeId: 59
+      ToPort: Value
+    - FromNodeId: 10
+      FromPort: Results
+      ToNodeId: 60
+      ToPort: Value
+    - FromNodeId: 10
+      FromPort: Incomplete
+      ToNodeId: 61
+      ToPort: Value
+    - FromNodeId: 11
+      FromPort: Results
+      ToNodeId: 62
+      ToPort: Value
+    NextNodeId: 63
+    Variables:
+    - Id: Dimensions
+      Name: Contour size
+      Default:
+        rid: 778510594478702750
+    - Id: Rotation
+      Name: Rotation
+      Default:
+        rid: 778510594478702751
+    - Id: Finish
+      Name: Side finish
+      Default:
+        rid: 778510594478702752
+    - Id: Caps
+      Name: Face finish
+      Default:
+        rid: 778510594478702753
+    - Id: Straps
+      Name: Iron
+      Default:
+        rid: 778510594478702754
+    - Id: Accents
+      Name: Brass
+      Default:
+        rid: 778510594478702755
+  ContentVersion: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 778510594478702688
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: -1590, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Dimensions
+    - rid: 778510594478702689
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 2
+        NodePosition: {x: -1590, y: 170}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Rotation
+    - rid: 778510594478702690
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 3
+        NodePosition: {x: 1750, y: 970}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Finish
+    - rid: 778510594478702691
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: 1750, y: 1150}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Caps
+    - rid: 778510594478702692
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 5
+        NodePosition: {x: 1750, y: 1330}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Straps
+    - rid: 778510594478702693
+      type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: 1750, y: 1510}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        VariableId: Accents
+    - rid: 778510594478702694
+      type: {class: LotFootprintNode, ns: PCG.Grammar, asm: PCG.Grammar}
+      data:
+        NodeId: 7
+        NodePosition: {x: -1250, y: -70}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Draw the perimeter
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Mode: 2
+        Outline:
+        - {x: -0.5, y: -0.5}
+        - {x: 0.5, y: -0.5}
+        - {x: 0.5, y: 0.5}
+        - {x: -0.5, y: 0.5}
+        Scale: {x: 1, y: 1}
+        Offset: {x: 0, y: 0}
+        Rotation: 0
+        Setback: 0
+        PlaneY: 0
+        GableEdges: 
+    - rid: 778510594478702695
+      type: {class: RegionEdgesToSegmentsNode, ns: PCG.Grammar, asm: PCG.Grammar}
+      data:
+        NodeId: 8
+        NodePosition: {x: -900, y: -60}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Keep corners free
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        IncludeHoles: 1
+        Offset: 0
+        Height: 1.6
+        Depth: 0.115
+        CornerClearance: 0.2
+        Miter: 0
+    - rid: 778510594478702696
+      type: {class: SelectGrammarNode, ns: PCG.Grammar, asm: PCG.Grammar}
+      data:
+        NodeId: 9
+        NodePosition: {x: -530, y: -80}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Choose the front edge
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Criteria:
+        - Key: frontage
+          Comparator: 0
+          A: 1
+          B: 1
+          GrammarIndex: 0
+        DefaultIndex: -1
+    - rid: 778510594478702697
+      type: {class: SubdivideSegmentNode, ns: PCG.Grammar, asm: PCG.Grammar}
+      data:
+        NodeId: 10
+        NodePosition: {x: -150, y: -80}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fit boards and entry
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Grammar: A*
+        ModuleSet: {fileID: 0}
+        Modules:
+        - Symbol: A
+          Size: 0.225
+          Height: 1.6
+          Depth: 0.115
+          Scalable: 1
+          DebugColor: {r: 1, g: 1, b: 1, a: 1}
+          Prefab: {fileID: 0}
+          GuessSize: 0
+          Padding: 0
+        - Symbol: G
+          Size: 1.2
+          Height: 1.82
+          Depth: 0.13
+          Scalable: 0
+          DebugColor: {r: 1, g: 1, b: 1, a: 1}
+          Prefab: {fileID: 0}
+          GuessSize: 0
+          Padding: 0
+        Axis: 0
+        Seed: 1
+        SeedAttribute: id
+        Remainder: 0
+        Alignment: 0
+        MaxStretch: 0
+        Tolerance: 0.001
+        MaxModules: 100000
+        AcceptIncomplete: 0
+        Grammars:
+        - <[A16,G,A*],[G,A*],A*>
+        DefaultLength: 0
+        Flip: 0
+    - rid: 778510594478702698
+      type: {class: PointsByAttributeNode, ns: PCG.Attributes, asm: PCG}
+      data:
+        NodeId: 11
+        NodePosition: {x: 230, y: -70}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Gate and board anchors
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        Selector: symbol
+        Compare: 2
+        Threshold: 0.5
+        PreviewSelector: 
+        PreviewRange: {x: 0, y: 1}
+    - rid: 778510594478702699
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 12
+        NodePosition: {x: -510, y: 810}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Board profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.101, y: 0.075}
+        - {x: 0.101, y: 0.075}
+        - {x: 0.101, y: 1.44}
+        - {x: 0.074, y: 1.535}
+        - {x: 0, y: 1.6}
+        - {x: -0.074, y: 1.535}
+        - {x: -0.101, y: 1.44}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702700
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 13
+        NodePosition: {x: -165, y: 810}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Board extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.115
+        Thickness: 0
+        Bevel: 0.008
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702701
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 14
+        NodePosition: {x: -510, y: 1440}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rail profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.1125, y: -0.06}
+        - {x: 0.1125, y: -0.06}
+        - {x: 0.1125, y: 0.06}
+        - {x: -0.1125, y: 0.06}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702702
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 15
+        NodePosition: {x: -165, y: 1440}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rail extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.09
+        Thickness: 0
+        Bevel: 0
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702703
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 16
+        NodePosition: {x: 230, y: 1260}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rail height
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0.36, z: 0.1025}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702704
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 17
+        NodePosition: {x: 230, y: 1660}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rail height
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 1.18, z: 0.1025}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702705
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 18
+        NodePosition: {x: 760, y: 1050}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Assemble one board
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 778510594478702706
+      type: {class: AttachGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 19
+        NodePosition: {x: 1130, y: 680}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Boards along edges
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Pivot: {x: 0, y: 0, z: 0}
+        PointId: edgeIndex
+        FaceId: edgeIndex
+    - rid: 778510594478702707
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 20
+        NodePosition: {x: -1730, y: -2690}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Arched gate outline
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.591, y: 0.075}
+        - {x: 0.591, y: 0.075}
+        - {x: 0.591, y: 1.58}
+        - {x: 0.39, y: 1.705}
+        - {x: 0.2, y: 1.785}
+        - {x: 0, y: 1.81}
+        - {x: -0.2, y: 1.785}
+        - {x: -0.39, y: 1.705}
+        - {x: -0.591, y: 1.58}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702708
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 21
+        NodePosition: {x: -1730, y: -2330}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Light 1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.20830756, y: 1.4051064}
+        - {x: -0.26026237, y: 1.4830387}
+        - {x: -0.3337376, y: 1.4830387}
+        - {x: -0.38569245, y: 1.4051064}
+        - {x: -0.38569242, y: 1.2948936}
+        - {x: -0.33373758, y: 1.2169614}
+        - {x: -0.26026237, y: 1.2169614}
+        - {x: -0.20830755, y: 1.2948936}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702709
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 22
+        NodePosition: {x: -1000, y: -2340}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Window rim 1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.19
+        Thickness: 0.017
+        Bevel: 0.004
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702710
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 23
+        NodePosition: {x: -1730, y: -1985}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Light 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.088692434, y: 1.5301064}
+        - {x: 0.03673761, y: 1.6080387}
+        - {x: -0.036737617, y: 1.6080387}
+        - {x: -0.08869244, y: 1.5301064}
+        - {x: -0.088692434, y: 1.4198936}
+        - {x: -0.03673758, y: 1.3419614}
+        - {x: 0.036737625, y: 1.3419614}
+        - {x: 0.08869244, y: 1.4198936}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702711
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 24
+        NodePosition: {x: -1000, y: -1955}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Window rim 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.19
+        Thickness: 0.017
+        Bevel: 0.004
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702712
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 25
+        NodePosition: {x: -1730, y: -1640}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Light 3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.38569242, y: 1.4051064}
+        - {x: 0.3337376, y: 1.4830387}
+        - {x: 0.26026237, y: 1.4830387}
+        - {x: 0.20830755, y: 1.4051064}
+        - {x: 0.20830756, y: 1.2948936}
+        - {x: 0.2602624, y: 1.2169614}
+        - {x: 0.3337376, y: 1.2169614}
+        - {x: 0.38569242, y: 1.2948936}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702713
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 26
+        NodePosition: {x: -1000, y: -1570}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Window rim 3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.19
+        Thickness: 0.017
+        Bevel: 0.004
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702714
+      type: {class: CutProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 27
+        NodePosition: {x: -1350, y: -2690}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Cut three lights
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.13
+    - rid: 778510594478702715
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 28
+        NodePosition: {x: -1750, y: -3330}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Strap profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.57, y: -0.048}
+        - {x: 0.236, y: -0.04}
+        - {x: 0.306, y: -0.08}
+        - {x: 0.44, y: 0}
+        - {x: 0.306, y: 0.08}
+        - {x: 0.236, y: 0.04}
+        - {x: -0.57, y: 0.048}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702716
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 29
+        NodePosition: {x: -1405, y: -3330}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Strap extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.052
+        Thickness: 0
+        Bevel: 0.008
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702717
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 30
+        NodePosition: {x: -1020, y: -3460}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Strap 1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0.31, z: -0.086}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702718
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 31
+        NodePosition: {x: -1020, y: -3085}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Strap 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 1.02, z: -0.086}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702719
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 32
+        NodePosition: {x: -1750, y: -3890}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Latch plate profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.43, y: 0.685}
+        - {x: 0.494, y: 0.62}
+        - {x: 0.558, y: 0.685}
+        - {x: 0.558, y: 0.8}
+        - {x: 0.494, y: 0.87}
+        - {x: 0.43, y: 0.8}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702720
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 33
+        NodePosition: {x: -1405, y: -3890}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Latch plate extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.18
+        Thickness: 0
+        Bevel: 0.009
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702721
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 34
+        NodePosition: {x: -1750, y: -4300}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.568, y: 0.67}
+        - {x: 0.56229097, y: 0.7063549}
+        - {x: 0.546033, y: 0.73717517}
+        - {x: 0.5217013, y: 0.7577686}
+        - {x: 0.493, y: 0.765}
+        - {x: 0.46429873, y: 0.7577686}
+        - {x: 0.43996698, y: 0.73717517}
+        - {x: 0.42370903, y: 0.7063549}
+        - {x: 0.41799998, y: 0.67}
+        - {x: 0.42370903, y: 0.6336451}
+        - {x: 0.439967, y: 0.60282487}
+        - {x: 0.46429875, y: 0.58223146}
+        - {x: 0.493, y: 0.57500005}
+        - {x: 0.5217013, y: 0.58223146}
+        - {x: 0.546033, y: 0.6028249}
+        - {x: 0.56229097, y: 0.6336451}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702722
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 35
+        NodePosition: {x: -1405, y: -4300}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.037
+        Thickness: 0.021
+        Bevel: 0.003
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702723
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 36
+        NodePosition: {x: -1000, y: -4190}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring offset
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0, z: -0.1}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702724
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 37
+        NodePosition: {x: -2840, y: -5270}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rivet profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.019, y: 0}
+        - {x: 0.0134350285, y: 0.0134350285}
+        - {x: -8.305164e-10, y: 0.019}
+        - {x: -0.0134350285, y: 0.0134350285}
+        - {x: -0.019, y: -0.0000000016610328}
+        - {x: -0.013435026, y: -0.01343503}
+        - {x: 2.2657272e-10, y: -0.019}
+        - {x: 0.013435033, y: -0.013435024}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702725
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 38
+        NodePosition: {x: -2495, y: -5270}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Rivet extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.025
+        Thickness: 0
+        Bevel: 0.006
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702726
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 39
+        NodePosition: {x: -2040, y: -5620}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: -0.493, y: 0.31, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702727
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 40
+        NodePosition: {x: -1680, y: -5620}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: -0.097, y: 0.31, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702728
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 41
+        NodePosition: {x: -1320, y: -5620}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0.299, y: 0.31, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702729
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 42
+        NodePosition: {x: -2040, y: -5185}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 4
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: -0.493, y: 1.02, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702730
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 43
+        NodePosition: {x: -1680, y: -5185}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 5
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: -0.097, y: 1.02, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702731
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 44
+        NodePosition: {x: -1320, y: -5185}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fastener 6
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0.299, y: 1.02, z: -0.117}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702732
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 45
+        NodePosition: {x: -1000, y: -4740}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring stud
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0.493, y: 0.756, z: -0.112}
+        Rotation: {x: 0, y: 0, z: 0}
+        Scale: {x: 1.65, y: 1.65, z: 2.5}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702733
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 46
+        NodePosition: {x: -580, y: -4640}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring and studs
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 778510594478702734
+      type: {class: SetGeometrySurfaceNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 47
+        NodePosition: {x: -210, y: -4640}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Ring and studs slot
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Surface: 4
+    - rid: 778510594478702735
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 48
+        NodePosition: {x: -580, y: -3020}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Gate irons
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 778510594478702736
+      type: {class: SetGeometrySurfaceNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 49
+        NodePosition: {x: -210, y: -3020}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Gate irons slot
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Surface: 5
+    - rid: 778510594478702737
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 50
+        NodePosition: {x: 420, y: -2250}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Fit gate hardware
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 778510594478702738
+      type: {class: AttachGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 51
+        NodePosition: {x: 1130, y: -270}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Entry
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Pivot: {x: 0, y: 0, z: 0}
+        PointId: edgeIndex
+        FaceId: edgeIndex
+    - rid: 778510594478702739
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 52
+        NodePosition: {x: -530, y: -1530}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Post profile
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: -0.2, y: 0}
+        - {x: 0.2, y: 0}
+        - {x: 0.2, y: 1.78}
+        - {x: 0.155, y: 1.855}
+        - {x: -0.155, y: 1.855}
+        - {x: -0.2, y: 1.78}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0
+    - rid: 778510594478702740
+      type: {class: ExtrudeProfileNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 53
+        NodePosition: {x: -185, y: -1530}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Post extrusion
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Depth: 0.4
+        Thickness: 0
+        Bevel: 0.023
+        BevelSteps: 2
+        Caps: 1
+    - rid: 778510594478702741
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 54
+        NodePosition: {x: 240, y: -1450}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Align square posts
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: 0, y: 45, z: 0}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510594478702742
+      type: {class: AttachGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 55
+        NodePosition: {x: 1130, y: -1040}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Posts on corners
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Pivot: {x: 0, y: 0, z: 0}
+        PointId: edgeIndex
+        FaceId: edgeIndex
+    - rid: 778510594478702743
+      type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 56
+        NodePosition: {x: 1530, y: 10}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Assemble the perimeter
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+    - rid: 778510594478702744
+      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 57
+        NodePosition: {x: 2110, y: 30}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Package the model
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        DataOnly: 1
+        Name: GrammarFence
+        Material: {fileID: 0}
+        CapMaterial: {fileID: 0}
+        InteriorMaterial: {fileID: 0}
+        BevelMaterial: {fileID: 0}
+        PanelTopMaterial: {fileID: 0}
+        PanelEdgeMaterial: {fileID: 0}
+        Collider: 0
+    - rid: 778510594478702745
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 58
+        NodePosition: {x: 2490, y: -275}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        Name: Geometry
+        Value:
+          rid: 778510594478702756
+    - rid: 778510594478702746
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 59
+        NodePosition: {x: 2490, y: 45}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        Name: Model
+        Value:
+          rid: 778510594478702757
+    - rid: 778510594478702747
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 60
+        NodePosition: {x: 570, y: 430}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        Name: Modules
+        Value:
+          rid: 778510594478702758
+    - rid: 778510594478702748
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 61
+        NodePosition: {x: 570, y: 605}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        Name: Incomplete
+        Value:
+          rid: 778510594478702759
+    - rid: 778510594478702749
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 62
+        NodePosition: {x: 570, y: 80}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: 
+        Name: Gate
+        Value:
+          rid: 778510594478702760
+    - rid: 778510594478702750
+      type: {class: Vector2Value, ns: PCG.Values, asm: PCG}
+      data:
+        Value: {x: 8.8, y: 5.2}
+    - rid: 778510594478702751
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0
+    - rid: 778510594478702752
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: d2f66226c0e20bd438c9249ca97fcfc8, type: 2}
+    - rid: 778510594478702753
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: a35a69bc99dfa0e4393960086876d4f7, type: 2}
+    - rid: 778510594478702754
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: d1732ea60ade59746933073a2792f649, type: 2}
+    - rid: 778510594478702755
+      type: {class: MaterialValue, ns: PCG.Values, asm: PCG}
+      data:
+        Material: {fileID: 2100000, guid: 0fbd7bc703a10ba44b398c877a020901, type: 2}
+    - rid: 778510594478702756
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG.Geometry
+        TypeName: PCG.Geometry.GeometryMesh
+    - rid: 778510594478702757
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []
+    - rid: 778510594478702758
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud
+    - rid: 778510594478702759
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud
+    - rid: 778510594478702760
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud

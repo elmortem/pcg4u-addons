@@ -1,0 +1,8 @@
+{
+	"name": "PCG.Terrain.Tests",
+	"rootNamespace": "PCG.Terrain.Tests",
+	"references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "PCG", "PCG.Editors", "PCG.Terrain", "PCG.Terrain.Editor", "PCG.Splines", "Unity.Splines", "Unity.Mathematics", "UniTask"],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

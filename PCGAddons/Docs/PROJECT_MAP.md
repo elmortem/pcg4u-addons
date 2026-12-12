@@ -41,6 +41,9 @@ PCGAddons/
 │  ├─ PCG.BRG/                    ← аддон: BatchRendererGroup-инстансинг
 │  ├─ PCG.Mazes/                  ← аддон: графы и лабиринты
 │  ├─ PCG.Octree/                 ← аддон: пространственный поиск точек через Octree
+│  ├─ PCG.Geometry/               ← аддон для процедурного моделирования
+│  ├─ PCG.Terrain/                ← аддон для сборки слоёв рельефа
+│  ├─ PCG.Grammar/                ← аддон: правила размещения модулей
 │  ├─ PCG.Polygons/               ← аддон: 2D-полигоны/регионы + городские ноды (Scripts/City/)
 │  ├─ PCG.Splines/                ← аддон: работа со сплайнами Unity.Splines
 │  ├─ PCG.Sweep/                  ← аддон: меш выметанием 2D-профиля вдоль сплайнов
@@ -159,6 +162,9 @@ public class FooNode : PcgPreviewNode
 | **PCG.BRG** | [`BRG_MAP.md`](BRG_MAP.md) | Инстансинг через BatchRendererGroup. Группирует `GameObjectInstanceData` по префабам, батчи по 65k, `Memcpy.compute`. Зависит от `com.elmortem.brg`. |
 | **PCG.SpriteShapes** | [`SPRITESHAPES_MAP.md`](SPRITESHAPES_MAP.md) | 2D SpriteShape вдоль сплайнов. Конверсия 3D-сплайна в 2D-контур `SpriteShapeController`. Зависит от PCG.Splines + Unity.2D.SpriteShape. |
 | **PCG.Octree** | [`OCTREE_MAP.md`](OCTREE_MAP.md) | Пространственный поиск точек через Octree: разделение «есть/нет сосед в радиусе», батчи, параллельный самопоиск дублей. Зависит от `com.elmortem.octree` + Burst. |
+| **PCG.Geometry** | [`GEOMETRY_MAP.md`](GEOMETRY_MAP.md) | Профили, отверстия, поверхности, сетка панелей, привязка к поверхности и проведение сечения по точкам. Примеры сабграфов находятся в `Assets/Examples/Geometry/Graphs`. |
+| **PCG.Terrain** | [`TERRAIN_MAP.md`](TERRAIN_MAP.md) | Высоты, покраска и отверстия в стеке слоёв. Групповая запись копий тайлов, согласование высот по швам и отмена всей группы. |
+| **PCG.Grammar** | [`GRAMMAR_MAP.md`](GRAMMAR_MAP.md) | Участки, контуры, правила размещения, углы, прямой скелет и скаты крыши. |
 | **PCG.Polygons** | [`POLYGONS_MAP.md`](POLYGONS_MAP.md) | 2D-полигоны и регионы: `RegionSet`/`Polygon2D` с рёберными атрибутами, бэкенд Clipper2, городские ноды (регион → кварталы → дороги/участки/точки), меш регионов на террейн. Мультивход `RegionSet`. |
 | **PCG.Sweep** | [`SWEEP_MAP.md`](SWEEP_MAP.md) | Меш выметанием 2D-профиля (`SweepProfile`) вдоль сплайнов: дороги/тропы/стены/русла, UV по метражу, адаптивный шаг, трим складок, драпировка на террейн. `SweepSplineNode` с портом `Topology` — сетевой режим: свип сети сплайнов с патчами-«плитами» перекрёстков (setback + контур из торцов и Безье-кромок, ear-clipping листов). Зависит от PCG.Splines (топология сети, сплит). |
 
@@ -218,7 +224,7 @@ public class FooNode : PcgPreviewNode
 
 ### 9.2 Версии
 - Каждый мерж в `main`, который меняет содержимое пакета, сопровождается бампом `version` в `package.json` этого пакета.
-- Новый номер версии аддона прописывается в `dependencies` зависимых аддонов. Зависимости внутри репозитория: `PCG.Mazes`, `PCG.SpriteShapes`, `PCG.Sweep` и `PCG.Polygons` зависят от `com.elmortem.pcg.splines`; `PCG.Polygons` — ещё и от `com.elmortem.pcg.mazes`; `PCG.Sweep` — ещё и от `com.elmortem.pcg.polygons`.
+- Новый номер версии аддона прописывается в `dependencies` зависимых аддонов. Зависимости внутри репозитория: `PCG.Mazes`, `PCG.SpriteShapes`, `PCG.Sweep` и `PCG.Polygons` вместе с `PCG.Grammar` и `PCG.Terrain` зависят от `com.elmortem.pcg.splines`. `PCG.Geometry` зависит от `com.elmortem.pcg.sweep`, `com.elmortem.pcg.polygons` и `com.elmortem.pcg.splines`. Для `PCG.Grammar` также нужны `com.elmortem.pcg.geometry` и `com.elmortem.pcg.polygons`. Для `PCG.Polygons` нужен `com.elmortem.pcg.mazes`. Для `PCG.Sweep` нужен `com.elmortem.pcg.polygons`.
 
 ### 9.3 Автотегирование
 `.github/workflows/tag-packages.yml` в корне репозитория ставит теги вида `<packageName>/<version>`.
@@ -240,6 +246,9 @@ https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/<Папка
 | PCG.Sweep | `PCGAddons/Packages/PCG.Sweep` | `com.elmortem.pcg.sweep` |
 | PCG.SpriteShapes | `PCGAddons/Packages/PCG.SpriteShapes` | `com.elmortem.pcg.spriteshapes` |
 | PCG.Octree | `PCGAddons/Packages/PCG.Octree` | `com.elmortem.pcg.octree` |
+| PCG.Geometry | `PCGAddons/Packages/PCG.Geometry` | `com.elmortem.pcg.geometry` |
+| PCG.Terrain | `PCGAddons/Packages/PCG.Terrain` | `com.elmortem.pcg.terrain` |
+| PCG.Grammar | `PCGAddons/Packages/PCG.Grammar` | `com.elmortem.pcg.grammar` |
 | PCG.BRG | `PCGAddons/Packages/PCG.BRG` | `com.elmortem.pcg.brg` |
 
 Номер версии бери из `package.json` пакета — карты аддонов версии не дублируют.

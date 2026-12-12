@@ -705,7 +705,7 @@ namespace PCG.Sweep
 			if (container == null)
 				return;
 
-			if (!(PcgComputeSystem.IsGenerating || IsPreviewLocal || IsPreviewGlobal))
+			if (!(PcgGenerationScope.IsGeneratingFor(this) || IsPreviewLocal || IsPreviewGlobal))
 				return;
 
 			if (container.HasOwnedObjects(Address.ToKey()))
