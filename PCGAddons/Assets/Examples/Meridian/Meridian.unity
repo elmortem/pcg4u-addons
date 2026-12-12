@@ -1,0 +1,3696 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+  m_GIWorkflowMode: 1
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_FinalGather: 0
+    m_FinalGatherFiltering: 1
+    m_FinalGatherRayCount: 256
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1638696451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1638696454}
+  - component: {fileID: 1638696453}
+  - component: {fileID: 1638696452}
+  m_Layer: 29
+  m_Name: City reflections
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1638696452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638696451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0ef8dc2c2eabfa4e8cb77be57a837c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ProbeSettings:
+    frustum:
+      fieldOfViewMode: 1
+      fixedValue: 90
+      automaticScale: 1
+      viewerScale: 1
+    type: 0
+    mode: 2
+    realtimeMode: 1
+    timeSlicing: 0
+    lighting:
+      multiplier: 1540
+      weight: 1
+      lightLayer: 1
+      fadeDistance: 10000
+      rangeCompressionFactor: 1
+    influence:
+      m_Shape: 0
+      m_BoxSize: {x: 2600, y: 750, z: 2600}
+      m_BoxBlendDistancePositive: {x: 1, y: 1, z: 1}
+      m_BoxBlendDistanceNegative: {x: 1, y: 1, z: 1}
+      m_BoxBlendNormalDistancePositive: {x: 0, y: 0, z: 0}
+      m_BoxBlendNormalDistanceNegative: {x: 0, y: 0, z: 0}
+      m_BoxSideFadePositive: {x: 1, y: 1, z: 1}
+      m_BoxSideFadeNegative: {x: 1, y: 1, z: 1}
+      m_SphereRadius: 3
+      m_SphereBlendDistance: 0
+      m_SphereBlendNormalDistance: 0
+      m_EditorAdvancedModeBlendDistancePositive: {x: 0, y: 0, z: 0}
+      m_EditorAdvancedModeBlendDistanceNegative: {x: 0, y: 0, z: 0}
+      m_EditorSimplifiedModeBlendDistance: 0
+      m_EditorAdvancedModeBlendNormalDistancePositive: {x: 0, y: 0, z: 0}
+      m_EditorAdvancedModeBlendNormalDistanceNegative: {x: 0, y: 0, z: 0}
+      m_EditorSimplifiedModeBlendNormalDistance: 0
+      m_EditorAdvancedModeEnabled: 0
+      m_EditorAdvancedModeFaceFadePositive: {x: 1, y: 1, z: 1}
+      m_EditorAdvancedModeFaceFadeNegative: {x: 1, y: 1, z: 1}
+      m_Version: 1
+      m_ObsoleteSphereBaseOffset: {x: 0, y: 0, z: 0}
+      m_ObsoleteOffset: {x: 0, y: 0, z: 0}
+    proxy:
+      m_Shape: 0
+      m_BoxSize: {x: 1, y: 1, z: 1}
+      m_SphereRadius: 1
+      m_CSVersion: 2
+      m_ObsoleteSphereInfiniteProjection: 0
+      m_ObsoleteBoxInfiniteProjection: 0
+    proxySettings:
+      useInfluenceVolumeAsProxyVolume: 1
+      capturePositionProxySpace: {x: 0, y: 0, z: 0}
+      captureRotationProxySpace: {x: 0, y: 0, z: 0, w: 1}
+      mirrorPositionProxySpace: {x: 0, y: 0, z: 0}
+      mirrorRotationProxySpace: {x: 0, y: 0, z: 0, w: 0}
+    resolutionScalable:
+      m_Override: 512
+      m_UseOverride: 0
+      m_Level: 0
+    resolution: 0
+    cubeResolution:
+      m_Override: 128
+      m_UseOverride: 0
+      m_Level: 0
+    cameraSettings:
+      customRenderingSettings: 0
+      renderingPathCustomFrameSettings:
+        bitDatas:
+          data1: 140666587840333
+          data2: 13763000512783810584
+        lodBias: 1
+        lodBiasMode: 0
+        lodBiasQualityLevel: 0
+        maximumLODLevel: 0
+        maximumLODLevelMode: 0
+        maximumLODLevelQualityLevel: 0
+        sssQualityMode: 0
+        sssQualityLevel: 0
+        sssCustomSampleBudget: 20
+        msaaMode: 1
+        materialQuality: 0
+      renderingPathCustomFrameSettingsOverrideMask:
+        mask:
+          data1: 0
+          data2: 0
+      bufferClearing:
+        clearColorMode: 0
+        backgroundColorHDR: {r: 0.023529412, g: 0.07058824, b: 0.1882353, a: 0}
+        clearDepth: 1
+      volumes:
+        layerMask:
+          serializedVersion: 2
+          m_Bits: 1
+        anchorOverride: {fileID: 0}
+      frustum:
+        mode: 0
+        aspect: 1
+        farClipPlaneRaw: 1000
+        nearClipPlaneRaw: 0.3
+        fieldOfView: 90
+        projectionMatrix:
+          e00: 1
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 1
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 1
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+      culling:
+        useOcclusionCulling: 1
+        cullingMask:
+          serializedVersion: 2
+          m_Bits: 4294967295
+        sceneCullingMaskOverride: 0
+      invertFaceCulling: 0
+      flipYMode: 0
+      probeLayerMask:
+        serializedVersion: 2
+        m_Bits: 4294967295
+      defaultFrameSettings: 0
+      m_ObsoleteRenderingPath: 0
+      m_ObsoleteFrameSettings:
+        overrides: 0
+        enableShadow: 0
+        enableContactShadows: 0
+        enableShadowMask: 0
+        enableSSR: 0
+        enableSSAO: 0
+        enableSubsurfaceScattering: 0
+        enableTransmission: 0
+        enableAtmosphericScattering: 0
+        enableVolumetrics: 0
+        enableReprojectionForVolumetrics: 0
+        enableLightLayers: 0
+        enableExposureControl: 1
+        diffuseGlobalDimmer: 0
+        specularGlobalDimmer: 0
+        shaderLitMode: 0
+        enableDepthPrepassWithDeferredRendering: 0
+        enableTransparentPrepass: 0
+        enableMotionVectors: 0
+        enableObjectMotionVectors: 0
+        enableDecals: 0
+        enableRoughRefraction: 0
+        enableTransparentPostpass: 0
+        enableDistortion: 0
+        enablePostprocess: 0
+        enableOpaqueObjects: 0
+        enableTransparentObjects: 0
+        enableRealtimePlanarReflection: 0
+        enableMSAA: 0
+        enableAsyncCompute: 0
+        runLightListAsync: 0
+        runSSRAsync: 0
+        runSSAOAsync: 0
+        runContactShadowsAsync: 0
+        runVolumeVoxelizationAsync: 0
+        lightLoopSettings:
+          overrides: 0
+          enableDeferredTileAndCluster: 0
+          enableComputeLightEvaluation: 0
+          enableComputeLightVariants: 0
+          enableComputeMaterialVariants: 0
+          enableFptlForForwardOpaque: 0
+          enableBigTilePrepass: 0
+          isFptlEnabled: 0
+    roughReflections: 1
+    distanceBasedRoughness: 0
+  m_ProbeSettingsOverride:
+    probe: 0
+    camera:
+      camera: 0
+  m_ProxyVolume: {fileID: 0}
+  m_BakedTexture: {fileID: 0}
+  m_CustomTexture: {fileID: 8900000, guid: 5bdbcbbb059d014448475e24672fe9e8, type: 3}
+  m_BakedRenderData:
+    m_WorldToCameraRHS:
+      e00: 0
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 0
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 0
+    m_ProjectionMatrix:
+      e00: 0
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 0
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 0
+    m_CapturePosition: {x: 0, y: 0, z: 0}
+    m_CaptureRotation: {x: 0, y: 0, z: 0, w: 0}
+    m_FieldOfView: 0
+    m_Aspect: 0
+  m_CustomRenderData:
+    m_WorldToCameraRHS:
+      e00: 0
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 0
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 0
+    m_ProjectionMatrix:
+      e00: 0
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 0
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 0
+    m_CapturePosition: {x: 0, y: 0, z: 0}
+    m_CaptureRotation: {x: 0, y: 0, z: 0, w: 0}
+    m_FieldOfView: 0
+    m_Aspect: 0
+  m_HasValidSHForNormalization: 0
+  m_SHForNormalization:
+    sh[ 0]: 0
+    sh[ 1]: 0
+    sh[ 2]: 0
+    sh[ 3]: 0
+    sh[ 4]: 0
+    sh[ 5]: 0
+    sh[ 6]: 0
+    sh[ 7]: 0
+    sh[ 8]: 0
+    sh[ 9]: 0
+    sh[10]: 0
+    sh[11]: 0
+    sh[12]: 0
+    sh[13]: 0
+    sh[14]: 0
+    sh[15]: 0
+    sh[16]: 0
+    sh[17]: 0
+    sh[18]: 0
+    sh[19]: 0
+    sh[20]: 0
+    sh[21]: 0
+    sh[22]: 0
+    sh[23]: 0
+    sh[24]: 0
+    sh[25]: 0
+    sh[26]: 0
+  m_SHValidForCapturePosition: {x: 0, y: 0, z: 0}
+  m_SHValidForSourcePosition: {x: 0, y: 0, z: 0}
+  m_HDProbeVersion: 3
+  m_ObsoleteInfiniteProjection: 1
+  m_ObsoleteInfluenceVolume:
+    m_Shape: 0
+    m_BoxSize: {x: 10, y: 10, z: 10}
+    m_BoxBlendDistancePositive: {x: 1, y: 1, z: 1}
+    m_BoxBlendDistanceNegative: {x: 1, y: 1, z: 1}
+    m_BoxBlendNormalDistancePositive: {x: 0, y: 0, z: 0}
+    m_BoxBlendNormalDistanceNegative: {x: 0, y: 0, z: 0}
+    m_BoxSideFadePositive: {x: 1, y: 1, z: 1}
+    m_BoxSideFadeNegative: {x: 1, y: 1, z: 1}
+    m_SphereRadius: 3
+    m_SphereBlendDistance: 0
+    m_SphereBlendNormalDistance: 0
+    m_EditorAdvancedModeBlendDistancePositive: {x: 0, y: 0, z: 0}
+    m_EditorAdvancedModeBlendDistanceNegative: {x: 0, y: 0, z: 0}
+    m_EditorSimplifiedModeBlendDistance: 0
+    m_EditorAdvancedModeBlendNormalDistancePositive: {x: 0, y: 0, z: 0}
+    m_EditorAdvancedModeBlendNormalDistanceNegative: {x: 0, y: 0, z: 0}
+    m_EditorSimplifiedModeBlendNormalDistance: 0
+    m_EditorAdvancedModeEnabled: 0
+    m_EditorAdvancedModeFaceFadePositive: {x: 1, y: 1, z: 1}
+    m_EditorAdvancedModeFaceFadeNegative: {x: 1, y: 1, z: 1}
+    m_Version: 1
+    m_ObsoleteSphereBaseOffset: {x: 0, y: 0, z: 0}
+    m_ObsoleteOffset: {x: 0, y: 0, z: 0}
+  m_ObsoleteFrameSettings:
+    overrides: 0
+    enableShadow: 0
+    enableContactShadows: 0
+    enableShadowMask: 0
+    enableSSR: 0
+    enableSSAO: 0
+    enableSubsurfaceScattering: 0
+    enableTransmission: 0
+    enableAtmosphericScattering: 0
+    enableVolumetrics: 0
+    enableReprojectionForVolumetrics: 0
+    enableLightLayers: 0
+    enableExposureControl: 1
+    diffuseGlobalDimmer: 0
+    specularGlobalDimmer: 0
+    shaderLitMode: 0
+    enableDepthPrepassWithDeferredRendering: 0
+    enableTransparentPrepass: 0
+    enableMotionVectors: 0
+    enableObjectMotionVectors: 0
+    enableDecals: 0
+    enableRoughRefraction: 0
+    enableTransparentPostpass: 0
+    enableDistortion: 0
+    enablePostprocess: 0
+    enableOpaqueObjects: 0
+    enableTransparentObjects: 0
+    enableRealtimePlanarReflection: 0
+    enableMSAA: 0
+    enableAsyncCompute: 0
+    runLightListAsync: 0
+    runSSRAsync: 0
+    runSSAOAsync: 0
+    runContactShadowsAsync: 0
+    runVolumeVoxelizationAsync: 0
+    lightLoopSettings:
+      overrides: 0
+      enableDeferredTileAndCluster: 0
+      enableComputeLightEvaluation: 0
+      enableComputeLightVariants: 0
+      enableComputeMaterialVariants: 0
+      enableFptlForForwardOpaque: 0
+      enableBigTilePrepass: 0
+      isFptlEnabled: 0
+  m_ObsoleteMultiplier: 1
+  m_ObsoleteWeight: 1
+  m_ObsoleteMode: 0
+  m_ObsoleteLightLayers: 1
+  m_ObsoleteCaptureSettings:
+    overrides: 0
+    clearColorMode: 0
+    backgroundColorHDR: {r: 0.023529412, g: 0.07058824, b: 0.1882353, a: 0}
+    clearDepth: 1
+    cullingMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    useOcclusionCulling: 1
+    volumeLayerMask:
+      serializedVersion: 2
+      m_Bits: 1
+    volumeAnchorOverride: {fileID: 0}
+    projection: 0
+    nearClipPlane: 0.3
+    farClipPlane: 1000
+    fieldOfView: 90
+    orthographicSize: 5
+    renderingPath: 0
+    shadowDistance: 100
+  m_ReflectionProbeVersion: 9
+  m_ObsoleteInfluenceShape: 0
+  m_ObsoleteInfluenceSphereRadius: 3
+  m_ObsoleteBlendDistancePositive: {x: 1, y: 1, z: 1}
+  m_ObsoleteBlendDistanceNegative: {x: 1, y: 1, z: 1}
+  m_ObsoleteBlendNormalDistancePositive: {x: 0, y: 0, z: 0}
+  m_ObsoleteBlendNormalDistanceNegative: {x: 0, y: 0, z: 0}
+  m_ObsoleteBoxSideFadePositive: {x: 1, y: 1, z: 1}
+  m_ObsoleteBoxSideFadeNegative: {x: 1, y: 1, z: 1}
+--- !u!215 &1638696453
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638696451}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 2
+  m_RefreshMode: 2
+  m_TimeSlicingMode: 0
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 2600, y: 750, z: 2600}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &1638696454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638696451}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 115, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1697402665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1697402668}
+  - component: {fileID: 1697402667}
+  - component: {fileID: 1697402666}
+  m_Layer: 29
+  m_Name: Meridian - Open Graph
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1697402666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697402665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e4ee9d65b172748a3cd89fbf3f95c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Parent: {fileID: 1697402668}
+  Groups: []
+  Items: []
+  GeneratedMeshes: []
+--- !u!114 &1697402667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697402665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1518408817, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GraphId: 18576d504c424b80a4a258483fac6bce
+  AutoGenerate: 0
+  SubGraph: {fileID: 0}
+  SubGraphSyncedVersion: 0
+  GraphData:
+    Nodes:
+    - rid: 778510599461536051
+    - rid: 778510599461536052
+    - rid: 778510599461536053
+    - rid: 778510599461536054
+    - rid: 778510599461536055
+    - rid: 778510599461536056
+    - rid: 778510599461536057
+    - rid: 778510599461536058
+    - rid: 778510599461536059
+    - rid: 778510599461536060
+    - rid: 778510599461536061
+    - rid: 778510599461536062
+    - rid: 778510599461536063
+    - rid: 778510599461536064
+    - rid: 778510599461536065
+    - rid: 778510599461536066
+    - rid: 778510599461536067
+    - rid: 778510599461536068
+    - rid: 778510599461536069
+    - rid: 778510599461536070
+    - rid: 778510599461536071
+    - rid: 778510599461536072
+    - rid: 778510599461536073
+    - rid: 778510599461536074
+    - rid: 778510599461536075
+    - rid: 778510599461536076
+    - rid: 778510599461536077
+    - rid: 778510599461536078
+    - rid: 778510599461536079
+    - rid: 778510599461536080
+    - rid: 778510599461536081
+    - rid: 778510599461536082
+    - rid: 778510599461536083
+    - rid: 778510599461536084
+    - rid: 778510599461536085
+    - rid: 778510599461536086
+    - rid: 778510599461536087
+    - rid: 778510599461536088
+    - rid: 778510599461536089
+    - rid: 778510599461536090
+    - rid: 778510599461536091
+    - rid: 778510599461536092
+    - rid: 778510599461536093
+    - rid: 778510599461536094
+    - rid: 778510599461536095
+    - rid: 778510599461536096
+    - rid: 778510599461536097
+    - rid: 778510599461536098
+    - rid: 778510599461536099
+    - rid: 778510599461536100
+    - rid: 778510599461536101
+    - rid: 778510599461536102
+    - rid: 778510599461536103
+    Edges:
+    - FromNodeId: 2
+      FromPort: Results
+      ToNodeId: 3
+      ToPort: Boundary
+    - FromNodeId: 4
+      FromPort: o5
+      ToNodeId: 5
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 5
+      ToPort: Sites
+    - FromNodeId: 5
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 6
+      FromPort: o7
+      ToNodeId: 7
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 7
+      ToPort: Sites
+    - FromNodeId: 7
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 8
+      FromPort: o13
+      ToNodeId: 9
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 9
+      ToPort: Sites
+    - FromNodeId: 9
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 10
+      FromPort: o4
+      ToNodeId: 11
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 11
+      ToPort: Sites
+    - FromNodeId: 11
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 12
+      FromPort: o4
+      ToNodeId: 13
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 13
+      ToPort: Sites
+    - FromNodeId: 13
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 14
+      FromPort: o4
+      ToNodeId: 15
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 15
+      ToPort: Sites
+    - FromNodeId: 15
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 16
+      FromPort: o4
+      ToNodeId: 17
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 17
+      ToPort: Sites
+    - FromNodeId: 17
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 18
+      FromPort: o7
+      ToNodeId: 19
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 19
+      ToPort: Sites
+    - FromNodeId: 19
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 20
+      FromPort: o5
+      ToNodeId: 21
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 21
+      ToPort: Sites
+    - FromNodeId: 21
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 22
+      FromPort: o13
+      ToNodeId: 23
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 23
+      ToPort: Sites
+    - FromNodeId: 23
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 24
+      FromPort: o13
+      ToNodeId: 25
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 25
+      ToPort: Sites
+    - FromNodeId: 25
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 26
+      FromPort: o13
+      ToNodeId: 27
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 27
+      ToPort: Sites
+    - FromNodeId: 27
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 28
+      FromPort: o13
+      ToNodeId: 29
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 29
+      ToPort: Sites
+    - FromNodeId: 29
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 30
+      FromPort: o9
+      ToNodeId: 31
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 31
+      ToPort: Sites
+    - FromNodeId: 31
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 32
+      FromPort: o8
+      ToNodeId: 33
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 33
+      ToPort: Sites
+    - FromNodeId: 33
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 34
+      FromPort: o11
+      ToNodeId: 35
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 35
+      ToPort: Sites
+    - FromNodeId: 35
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 36
+      FromPort: o6
+      ToNodeId: 37
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 37
+      ToPort: Sites
+    - FromNodeId: 37
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 38
+      FromPort: o7
+      ToNodeId: 39
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 39
+      ToPort: Sites
+    - FromNodeId: 39
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 40
+      FromPort: o8
+      ToNodeId: 41
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 41
+      ToPort: Sites
+    - FromNodeId: 41
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 42
+      FromPort: o8
+      ToNodeId: 43
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 43
+      ToPort: Sites
+    - FromNodeId: 43
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 44
+      FromPort: o6
+      ToNodeId: 45
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 45
+      ToPort: Sites
+    - FromNodeId: 45
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 46
+      FromPort: o8
+      ToNodeId: 47
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 47
+      ToPort: Sites
+    - FromNodeId: 47
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 48
+      FromPort: o7
+      ToNodeId: 49
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 49
+      ToPort: Sites
+    - FromNodeId: 49
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 50
+      FromPort: o7
+      ToNodeId: 51
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 51
+      ToPort: Sites
+    - FromNodeId: 51
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 52
+      FromPort: o8
+      ToNodeId: 53
+      ToPort: Model
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 53
+      ToPort: Sites
+    - FromNodeId: 53
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    NextNodeId: 54
+    Variables: []
+  Variables: []
+  InstanceMakerComponents:
+  - {fileID: 1697402666}
+  GeneratedVersions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 778510599461536051
+      type: {class: ResultNode, ns: PCG, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: 1695, y: 87}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Result
+    - rid: 778510599461536052
+      type: {class: SplineNode, ns: PCG.Splines, asm: PCG.Splines}
+      data:
+        NodeId: 2
+        NodePosition: {x: 20, y: 100}
+        NodeCollapsed: 0
+        NodeWidth: 206
+        NodeTitle: 01   City boundary
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Splines:
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: -745
+              y: 0
+              z: -501
+            TangentIn:
+              x: -0
+              y: -0
+              z: -161.4829
+            TangentOut:
+              x: 0
+              y: 0
+              z: 199.97885
+            Rotation:
+              value:
+                x: 0
+                y: -0.14312138
+                z: -0
+                w: 0.98970515
+          - Position:
+              x: -558
+              y: 0
+              z: 359
+            TangentIn:
+              x: -0
+              y: -0
+              z: -230.70464
+            TangentOut:
+              x: 0
+              y: 0
+              z: 186.26851
+            Rotation:
+              value:
+                x: 0
+                y: 0.20796767
+                z: 0
+                w: 0.9781357
+          - Position:
+              x: -269
+              y: 0
+              z: 721
+            TangentIn:
+              x: -0
+              y: -0
+              z: -162.06569
+            TangentOut:
+              x: 0
+              y: 0
+              z: 187.49446
+            Rotation:
+              value:
+                x: 0
+                y: 0.5408238
+                z: 0
+                w: 0.84113586
+          - Position:
+              x: 448
+              y: 0
+              z: 740
+            TangentIn:
+              x: -0
+              y: -0
+              z: -193.09482
+            TangentOut:
+              x: 0
+              y: 0
+              z: 172.03584
+            Rotation:
+              value:
+                x: 0
+                y: 0.82883024
+                z: 0
+                w: 0.5595001
+          - Position:
+              x: 784
+              y: 0
+              z: 360
+            TangentIn:
+              x: -0
+              y: -0
+              z: -185.21292
+            TangentOut:
+              x: 0
+              y: 0
+              z: 223.8393
+            Rotation:
+              value:
+                x: 0
+                y: 0.9927158
+                z: 0
+                w: 0.12048001
+          - Position:
+              x: 648
+              y: 0
+              z: -525
+            TangentIn:
+              x: -0
+              y: -0
+              z: -195.04492
+            TangentOut:
+              x: 0
+              y: 0
+              z: 140.3671
+            Rotation:
+              value:
+                x: 0
+                y: 0.9670769
+                z: 0
+                w: -0.25448436
+          - Position:
+              x: 362
+              y: 0
+              z: -697
+            TangentIn:
+              x: -0
+              y: -0
+              z: -141.89932
+            TangentOut:
+              x: 0
+              y: 0
+              z: 185.17422
+            Rotation:
+              value:
+                x: 0
+                y: 0.8042297
+                z: 0
+                w: -0.5943186
+          - Position:
+              x: -375
+              y: 0
+              z: -780
+            TangentIn:
+              x: -0
+              y: -0
+              z: -196.43694
+            TangentOut:
+              x: 0
+              y: 0
+              z: 167.93488
+            Rotation:
+              value:
+                x: 0
+                y: -0.6190155
+                z: -0
+                w: 0.78537875
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 1
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        Links:
+          m_KnotsLink: []
+    - rid: 778510599461536053
+      type: {class: DistrictGridNode, ns: PCG.Geometry.Examples, asm: PCG.Meridian}
+      data:
+        NodeId: 3
+        NodePosition: {x: 274, y: 66}
+        NodeCollapsed: 0
+        NodeWidth: 272
+        NodeTitle: 02   Districts and roads
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Seed: 331
+        Traffic: 1
+        Origin: {x: 0, y: 0}
+        Pitch: 96
+        HubRadius: 1
+        Downtown: {x: 124, y: 244}
+        Falloff: 623
+        Rules:
+        - Zone: 0
+          Models: 00000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 1
+          Models: 01000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 3
+          Models: 02000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 5
+          Models: 03000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 4
+          Models: 04000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 7
+          Models: 05000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 6
+          Models: 06000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 8
+          Models: 07000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 5
+          Models: 07000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 4
+          Models: 07000000
+          OuterModels: 
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 1
+        - Zone: 2
+          Models: 0d0000000e0000000f00000010000000110000001200000013000000140000000f000000110000000e00000014000000
+          OuterModels: 1300000014000000150000001600000017000000180000000700000015000000160000001700000018000000
+          Offset: {x: 0, y: 0, z: 0}
+          Yaw: 0
+          Copies: 1
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0.86, y: 1.2}
+          EdgeHeight: 0.79
+          Probability: 1
+        - Zone: 2
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 15, y: 0.16, z: -37}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.68, y: 1.12}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.95
+        - Zone: 2
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: -15, y: 0.16, z: -37}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.64, y: 1.03}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.58
+        - Zone: 5
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 29, y: 0.18, z: -22}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.82, y: 1.38}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.87
+        - Zone: 5
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 19, y: 0.18, z: -28}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.76, y: 1.09}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.69
+        - Zone: 4
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 29, y: 0.18, z: -22}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.82, y: 1.38}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.87
+        - Zone: 4
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 19, y: 0.18, z: -28}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.76, y: 1.09}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.69
+        - Zone: 8
+          Models: 08000000
+          OuterModels: 
+          Offset: {x: 18, y: 0.18, z: 32}
+          Yaw: 0
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          QuarterTurn: 1
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0.57, y: 0.71}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.98
+        - Zone: 1
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -19, y: 0, z: -41.7}
+          Yaw: -90
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 9, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.63
+        - Zone: 1
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 13, y: 0, z: -45.7}
+          Yaw: -90
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 12, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.6
+        - Zone: 1
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 17, y: 0, z: -41.7}
+          Yaw: -90
+          Copies: 4
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 9, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.4
+        - Zone: 5
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 2.36, y: 7, z: -37.2}
+          Yaw: 0
+          Copies: 2
+          Repeats: 4
+          Step: {x: 0, y: 0, z: 22.8}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 5
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 5.95, y: 7, z: -31.2}
+          Yaw: 0
+          Copies: 2
+          Repeats: 4
+          Step: {x: 0, y: 0, z: 22.8}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 4
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -37.2, y: 14, z: -2.36}
+          Yaw: 90
+          Copies: 2
+          Repeats: 4
+          Step: {x: 22.8, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 4
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -31.2, y: 14, z: -5.95}
+          Yaw: 90
+          Copies: 2
+          Repeats: 4
+          Step: {x: 22.8, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 2.36, y: 7, z: -128.4}
+          Yaw: 0
+          Copies: 2
+          Repeats: 12
+          Step: {x: 0, y: 0, z: 22.8}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 5.95, y: 7, z: -122.4}
+          Yaw: 0
+          Copies: 2
+          Repeats: 12
+          Step: {x: 0, y: 0, z: 22.8}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -128.4, y: 14, z: -2.36}
+          Yaw: 90
+          Copies: 2
+          Repeats: 12
+          Step: {x: 22.8, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -122.4, y: 14, z: -5.95}
+          Yaw: 90
+          Copies: 2
+          Repeats: 12
+          Step: {x: 22.8, y: 0, z: 0}
+          Slope: 0
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.74
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 95.01032, y: 13.223554, z: 17.23933}
+          Yaw: -71.1
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 2.033934
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.83
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -17.23933, y: 7.8264465, z: 95.01032}
+          Yaw: -161.1
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: -2.033934
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.78
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 68.52165, y: 11.951584, z: 29.95901}
+          Yaw: -57.6
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 2.824704
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.83
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -29.95901, y: 9.098416, z: 68.52165}
+          Yaw: -147.6
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: -2.824704
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.78
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 37.946198, y: 9.789802, z: 57.34467}
+          Yaw: -38.7
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 3.004926
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.83
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -57.34467, y: 11.260199, z: 37.946198}
+          Yaw: -128.7
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: -3.004926
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.78
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 20.015059, y: 8.11375, z: 87.66457}
+          Yaw: -22.5
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 2.29875
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.83
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -87.66457, y: 12.93625, z: 20.015059}
+          Yaw: -112.5
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: -2.29875
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.78
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: 14.427105, y: 7.500256, z: 104.413765}
+          Yaw: -14.4
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: 1.647744
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.83
+        - Zone: 3
+          Models: 0900000009000000090000000a0000000a0000000b0000000c000000
+          OuterModels: 
+          Offset: {x: -104.413765, y: 13.549744, z: 14.427105}
+          Yaw: -104.4
+          Copies: 2
+          Repeats: 1
+          Step: {x: 0, y: 0, z: 0}
+          Slope: -1.647744
+          Traffic: 1
+          QuarterTurn: 0
+          Jitter: {x: 0, y: 0}
+          SizeRange: {x: 0, y: 0}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 1
+          Probability: 0.78
+    - rid: 778510599461536054
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: 657, y: -2361}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Basin
+        SubGraph: {fileID: 11400000, guid: b6c3d40fe375aea4b85bfd1653215837, type: 2}
+        VariableValues: []
+    - rid: 778510599461536055
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 5
+        NodePosition: {x: 1171, y: -2361}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Basin  /  0
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 0
+        SmoothSeams: 1
+    - rid: 778510599461536056
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: 657, y: -2157}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Boulevard
+        SubGraph: {fileID: 11400000, guid: 439689ea07569144bb14596edb683b70, type: 2}
+        VariableValues: []
+    - rid: 778510599461536057
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 7
+        NodePosition: {x: 1171, y: -2157}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Boulevard  /  1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 1
+        SmoothSeams: 0
+    - rid: 778510599461536058
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 8
+        NodePosition: {x: 657, y: -1953}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Interchange
+        SubGraph: {fileID: 11400000, guid: dbf4036d84a0f7d4698fea3aff88644a, type: 2}
+        VariableValues: []
+    - rid: 778510599461536059
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 9
+        NodePosition: {x: 1171, y: -1953}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Interchange  /  2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 2
+        SmoothSeams: 0
+    - rid: 778510599461536060
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 10
+        NodePosition: {x: 657, y: -1749}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: North Viaduct
+        SubGraph: {fileID: 11400000, guid: ab8a77ae73e565545bb82598efafd75d, type: 2}
+        VariableValues: []
+    - rid: 778510599461536061
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 11
+        NodePosition: {x: 1171, y: -1749}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: North Viaduct  /  3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 3
+        SmoothSeams: 0
+    - rid: 778510599461536062
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 12
+        NodePosition: {x: 657, y: -1545}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: East Viaduct
+        SubGraph: {fileID: 11400000, guid: 3d8c7839d131a3242a1062ff8963a408, type: 2}
+        VariableValues: []
+    - rid: 778510599461536063
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 13
+        NodePosition: {x: 1171, y: -1545}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: East Viaduct  /  4
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 4
+        SmoothSeams: 0
+    - rid: 778510599461536064
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 14
+        NodePosition: {x: 657, y: -1341}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: North Approach
+        SubGraph: {fileID: 11400000, guid: 2d494c42849221845a19adcd2f8aaffe, type: 2}
+        VariableValues: []
+    - rid: 778510599461536065
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 15
+        NodePosition: {x: 1171, y: -1341}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: North Approach  /  5
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 5
+        SmoothSeams: 0
+    - rid: 778510599461536066
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 16
+        NodePosition: {x: 657, y: -1137}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: East Approach
+        SubGraph: {fileID: 11400000, guid: 70d7d6efd77c53f4984154bf51e2f37c, type: 2}
+        VariableValues: []
+    - rid: 778510599461536067
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 17
+        NodePosition: {x: 1171, y: -1137}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: East Approach  /  6
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 6
+        SmoothSeams: 0
+    - rid: 778510599461536068
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 18
+        NodePosition: {x: 657, y: -933}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Common
+        SubGraph: {fileID: 11400000, guid: 31dd8ace57e6c8141a4a760e2399dd33, type: 2}
+        VariableValues: []
+    - rid: 778510599461536069
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 19
+        NodePosition: {x: 1171, y: -933}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Common  /  7
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 7
+        SmoothSeams: 0
+    - rid: 778510599461536070
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 20
+        NodePosition: {x: 657, y: -729}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Plane Tree
+        SubGraph: {fileID: 11400000, guid: 879aad77469f1ac45b666e4d56927683, type: 2}
+        VariableValues: []
+    - rid: 778510599461536071
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 21
+        NodePosition: {x: 1171, y: -729}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Plane Tree  /  8
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 8
+        SmoothSeams: 1
+    - rid: 778510599461536072
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 22
+        NodePosition: {x: 657, y: -525}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Pearl Car
+        SubGraph: {fileID: 11400000, guid: 0a7d0fa637f489744a7bc5ecdef26b30, type: 2}
+        VariableValues: []
+    - rid: 778510599461536073
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 23
+        NodePosition: {x: 1171, y: -525}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Pearl Car  /  9
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 9
+        SmoothSeams: 1
+    - rid: 778510599461536074
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 24
+        NodePosition: {x: 657, y: -321}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Ink Car
+        SubGraph: {fileID: 11400000, guid: 554fe6234d1138c4c800b67e6c16a076, type: 2}
+        VariableValues: []
+    - rid: 778510599461536075
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 25
+        NodePosition: {x: 1171, y: -321}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Ink Car  /  10
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 10
+        SmoothSeams: 1
+    - rid: 778510599461536076
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 26
+        NodePosition: {x: 657, y: -117}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Taxi Car
+        SubGraph: {fileID: 11400000, guid: 1fefe3e465b8e7b48ae8039ade0ac693, type: 2}
+        VariableValues: []
+    - rid: 778510599461536077
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 27
+        NodePosition: {x: 1171, y: -117}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Taxi Car  /  11
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 11
+        SmoothSeams: 1
+    - rid: 778510599461536078
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 28
+        NodePosition: {x: 657, y: 87}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Ruby Car
+        SubGraph: {fileID: 11400000, guid: 56866241c2be18d4c980b8f7c10d208f, type: 2}
+        VariableValues: []
+    - rid: 778510599461536079
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 29
+        NodePosition: {x: 1171, y: 87}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Ruby Car  /  12
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 12
+        SmoothSeams: 1
+    - rid: 778510599461536080
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 30
+        NodePosition: {x: 657, y: 291}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Atlas
+        SubGraph: {fileID: 11400000, guid: 9d50a8ebc0359284d960a410af00beef, type: 2}
+        VariableValues: []
+    - rid: 778510599461536081
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 31
+        NodePosition: {x: 1171, y: 291}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Atlas  /  13
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 13
+        SmoothSeams: 0
+    - rid: 778510599461536082
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 32
+        NodePosition: {x: 657, y: 495}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Exchange
+        SubGraph: {fileID: 11400000, guid: b79d0c8bc75440443a05585af01a51ea, type: 2}
+        VariableValues: []
+    - rid: 778510599461536083
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 33
+        NodePosition: {x: 1171, y: 495}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Exchange  /  14
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 14
+        SmoothSeams: 0
+    - rid: 778510599461536084
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 34
+        NodePosition: {x: 657, y: 699}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Cascade
+        SubGraph: {fileID: 11400000, guid: 777c991f25a12ed478ec2a8dd9653d12, type: 2}
+        VariableValues: []
+    - rid: 778510599461536085
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 35
+        NodePosition: {x: 1171, y: 699}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Cascade  /  15
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 15
+        SmoothSeams: 0
+    - rid: 778510599461536086
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 36
+        NodePosition: {x: 657, y: 903}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Orion
+        SubGraph: {fileID: 11400000, guid: 71ed00328571f204b8669e1f189f25d3, type: 2}
+        VariableValues: []
+    - rid: 778510599461536087
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 37
+        NodePosition: {x: 1171, y: 903}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Orion  /  16
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 16
+        SmoothSeams: 0
+    - rid: 778510599461536088
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 38
+        NodePosition: {x: 657, y: 1107}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Palisade
+        SubGraph: {fileID: 11400000, guid: edc153e1bba246c4fa6d51e8827c5f38, type: 2}
+        VariableValues: []
+    - rid: 778510599461536089
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 39
+        NodePosition: {x: 1171, y: 1107}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Palisade  /  17
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 17
+        SmoothSeams: 0
+    - rid: 778510599461536090
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 40
+        NodePosition: {x: 657, y: 1311}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Helix
+        SubGraph: {fileID: 11400000, guid: fd2c4ed2026b20f419e05afc0172b7a9, type: 2}
+        VariableValues: []
+    - rid: 778510599461536091
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 41
+        NodePosition: {x: 1171, y: 1311}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Helix  /  18
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 18
+        SmoothSeams: 0
+    - rid: 778510599461536092
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 42
+        NodePosition: {x: 657, y: 1515}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Hamilton
+        SubGraph: {fileID: 11400000, guid: c55c65b44a3db3745a57c7fe957a3523, type: 2}
+        VariableValues: []
+    - rid: 778510599461536093
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 43
+        NodePosition: {x: 1171, y: 1515}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Hamilton  /  19
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 19
+        SmoothSeams: 0
+    - rid: 778510599461536094
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 44
+        NodePosition: {x: 657, y: 1719}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Union
+        SubGraph: {fileID: 11400000, guid: 76f0938929f5dbd4d8aee342b23b48ff, type: 2}
+        VariableValues: []
+    - rid: 778510599461536095
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 45
+        NodePosition: {x: 1171, y: 1719}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Union  /  20
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 20
+        SmoothSeams: 0
+    - rid: 778510599461536096
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 46
+        NodePosition: {x: 657, y: 1923}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Terraces
+        SubGraph: {fileID: 11400000, guid: 6d1122d1897d4ee4a839032b74becb86, type: 2}
+        VariableValues: []
+    - rid: 778510599461536097
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 47
+        NodePosition: {x: 1171, y: 1923}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Terraces  /  21
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 21
+        SmoothSeams: 0
+    - rid: 778510599461536098
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 48
+        NodePosition: {x: 657, y: 2127}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Montrose
+        SubGraph: {fileID: 11400000, guid: ac01ce8a7e2d7224f8790f460dc95c18, type: 2}
+        VariableValues: []
+    - rid: 778510599461536099
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 49
+        NodePosition: {x: 1171, y: 2127}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Montrose  /  22
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 22
+        SmoothSeams: 0
+    - rid: 778510599461536100
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 50
+        NodePosition: {x: 657, y: 2331}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Gallery
+        SubGraph: {fileID: 11400000, guid: 07b46b41a27ff5643b7ebcbc04a82050, type: 2}
+        VariableValues: []
+    - rid: 778510599461536101
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 51
+        NodePosition: {x: 1171, y: 2331}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Gallery  /  23
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 23
+        SmoothSeams: 0
+    - rid: 778510599461536102
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 52
+        NodePosition: {x: 657, y: 2535}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Canopy
+        SubGraph: {fileID: 11400000, guid: 9a43434b61240684189ee598b11382d6, type: 2}
+        VariableValues: []
+    - rid: 778510599461536103
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 53
+        NodePosition: {x: 1171, y: 2535}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Canopy  /  24
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 24
+        SmoothSeams: 0
+--- !u!4 &1697402668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697402665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &97823086785965637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2716995114988231105}
+  - component: {fileID: 493518600707421580}
+  - component: {fileID: 4894401405048195025}
+  m_Layer: 29
+  m_Name: Sky bounce
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &374838788480660967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5009365040044496963}
+  - component: {fileID: 4392092860338336002}
+  - component: {fileID: 9035786381322366689}
+  m_Layer: 29
+  m_Name: Late afternoon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &493518600707421580
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97823086785965637}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 0.67, g: 0.81, b: 1, a: 1}
+  m_Intensity: 1610
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!108 &599425714518168002
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081858494288278559}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 0.67, g: 0.81, b: 1, a: 1}
+  m_Intensity: 1610
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!1 &749979324453849141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4662142421213665925}
+  - component: {fileID: 4855756462739824806}
+  - component: {fileID: 5280002601366319522}
+  m_Layer: 29
+  m_Name: Sky bounce
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &877630336629635315
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6654551986427398976}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.12
+  far clip plane: 6500
+  field of view: 47
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 0
+  m_AllowMSAA: 0
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!1 &1611191878191865787
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7236875055735620270}
+  m_Layer: 29
+  m_Name: Daylight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2440265775515739776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3821067055567607367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 999
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 26395a7a58721c74aba2469cf200d2cb, type: 2}
+--- !u!4 &2716995114988231105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97823086785965637}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.19860928, y: -0.08540606, z: 0.017376058, w: 0.9761958}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3475228223025551920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6654551986427398976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23c1ce4fb46143f46bc5cb5224c934f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clearColorMode: 0
+  backgroundColorHDR: {r: 0.025, g: 0.07, b: 0.19, a: 0}
+  clearDepth: 1
+  volumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  volumeAnchorOverride: {fileID: 0}
+  antialiasing: 3
+  SMAAQuality: 2
+  dithering: 0
+  stopNaNs: 0
+  taaSharpenStrength: 0.5
+  TAAQuality: 1
+  taaHistorySharpening: 0.35
+  taaAntiFlicker: 0.5
+  taaMotionVectorRejection: 0
+  taaAntiHistoryRinging: 0
+  taaBaseBlendFactor: 0.875
+  taaJitterScale: 1
+  physicalParameters:
+    m_Iso: 200
+    m_ShutterSpeed: 0.005
+    m_Aperture: 16
+    m_FocusDistance: 10
+    m_BladeCount: 5
+    m_Curvature: {x: 2, y: 11}
+    m_BarrelClipping: 0.25
+    m_Anamorphism: 0
+  flipYMode: 0
+  xrRendering: 1
+  fullscreenPassthrough: 0
+  allowDynamicResolution: 0
+  customRenderingSettings: 0
+  invertFaceCulling: 0
+  probeLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hasPersistentHistory: 0
+  screenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  screenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  allowDeepLearningSuperSampling: 1
+  deepLearningSuperSamplingUseCustomQualitySettings: 0
+  deepLearningSuperSamplingQuality: 0
+  deepLearningSuperSamplingUseCustomAttributes: 0
+  deepLearningSuperSamplingUseOptimalSettings: 1
+  deepLearningSuperSamplingSharpening: 0
+  fsrOverrideSharpness: 0
+  fsrSharpness: 0.92
+  exposureTarget: {fileID: 0}
+  materialMipBias: 0
+  m_RenderingPathCustomFrameSettings:
+    bitDatas:
+      data1: 140666587840333
+      data2: 13763000512783810584
+    lodBias: 1
+    lodBiasMode: 0
+    lodBiasQualityLevel: 0
+    maximumLODLevel: 0
+    maximumLODLevelMode: 0
+    maximumLODLevelQualityLevel: 0
+    sssQualityMode: 0
+    sssQualityLevel: 0
+    sssCustomSampleBudget: 20
+    msaaMode: 1
+    materialQuality: 0
+  renderingPathCustomFrameSettingsOverrideMask:
+    mask:
+      data1: 0
+      data2: 0
+  defaultFrameSettings: 0
+  m_Version: 9
+  m_ObsoleteRenderingPath: 0
+  m_ObsoleteFrameSettings:
+    overrides: 0
+    enableShadow: 0
+    enableContactShadows: 0
+    enableShadowMask: 0
+    enableSSR: 0
+    enableSSAO: 0
+    enableSubsurfaceScattering: 0
+    enableTransmission: 0
+    enableAtmosphericScattering: 0
+    enableVolumetrics: 0
+    enableReprojectionForVolumetrics: 0
+    enableLightLayers: 0
+    enableExposureControl: 1
+    diffuseGlobalDimmer: 0
+    specularGlobalDimmer: 0
+    shaderLitMode: 0
+    enableDepthPrepassWithDeferredRendering: 0
+    enableTransparentPrepass: 0
+    enableMotionVectors: 0
+    enableObjectMotionVectors: 0
+    enableDecals: 0
+    enableRoughRefraction: 0
+    enableTransparentPostpass: 0
+    enableDistortion: 0
+    enablePostprocess: 0
+    enableOpaqueObjects: 0
+    enableTransparentObjects: 0
+    enableRealtimePlanarReflection: 0
+    enableMSAA: 0
+    enableAsyncCompute: 0
+    runLightListAsync: 0
+    runSSRAsync: 0
+    runSSAOAsync: 0
+    runContactShadowsAsync: 0
+    runVolumeVoxelizationAsync: 0
+    lightLoopSettings:
+      overrides: 0
+      enableDeferredTileAndCluster: 0
+      enableComputeLightEvaluation: 0
+      enableComputeLightVariants: 0
+      enableComputeMaterialVariants: 0
+      enableFptlForForwardOpaque: 0
+      enableBigTilePrepass: 0
+      isFptlEnabled: 0
+--- !u!1 &3821067055567607367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7743467538521795335}
+  - component: {fileID: 2440265775515739776}
+  m_Layer: 29
+  m_Name: Air
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &4392092860338336002
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374838788480660967}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 1, g: 0.65, b: 0.41, a: 1}
+  m_Intensity: 14700
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!4 &4662142421213665925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749979324453849141}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.21251933, y: 0.77892554, z: -0.3468, w: 0.4773262}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &4701090973219857229
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6654551986427398976}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.034474015, y: 0.19626042, z: -0.0069045178, w: 0.9799213}
+  m_LocalPosition: {x: -56, y: 111, z: -249}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4808759845600458118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081858494288278559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Intensity: 1610
+  m_EnableSpotReflector: 1
+  m_LuxAtDistance: 1
+  m_InnerSpotPercent: 0
+  m_SpotIESCutoffPercent: 100
+  m_LightDimmer: 1
+  m_VolumetricDimmer: 1
+  m_LightUnit: 2
+  m_FadeDistance: 10000
+  m_VolumetricFadeDistance: 10000
+  m_AffectDiffuse: 1
+  m_AffectSpecular: 0
+  m_NonLightmappedOnly: 0
+  m_ShapeWidth: 0.5
+  m_ShapeHeight: 0.5
+  m_AspectRatio: 1
+  m_ShapeRadius: 0.025
+  m_SoftnessScale: 1
+  m_UseCustomSpotLightShadowCone: 0
+  m_CustomSpotLightShadowCone: 30
+  m_MaxSmoothness: 0.99
+  m_ApplyRangeAttenuation: 1
+  m_DisplayAreaLightEmissiveMesh: 0
+  m_AreaLightCookie: {fileID: 0}
+  m_IESPoint: {fileID: 0}
+  m_IESSpot: {fileID: 0}
+  m_IncludeForRayTracing: 1
+  m_AreaLightShadowCone: 120
+  m_UseScreenSpaceShadows: 0
+  m_InteractsWithSky: 1
+  m_AngularDiameter: 0.5
+  m_FlareSize: 2
+  m_FlareTint: {r: 1, g: 1, b: 1, a: 1}
+  m_FlareFalloff: 4
+  m_SurfaceTexture: {fileID: 0}
+  m_SurfaceTint: {r: 1, g: 1, b: 1, a: 1}
+  m_Distance: 1.5e+11
+  m_UseRayTracedShadows: 0
+  m_NumRayTracingSamples: 4
+  m_FilterTracedShadow: 1
+  m_FilterSizeTraced: 16
+  m_SunLightConeAngle: 0.5
+  m_LightShadowRadius: 0.5
+  m_SemiTransparentShadow: 0
+  m_ColorShadow: 1
+  m_DistanceBasedFiltering: 0
+  m_EvsmExponent: 15
+  m_EvsmLightLeakBias: 0
+  m_EvsmVarianceBias: 0.00001
+  m_EvsmBlurPasses: 0
+  m_LightlayersMask: 1
+  m_LinkShadowLayers: 1
+  m_ShadowNearPlane: 0.1
+  m_BlockerSampleCount: 24
+  m_FilterSampleCount: 16
+  m_MinFilterSize: 0.1
+  m_KernelSize: 5
+  m_LightAngle: 1
+  m_MaxDepthBias: 0.001
+  m_ShadowResolution:
+    m_Override: 512
+    m_UseOverride: 1
+    m_Level: 0
+  m_ShadowDimmer: 1
+  m_VolumetricShadowDimmer: 1
+  m_ShadowFadeDistance: 10000
+  m_UseContactShadow:
+    m_Override: 0
+    m_UseOverride: 1
+    m_Level: 0
+  m_RayTracedContactShadow: 0
+  m_ShadowTint: {r: 0, g: 0, b: 0, a: 1}
+  m_PenumbraTint: 0
+  m_NormalBias: 0.75
+  m_SlopeBias: 0.5
+  m_ShadowUpdateMode: 0
+  m_AlwaysDrawDynamicShadows: 0
+  m_UpdateShadowOnLightMovement: 0
+  m_CachedShadowTranslationThreshold: 0.01
+  m_CachedShadowAngularThreshold: 0.5
+  m_BarnDoorAngle: 90
+  m_BarnDoorLength: 0.05
+  m_preserveCachedShadow: 0
+  m_OnDemandShadowRenderOnPlacement: 1
+  m_ShadowCascadeRatios:
+  - 0.05
+  - 0.2
+  - 0.3
+  m_ShadowCascadeBorders:
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  m_ShadowAlgorithm: 0
+  m_ShadowVariant: 0
+  m_ShadowPrecision: 0
+  useOldInspector: 0
+  useVolumetric: 1
+  featuresFoldout: 1
+  m_AreaLightEmissiveMeshShadowCastingMode: 0
+  m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
+  m_AreaLightEmissiveMeshLayer: -1
+  m_Version: 11
+  m_ObsoleteShadowResolutionTier: 1
+  m_ObsoleteUseShadowQualitySettings: 0
+  m_ObsoleteCustomShadowResolution: 512
+  m_ObsoleteContactShadows: 0
+  m_PointlightHDType: 0
+  m_SpotLightShape: 0
+  m_AreaLightShape: 0
+--- !u!108 &4855756462739824806
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749979324453849141}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 0.67, g: 0.81, b: 1, a: 1}
+  m_Intensity: 1610
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 536870912
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!114 &4894401405048195025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97823086785965637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Intensity: 1610
+  m_EnableSpotReflector: 1
+  m_LuxAtDistance: 1
+  m_InnerSpotPercent: 0
+  m_SpotIESCutoffPercent: 100
+  m_LightDimmer: 1
+  m_VolumetricDimmer: 1
+  m_LightUnit: 2
+  m_FadeDistance: 10000
+  m_VolumetricFadeDistance: 10000
+  m_AffectDiffuse: 1
+  m_AffectSpecular: 0
+  m_NonLightmappedOnly: 0
+  m_ShapeWidth: 0.5
+  m_ShapeHeight: 0.5
+  m_AspectRatio: 1
+  m_ShapeRadius: 0.025
+  m_SoftnessScale: 1
+  m_UseCustomSpotLightShadowCone: 0
+  m_CustomSpotLightShadowCone: 30
+  m_MaxSmoothness: 0.99
+  m_ApplyRangeAttenuation: 1
+  m_DisplayAreaLightEmissiveMesh: 0
+  m_AreaLightCookie: {fileID: 0}
+  m_IESPoint: {fileID: 0}
+  m_IESSpot: {fileID: 0}
+  m_IncludeForRayTracing: 1
+  m_AreaLightShadowCone: 120
+  m_UseScreenSpaceShadows: 0
+  m_InteractsWithSky: 1
+  m_AngularDiameter: 0.5
+  m_FlareSize: 2
+  m_FlareTint: {r: 1, g: 1, b: 1, a: 1}
+  m_FlareFalloff: 4
+  m_SurfaceTexture: {fileID: 0}
+  m_SurfaceTint: {r: 1, g: 1, b: 1, a: 1}
+  m_Distance: 1.5e+11
+  m_UseRayTracedShadows: 0
+  m_NumRayTracingSamples: 4
+  m_FilterTracedShadow: 1
+  m_FilterSizeTraced: 16
+  m_SunLightConeAngle: 0.5
+  m_LightShadowRadius: 0.5
+  m_SemiTransparentShadow: 0
+  m_ColorShadow: 1
+  m_DistanceBasedFiltering: 0
+  m_EvsmExponent: 15
+  m_EvsmLightLeakBias: 0
+  m_EvsmVarianceBias: 0.00001
+  m_EvsmBlurPasses: 0
+  m_LightlayersMask: 1
+  m_LinkShadowLayers: 1
+  m_ShadowNearPlane: 0.1
+  m_BlockerSampleCount: 24
+  m_FilterSampleCount: 16
+  m_MinFilterSize: 0.1
+  m_KernelSize: 5
+  m_LightAngle: 1
+  m_MaxDepthBias: 0.001
+  m_ShadowResolution:
+    m_Override: 512
+    m_UseOverride: 1
+    m_Level: 0
+  m_ShadowDimmer: 1
+  m_VolumetricShadowDimmer: 1
+  m_ShadowFadeDistance: 10000
+  m_UseContactShadow:
+    m_Override: 0
+    m_UseOverride: 1
+    m_Level: 0
+  m_RayTracedContactShadow: 0
+  m_ShadowTint: {r: 0, g: 0, b: 0, a: 1}
+  m_PenumbraTint: 0
+  m_NormalBias: 0.75
+  m_SlopeBias: 0.5
+  m_ShadowUpdateMode: 0
+  m_AlwaysDrawDynamicShadows: 0
+  m_UpdateShadowOnLightMovement: 0
+  m_CachedShadowTranslationThreshold: 0.01
+  m_CachedShadowAngularThreshold: 0.5
+  m_BarnDoorAngle: 90
+  m_BarnDoorLength: 0.05
+  m_preserveCachedShadow: 0
+  m_OnDemandShadowRenderOnPlacement: 1
+  m_ShadowCascadeRatios:
+  - 0.05
+  - 0.2
+  - 0.3
+  m_ShadowCascadeBorders:
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  m_ShadowAlgorithm: 0
+  m_ShadowVariant: 0
+  m_ShadowPrecision: 0
+  useOldInspector: 0
+  useVolumetric: 1
+  featuresFoldout: 1
+  m_AreaLightEmissiveMeshShadowCastingMode: 0
+  m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
+  m_AreaLightEmissiveMeshLayer: -1
+  m_Version: 11
+  m_ObsoleteShadowResolutionTier: 1
+  m_ObsoleteUseShadowQualitySettings: 0
+  m_ObsoleteCustomShadowResolution: 512
+  m_ObsoleteContactShadows: 0
+  m_PointlightHDType: 0
+  m_SpotLightShape: 0
+  m_AreaLightShape: 0
+--- !u!4 &5009365040044496963
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374838788480660967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.15651855, y: -0.312953, z: 0.05237037, w: 0.935318}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5081858494288278559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7142441332881117109}
+  - component: {fileID: 599425714518168002}
+  - component: {fileID: 4808759845600458118}
+  m_Layer: 29
+  m_Name: Sky bounce
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &5280002601366319522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749979324453849141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Intensity: 1610
+  m_EnableSpotReflector: 1
+  m_LuxAtDistance: 1
+  m_InnerSpotPercent: 0
+  m_SpotIESCutoffPercent: 100
+  m_LightDimmer: 1
+  m_VolumetricDimmer: 1
+  m_LightUnit: 2
+  m_FadeDistance: 10000
+  m_VolumetricFadeDistance: 10000
+  m_AffectDiffuse: 1
+  m_AffectSpecular: 0
+  m_NonLightmappedOnly: 0
+  m_ShapeWidth: 0.5
+  m_ShapeHeight: 0.5
+  m_AspectRatio: 1
+  m_ShapeRadius: 0.025
+  m_SoftnessScale: 1
+  m_UseCustomSpotLightShadowCone: 0
+  m_CustomSpotLightShadowCone: 30
+  m_MaxSmoothness: 0.99
+  m_ApplyRangeAttenuation: 1
+  m_DisplayAreaLightEmissiveMesh: 0
+  m_AreaLightCookie: {fileID: 0}
+  m_IESPoint: {fileID: 0}
+  m_IESSpot: {fileID: 0}
+  m_IncludeForRayTracing: 1
+  m_AreaLightShadowCone: 120
+  m_UseScreenSpaceShadows: 0
+  m_InteractsWithSky: 1
+  m_AngularDiameter: 0.5
+  m_FlareSize: 2
+  m_FlareTint: {r: 1, g: 1, b: 1, a: 1}
+  m_FlareFalloff: 4
+  m_SurfaceTexture: {fileID: 0}
+  m_SurfaceTint: {r: 1, g: 1, b: 1, a: 1}
+  m_Distance: 1.5e+11
+  m_UseRayTracedShadows: 0
+  m_NumRayTracingSamples: 4
+  m_FilterTracedShadow: 1
+  m_FilterSizeTraced: 16
+  m_SunLightConeAngle: 0.5
+  m_LightShadowRadius: 0.5
+  m_SemiTransparentShadow: 0
+  m_ColorShadow: 1
+  m_DistanceBasedFiltering: 0
+  m_EvsmExponent: 15
+  m_EvsmLightLeakBias: 0
+  m_EvsmVarianceBias: 0.00001
+  m_EvsmBlurPasses: 0
+  m_LightlayersMask: 1
+  m_LinkShadowLayers: 1
+  m_ShadowNearPlane: 0.1
+  m_BlockerSampleCount: 24
+  m_FilterSampleCount: 16
+  m_MinFilterSize: 0.1
+  m_KernelSize: 5
+  m_LightAngle: 1
+  m_MaxDepthBias: 0.001
+  m_ShadowResolution:
+    m_Override: 512
+    m_UseOverride: 1
+    m_Level: 0
+  m_ShadowDimmer: 1
+  m_VolumetricShadowDimmer: 1
+  m_ShadowFadeDistance: 10000
+  m_UseContactShadow:
+    m_Override: 0
+    m_UseOverride: 1
+    m_Level: 0
+  m_RayTracedContactShadow: 0
+  m_ShadowTint: {r: 0, g: 0, b: 0, a: 1}
+  m_PenumbraTint: 0
+  m_NormalBias: 0.75
+  m_SlopeBias: 0.5
+  m_ShadowUpdateMode: 0
+  m_AlwaysDrawDynamicShadows: 0
+  m_UpdateShadowOnLightMovement: 0
+  m_CachedShadowTranslationThreshold: 0.01
+  m_CachedShadowAngularThreshold: 0.5
+  m_BarnDoorAngle: 90
+  m_BarnDoorLength: 0.05
+  m_preserveCachedShadow: 0
+  m_OnDemandShadowRenderOnPlacement: 1
+  m_ShadowCascadeRatios:
+  - 0.05
+  - 0.2
+  - 0.3
+  m_ShadowCascadeBorders:
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  m_ShadowAlgorithm: 0
+  m_ShadowVariant: 0
+  m_ShadowPrecision: 0
+  useOldInspector: 0
+  useVolumetric: 1
+  featuresFoldout: 1
+  m_AreaLightEmissiveMeshShadowCastingMode: 0
+  m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
+  m_AreaLightEmissiveMeshLayer: -1
+  m_Version: 11
+  m_ObsoleteShadowResolutionTier: 1
+  m_ObsoleteUseShadowQualitySettings: 0
+  m_ObsoleteCustomShadowResolution: 512
+  m_ObsoleteContactShadows: 0
+  m_PointlightHDType: 0
+  m_SpotLightShape: 0
+  m_AreaLightShape: 0
+--- !u!1 &6654551986427398976
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4701090973219857229}
+  - component: {fileID: 877630336629635315}
+  - component: {fileID: 3475228223025551920}
+  m_Layer: 29
+  m_Name: Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7142441332881117109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081858494288278559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.16543469, y: -0.83456534, z: 0.37157243, w: 0.3715724}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &7236875055735620270
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611191878191865787}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5009365040044496963}
+  - {fileID: 2716995114988231105}
+  - {fileID: 4662142421213665925}
+  - {fileID: 7142441332881117109}
+  - {fileID: 7743467538521795335}
+  - {fileID: 4701090973219857229}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &7743467538521795335
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3821067055567607367}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7236875055735620270}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9035786381322366689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374838788480660967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Intensity: 14700
+  m_EnableSpotReflector: 1
+  m_LuxAtDistance: 1
+  m_InnerSpotPercent: 0
+  m_SpotIESCutoffPercent: 100
+  m_LightDimmer: 1
+  m_VolumetricDimmer: 1
+  m_LightUnit: 2
+  m_FadeDistance: 10000
+  m_VolumetricFadeDistance: 10000
+  m_AffectDiffuse: 1
+  m_AffectSpecular: 1
+  m_NonLightmappedOnly: 0
+  m_ShapeWidth: 0.5
+  m_ShapeHeight: 0.5
+  m_AspectRatio: 1
+  m_ShapeRadius: 0.025
+  m_SoftnessScale: 1
+  m_UseCustomSpotLightShadowCone: 0
+  m_CustomSpotLightShadowCone: 30
+  m_MaxSmoothness: 0.99
+  m_ApplyRangeAttenuation: 1
+  m_DisplayAreaLightEmissiveMesh: 0
+  m_AreaLightCookie: {fileID: 0}
+  m_IESPoint: {fileID: 0}
+  m_IESSpot: {fileID: 0}
+  m_IncludeForRayTracing: 1
+  m_AreaLightShadowCone: 120
+  m_UseScreenSpaceShadows: 0
+  m_InteractsWithSky: 1
+  m_AngularDiameter: 0.5
+  m_FlareSize: 2
+  m_FlareTint: {r: 1, g: 1, b: 1, a: 1}
+  m_FlareFalloff: 4
+  m_SurfaceTexture: {fileID: 0}
+  m_SurfaceTint: {r: 1, g: 1, b: 1, a: 1}
+  m_Distance: 1.5e+11
+  m_UseRayTracedShadows: 0
+  m_NumRayTracingSamples: 4
+  m_FilterTracedShadow: 1
+  m_FilterSizeTraced: 16
+  m_SunLightConeAngle: 0.5
+  m_LightShadowRadius: 0.5
+  m_SemiTransparentShadow: 0
+  m_ColorShadow: 1
+  m_DistanceBasedFiltering: 0
+  m_EvsmExponent: 15
+  m_EvsmLightLeakBias: 0
+  m_EvsmVarianceBias: 0.00001
+  m_EvsmBlurPasses: 0
+  m_LightlayersMask: 1
+  m_LinkShadowLayers: 1
+  m_ShadowNearPlane: 0.1
+  m_BlockerSampleCount: 24
+  m_FilterSampleCount: 16
+  m_MinFilterSize: 0.1
+  m_KernelSize: 5
+  m_LightAngle: 1
+  m_MaxDepthBias: 0.001
+  m_ShadowResolution:
+    m_Override: 4096
+    m_UseOverride: 1
+    m_Level: 0
+  m_ShadowDimmer: 1
+  m_VolumetricShadowDimmer: 1
+  m_ShadowFadeDistance: 10000
+  m_UseContactShadow:
+    m_Override: 0
+    m_UseOverride: 1
+    m_Level: 0
+  m_RayTracedContactShadow: 0
+  m_ShadowTint: {r: 0, g: 0, b: 0, a: 1}
+  m_PenumbraTint: 0
+  m_NormalBias: 0.72
+  m_SlopeBias: 0.5
+  m_ShadowUpdateMode: 0
+  m_AlwaysDrawDynamicShadows: 0
+  m_UpdateShadowOnLightMovement: 0
+  m_CachedShadowTranslationThreshold: 0.01
+  m_CachedShadowAngularThreshold: 0.5
+  m_BarnDoorAngle: 90
+  m_BarnDoorLength: 0.05
+  m_preserveCachedShadow: 0
+  m_OnDemandShadowRenderOnPlacement: 1
+  m_ShadowCascadeRatios:
+  - 0.05
+  - 0.2
+  - 0.3
+  m_ShadowCascadeBorders:
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  m_ShadowAlgorithm: 0
+  m_ShadowVariant: 0
+  m_ShadowPrecision: 0
+  useOldInspector: 0
+  useVolumetric: 1
+  featuresFoldout: 1
+  m_AreaLightEmissiveMeshShadowCastingMode: 0
+  m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
+  m_AreaLightEmissiveMeshLayer: -1
+  m_Version: 11
+  m_ObsoleteShadowResolutionTier: 1
+  m_ObsoleteUseShadowQualitySettings: 0
+  m_ObsoleteCustomShadowResolution: 512
+  m_ObsoleteContactShadows: 0
+  m_PointlightHDType: 0
+  m_SpotLightShape: 0
+  m_AreaLightShape: 0
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1697402668}
+  - {fileID: 7236875055735620270}
+  - {fileID: 1638696454}

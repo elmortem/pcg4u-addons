@@ -31,7 +31,8 @@ PCGAddons/
 │  │  ├─ Setup/                   ← мастер первичной настройки + каталог extras (исходники)
 │  │  ├─ Documentation/PCG/       ← .md-документация по всем нодам ядра (по категориям)
 │  │  └─ Examples/                ← демо-сцены (Forest, Grass, Sample), модели, префабы, террейны
-│  ├─ Examples/                   ← демо-сцены CityForestV4, RiverValley и примеры аддонов
+│  ├─ Examples/                   ← демо-сцены CityForestV4, RiverValley, Meridian и примеры аддонов
+│  │  ├─ Meridian/                ← Tools → PCG → Examples → Meridian. Город в замкнутом сплайне. См. Docs/notes/meridian/README.md
 │  │  ├─ RiverValley/             ← Tools → PCG → Examples → Mill Crossing или Pine Inlet. Управление графом описано в Docs/notes/river-valley/README.md
 │  ├─ ThirdParty/                 ← сторонние паки (CC0), у каждого SOURCE.md + License.txt
 │  ├─ Scenes/SampleScene.unity    ← рабочая сцена проекта

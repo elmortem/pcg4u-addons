@@ -21,13 +21,19 @@ namespace PCG.Geometry.Examples
 			Open("Pine Inlet");
 		}
 
-		private static void Open(string name)
+		[MenuItem("Tools/PCG/Examples/Meridian")]
+		public static void City()
+		{
+			Open("Meridian", "Meridian", 220);
+		}
+
+		private static void Open(string name, string folder = "RiverValley", float focus = 22)
 		{
 			if (EditorApplication.isPlayingOrWillChangePlaymode)
 			{
 				return;
 			}
-			string path = "Assets/Examples/RiverValley/" + name + ".unity";
+			string path = "Assets/Examples/" + folder + "/" + name + ".unity";
 			var scene = SceneManager.GetSceneByPath(path);
 			if (!scene.isLoaded || SceneManager.sceneCount != 1)
 			{
@@ -44,7 +50,7 @@ namespace PCG.Geometry.Examples
 			{
 				var view = SceneView.lastActiveSceneView;
 				view.orthographic = false;
-				view.LookAtDirect(camera.transform.position + camera.transform.forward * 22, camera.transform.rotation, 11);
+				view.LookAtDirect(camera.transform.position + camera.transform.forward * focus, camera.transform.rotation, focus * .5f);
 			}
 			Selection.activeGameObject = host.gameObject;
 			PcgGraphEditorWindow.Open(host);

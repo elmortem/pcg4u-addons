@@ -1,0 +1,5 @@
+{
+	"name": "PCG.Meridian",
+	"rootNamespace": "PCG.Geometry.Examples",
+	"references": ["PCG", "PCG.Splines", "Unity.Splines", "Unity.Mathematics"]
+}

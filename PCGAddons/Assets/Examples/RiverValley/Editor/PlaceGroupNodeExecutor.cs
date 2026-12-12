@@ -28,10 +28,12 @@ namespace PCG.Geometry.Examples
 				if (points != null && parts != null && parts.Count > 0)
 				{
 					var transforms = new List<Matrix4x4>();
+					var slopes = points.Attributes.GetColumn<float>("pitchDegrees");
+					var heights = points.Attributes.GetColumn<float>("heightScale");
 					var ids = points.Attributes.GetColumn<int>("model");
 					if (ids == null && points.Count > 0)
 					{
-						throw new System.ArgumentException("Connect Sites from Surface Scatter with a model attribute.");
+						throw new System.ArgumentException("Connect Sites with a model attribute.");
 					}
 					for (int i = 0; i < points.Count; i++)
 					{
@@ -40,7 +42,8 @@ namespace PCG.Geometry.Examples
 						{
 							var point = points[i];
 							var p = point.Position;
-							transforms.Add(Matrix4x4.TRS(new Vector3(p.x, p.y, p.z), Quaternion.Euler(0, point.Angle, 0), Vector3.one * point.Scale));
+							float height = heights == null ? 1 : heights.Values[i];
+							transforms.Add(Matrix4x4.TRS(new Vector3(p.x, p.y, p.z), Quaternion.Euler(slopes == null ? 0 : slopes.Values[i], point.Angle, 0), new Vector3(1, height, 1) * point.Scale));
 						}
 					}
 					if (transforms.Count > 0)
