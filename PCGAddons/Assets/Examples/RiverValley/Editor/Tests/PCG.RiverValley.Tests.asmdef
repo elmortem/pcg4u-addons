@@ -1,0 +1,8 @@
+{
+	"name": "PCG.RiverValley.Tests",
+	"rootNamespace": "PCG.Geometry.Examples.Tests",
+	"references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "PCG.RiverValley", "PCG.Geometry.Landscape.Editor", "PCG.Geometry", "PCG.Geometry.Editor", "PCG", "PCG.Editors", "Unity.Mathematics", "UniTask"],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

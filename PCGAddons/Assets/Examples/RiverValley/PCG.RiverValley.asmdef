@@ -1,0 +1,5 @@
+{
+	"name": "PCG.RiverValley",
+	"rootNamespace": "PCG.Geometry.Examples",
+	"references": ["PCG", "PCG.Geometry", "UniTask", "Unity.Mathematics"]
+}

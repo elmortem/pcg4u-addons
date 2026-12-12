@@ -15,16 +15,13 @@ MonoBehaviour:
   GraphData:
     Nodes:
     - rid: 778510598452805774
-    - rid: 778510598452805775
+    - rid: 778510598452805854
     - rid: 778510598452805776
     - rid: 778510598452805777
     - rid: 778510598452805778
     - rid: 778510598452805779
+    - rid: 778510598452805792
     Edges:
-    - FromNodeId: 1
-      FromPort: Geometry
-      ToNodeId: 2
-      ToPort: Geometry
     - FromNodeId: 2
       FromPort: Results
       ToNodeId: 3
@@ -41,9 +38,17 @@ MonoBehaviour:
       FromPort: Results
       ToNodeId: 6
       ToPort: Value
-    NextNodeId: 7
+    - FromNodeId: 1
+      FromPort: Geometry
+      ToNodeId: 7
+      ToPort: Grid
+    - FromNodeId: 7
+      FromPort: Geometry
+      ToNodeId: 2
+      ToPort: Geometry
+    NextNodeId: 8
     Variables: []
-  ContentVersion: 6
+  ContentVersion: 8
   references:
     version: 2
     RefIds:
@@ -858,121 +863,6 @@ MonoBehaviour:
           WarpLength: 2.2
           Relative: 1
           Surface: 35
-        - Center: {x: 90.85, y: 0}
-          Size: {x: 2, y: 198}
-          Rotation: 0
-          Feather: 16.2
-          Roundness: 0
-          Height: -6
-          Slope: {x: 0, y: 0}
-          Amplitude: 1.1
-          Wavelength: 13
-          Warp: 0
-          WarpLength: 1
-          Relative: 0
-          Surface: -1
-        - Center: {x: -90.85, y: 0}
-          Size: {x: 2, y: 198}
-          Rotation: 0
-          Feather: 16.2
-          Roundness: 0
-          Height: -6
-          Slope: {x: 0, y: 0}
-          Amplitude: 1.1
-          Wavelength: 13
-          Warp: 0
-          WarpLength: 1
-          Relative: 0
-          Surface: -1
-        - Center: {x: 0, y: 90.85}
-          Size: {x: 198, y: 2}
-          Rotation: 0
-          Feather: 16.2
-          Roundness: 0
-          Height: -6
-          Slope: {x: 0, y: 0}
-          Amplitude: 1.1
-          Wavelength: 13
-          Warp: 0
-          WarpLength: 1
-          Relative: 0
-          Surface: -1
-        - Center: {x: 0, y: -90.85}
-          Size: {x: 198, y: 2}
-          Rotation: 0
-          Feather: 16.2
-          Roundness: 0
-          Height: -6
-          Slope: {x: 0, y: 0}
-          Amplitude: 1.1
-          Wavelength: 13
-          Warp: 0
-          WarpLength: 1
-          Relative: 0
-          Surface: -1
-    - rid: 778510598452805775
-      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
-      data:
-        NodeId: 2
-        NodePosition: {x: 775, y: 90}
-        NodeCollapsed: 0
-        NodeWidth: 285
-        NodeTitle: Material palette
-        GizmosOptions:
-          Override: 0
-          Color: {r: 1, g: 1, b: 1, a: 1}
-          PointSize: 1
-        IsPreviewLocal: 0
-        Enabled: 1
-        DataOnly: 1
-        Name: Valley
-        Material: {fileID: 2100000, guid: 7c81972ec5cb9fe40994680f70ba4fa8, type: 2}
-        CapMaterial: {fileID: 0}
-        InteriorMaterial: {fileID: 0}
-        BevelMaterial: {fileID: 0}
-        PanelTopMaterial: {fileID: 0}
-        PanelEdgeMaterial: {fileID: 0}
-        ExtraMaterials:
-        - {fileID: 2100000, guid: cda9835754f551f4189e184db7ab6905, type: 2}
-        - {fileID: 2100000, guid: d9fc86a7d0fd1bb43a81f773222e86bd, type: 2}
-        - {fileID: 2100000, guid: 1362d46cc3b176846bdb1463c4fbfb26, type: 2}
-        - {fileID: 2100000, guid: 2316f3f57e107ba439a8eb5405004b22, type: 2}
-        - {fileID: 2100000, guid: 5c2427516ae83dd4fbe27940f030fd7f, type: 2}
-        - {fileID: 2100000, guid: 93f337e503e7e8d4dba3843017eca065, type: 2}
-        - {fileID: 2100000, guid: 7c81972ec5cb9fe40994680f70ba4fa8, type: 2}
-        - {fileID: 2100000, guid: 46e1c53a18b50284d967d27b96b05d9a, type: 2}
-        - {fileID: 2100000, guid: 15da78783c1059e439bb526610e65526, type: 2}
-        - {fileID: 2100000, guid: facb9867eb601464294f2bdab716511c, type: 2}
-        - {fileID: 2100000, guid: 91dd106f057e0ed4cb4f4440e475a8cd, type: 2}
-        - {fileID: 2100000, guid: b1cd50d39eb92454ca9389816fa4dc72, type: 2}
-        - {fileID: 2100000, guid: 3dc084a9ede01284fa0bd0a35b4c8033, type: 2}
-        - {fileID: 2100000, guid: 046c47ff1a9c50a47b4a32e16b30f686, type: 2}
-        - {fileID: 2100000, guid: cf54bdac149736e47968ceb717d2d9cc, type: 2}
-        - {fileID: 2100000, guid: 3580ce70137c89f47ac34a6847083c6a, type: 2}
-        - {fileID: 2100000, guid: 086d815b0bc4429488f44ac4fe86664f, type: 2}
-        - {fileID: 2100000, guid: c6b652604bf701f4cb6ce53c98599812, type: 2}
-        - {fileID: 2100000, guid: e9bafe77b3425d245a59635314af1ed4, type: 2}
-        - {fileID: 2100000, guid: eefacbdf1ab38774194e28fde6be5524, type: 2}
-        - {fileID: 2100000, guid: d4c36f607d4418e4badb8ccbf8f5fb68, type: 2}
-        - {fileID: 2100000, guid: e2c0c3d27be38a14ba3f6e2970eb6469, type: 2}
-        - {fileID: 2100000, guid: da7cf192b2310994bb66368431778d86, type: 2}
-        - {fileID: 2100000, guid: 69d2d7cf0d00ccf40b67ecfeb334d5a3, type: 2}
-        - {fileID: 2100000, guid: 1aa247d2af348cf47b6cc4d087047838, type: 2}
-        - {fileID: 2100000, guid: 8960b0f3ae078a44c96f12d18b84c637, type: 2}
-        - {fileID: 2100000, guid: 066fdefa0263e0945a48c9d33c42d837, type: 2}
-        - {fileID: 2100000, guid: 7e640e1e2a245644a889f16d3816c229, type: 2}
-        - {fileID: 2100000, guid: ec57614be5dc1d84182e1b5688e54ca2, type: 2}
-        - {fileID: 2100000, guid: b9de80dcea1002b479d651db7be8367d, type: 2}
-        - {fileID: 2100000, guid: 47adc942134884b41b3467491a660554, type: 2}
-        - {fileID: 2100000, guid: 0570df60dd874a940bbba99bd131e83f, type: 2}
-        - {fileID: 2100000, guid: 1161cc93259481a4c8efba285b086f6e, type: 2}
-        - {fileID: 2100000, guid: cdbe1d30542a8cf4ba5ff994e7bc736b, type: 2}
-        - {fileID: 2100000, guid: 47adc942134884b41b3467491a660554, type: 2}
-        - {fileID: 2100000, guid: a02c64f03a498b5469d55825b99c47a5, type: 2}
-        - {fileID: 2100000, guid: 188dbc3eaeec7c544b5246aebe79a84c, type: 2}
-        - {fileID: 2100000, guid: 69b2d426db4f88f4c89fa3cc0f2537f9, type: 2}
-        - {fileID: 2100000, guid: c17c6853ec9d35e46b08d1a350ab958a, type: 2}
-        Collider: 0
     - rid: 778510598452805776
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -1055,28 +945,6 @@ MonoBehaviour:
           Spacing: 0
           Absolute: 1
         - Id: 4
-          Attempts: 1
-          Surface: -1
-          Center: {x: 0, y: 0, z: 0}
-          Size: {x: 0, y: 0}
-          ScaleRange: {x: 1, y: 1}
-          YawRange: {x: 0, y: 0}
-          HeightRange: {x: 0, y: 0}
-          MinUp: 0
-          Spacing: 0
-          Absolute: 1
-        - Id: 5
-          Attempts: 1
-          Surface: -1
-          Center: {x: 0, y: 0, z: 0}
-          Size: {x: 0, y: 0}
-          ScaleRange: {x: 1, y: 1}
-          YawRange: {x: 0, y: 0}
-          HeightRange: {x: 0, y: 0}
-          MinUp: 0
-          Spacing: 0
-          Absolute: 1
-        - Id: 6
           Attempts: 1
           Surface: -1
           Center: {x: 0, y: 0, z: 0}
@@ -1970,3 +1838,41 @@ MonoBehaviour:
       data:
         AssemblyName: PCG
         TypeName: PCG.Points.PcgPointCloud
+    - rid: 778510598452805792
+      type: {class: ExtendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 7
+        NodePosition: {x: 388, y: 130}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Horizon
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Rings: 64
+        Distance: 845
+        Relief: 62
+        Frequency: 0.0035
+        Surface: 37
+        Seed: 211
+    - rid: 778510598452805854
+      type: {class: BlendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 2
+        NodePosition: {x: 757, y: 96}
+        NodeCollapsed: 0
+        NodeWidth: 265
+        NodeTitle: Blend ground
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Material: {fileID: 2100000, guid: 94b76f696d6ce9743a4ce4d7ba627e92, type: 2}
+        Name: Valley
+        Layer1: 23000000
+        Layer2: 27000000
+        Layer3: 2800000025000000
+        BlendPasses: 5

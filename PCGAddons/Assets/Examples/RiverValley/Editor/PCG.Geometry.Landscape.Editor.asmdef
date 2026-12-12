@@ -5,6 +5,8 @@
 		"PCG",
 		"PCG.Editors",
 		"PCG.Geometry",
+		"PCG.RiverValley",
+		"PCG.Splines.Editor",
 		"PCG.Geometry.Editor",
 		"Unity.Mathematics",
 		"UniTask"

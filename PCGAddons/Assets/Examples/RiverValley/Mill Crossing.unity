@@ -1,0 +1,1129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+  m_GIWorkflowMode: 1
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_FinalGather: 0
+    m_FinalGatherFiltering: 1
+    m_FinalGatherRayCount: 256
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1055833712
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1055833715}
+  - component: {fileID: 1055833714}
+  - component: {fileID: 1055833713}
+  m_Layer: 29
+  m_Name: PCG - Mill Crossing - Open Graph
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1055833713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e4ee9d65b172748a3cd89fbf3f95c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Parent: {fileID: 1055833715}
+  Groups: []
+  Items: []
+--- !u!114 &1055833714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1518408817, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GraphId: f39db8ed96ef4bb4b8fe5afcfc1ff9d4
+  AutoGenerate: 0
+  SubGraph: {fileID: 0}
+  SubGraphSyncedVersion: 0
+  GraphData:
+    Nodes:
+    - rid: 778510598452805793
+    - rid: 778510598452805794
+    - rid: 778510598452805795
+    - rid: 778510598452805796
+    - rid: 778510598452805797
+    - rid: 778510598452805798
+    - rid: 778510598452805799
+    - rid: 778510598452805800
+    - rid: 778510598452805801
+    - rid: 778510598452805802
+    - rid: 778510598452805803
+    - rid: 778510598452805804
+    - rid: 778510598452805805
+    - rid: 778510598452805806
+    - rid: 778510598452805807
+    - rid: 778510598452805808
+    - rid: 778510598452805809
+    - rid: 778510598452805810
+    - rid: 778510598452805811
+    - rid: 778510598452805812
+    - rid: 778510598452805813
+    - rid: 778510598452805814
+    - rid: 778510598452805815
+    - rid: 778510598452805816
+    - rid: 778510598452805817
+    - rid: 778510598452805818
+    - rid: 778510598452805819
+    - rid: 778510598452805820
+    - rid: 778510598452805821
+    - rid: 778510598452805822
+    - rid: 778510598452805823
+    - rid: 778510598452805824
+    - rid: 778510598452805825
+    - rid: 778510598452805826
+    - rid: 778510598452805827
+    Edges:
+    - FromNodeId: 2
+      FromPort: o3
+      ToNodeId: 3
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 3
+      ToPort: Sites
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 4
+      FromPort: o19
+      ToNodeId: 5
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 5
+      ToPort: Sites
+    - FromNodeId: 5
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 6
+      FromPort: o9
+      ToNodeId: 7
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 7
+      ToPort: Sites
+    - FromNodeId: 7
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 8
+      FromPort: o18
+      ToNodeId: 9
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 9
+      ToPort: Sites
+    - FromNodeId: 9
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 10
+      FromPort: o17
+      ToNodeId: 11
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 11
+      ToPort: Sites
+    - FromNodeId: 11
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 12
+      FromPort: o5
+      ToNodeId: 13
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 13
+      ToPort: Sites
+    - FromNodeId: 13
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 14
+      FromPort: o17
+      ToNodeId: 15
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 15
+      ToPort: Sites
+    - FromNodeId: 15
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 16
+      FromPort: o18
+      ToNodeId: 17
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 17
+      ToPort: Sites
+    - FromNodeId: 17
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 18
+      FromPort: o8
+      ToNodeId: 19
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 19
+      ToPort: Sites
+    - FromNodeId: 19
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 20
+      FromPort: o13
+      ToNodeId: 21
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 21
+      ToPort: Sites
+    - FromNodeId: 21
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 22
+      FromPort: o12
+      ToNodeId: 23
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 23
+      ToPort: Sites
+    - FromNodeId: 23
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 24
+      FromPort: o12
+      ToNodeId: 25
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 25
+      ToPort: Sites
+    - FromNodeId: 25
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 26
+      FromPort: o5
+      ToNodeId: 27
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 27
+      ToPort: Sites
+    - FromNodeId: 27
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 28
+      FromPort: o9
+      ToNodeId: 29
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 29
+      ToPort: Sites
+    - FromNodeId: 29
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 30
+      FromPort: o11
+      ToNodeId: 31
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 31
+      ToPort: Sites
+    - FromNodeId: 31
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 32
+      FromPort: o10
+      ToNodeId: 33
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 33
+      ToPort: Sites
+    - FromNodeId: 33
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 34
+      FromPort: o16
+      ToNodeId: 35
+      ToPort: Model
+    - FromNodeId: 2
+      FromPort: o6
+      ToNodeId: 35
+      ToPort: Sites
+    - FromNodeId: 35
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    NextNodeId: 36
+    Variables: []
+  Variables: []
+  InstanceMakerComponents:
+  - {fileID: 1055833713}
+  GeneratedVersions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 778510598452805793
+      type: {class: ResultNode, ns: PCG, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: 810, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Result
+    - rid: 778510598452805794
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 2
+        NodePosition: {x: -570, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Valley
+        SubGraph: {fileID: 11400000, guid: a9bcea3393e330046a2488dcd6193af9, type: 2}
+        VariableValues: []
+    - rid: 778510598452805795
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 3
+        NodePosition: {x: 278, y: -1568}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Valley  /  4
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 4
+        SmoothSeams: 0
+    - rid: 778510598452805796
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: -168, y: -1372}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: WaterMill
+        SubGraph: {fileID: 11400000, guid: 18d87eea63f5ab64596b00ebb7f305c8, type: 2}
+        VariableValues: []
+    - rid: 778510598452805797
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 5
+        NodePosition: {x: 278, y: -1372}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: WaterMill  /  0
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 0
+        SmoothSeams: 0
+    - rid: 778510598452805798
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: -168, y: -1176}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MillYard
+        SubGraph: {fileID: 11400000, guid: dcbcea505da07bc4980bf12b99befaae, type: 2}
+        VariableValues: []
+    - rid: 778510598452805799
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 7
+        NodePosition: {x: 278, y: -1176}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MillYard  /  1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 1
+        SmoothSeams: 0
+    - rid: 778510598452805800
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 8
+        NodePosition: {x: -168, y: -980}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: BellTower
+        SubGraph: {fileID: 11400000, guid: 248828c4f1bffd94fbfdf93faa3a9609, type: 2}
+        VariableValues: []
+    - rid: 778510598452805801
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 9
+        NodePosition: {x: 278, y: -980}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: BellTower  /  2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 2
+        SmoothSeams: 0
+    - rid: 778510598452805802
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 10
+        NodePosition: {x: -168, y: -784}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MillBridge
+        SubGraph: {fileID: 11400000, guid: 445aa4872b8f03446acc3b72242e6702, type: 2}
+        VariableValues: []
+    - rid: 778510598452805803
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 11
+        NodePosition: {x: 278, y: -784}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MillBridge  /  3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 3
+        SmoothSeams: 0
+    - rid: 778510598452805804
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 12
+        NodePosition: {x: -168, y: -588}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Wall
+        SubGraph: {fileID: 11400000, guid: a7b5ccb96cfaaa041abdd2565cd65c12, type: 2}
+        VariableValues: []
+    - rid: 778510598452805805
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 13
+        NodePosition: {x: 278, y: -588}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Wall  /  7
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 7
+        SmoothSeams: 0
+    - rid: 778510598452805806
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 14
+        NodePosition: {x: -168, y: -392}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: HouseGallery
+        SubGraph: {fileID: 11400000, guid: 818c581ee80007842a0b2617f5ce6982, type: 2}
+        VariableValues: []
+    - rid: 778510598452805807
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 15
+        NodePosition: {x: 278, y: -392}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: HouseGallery  /  8
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 8
+        SmoothSeams: 0
+    - rid: 778510598452805808
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 16
+        NodePosition: {x: -168, y: -196}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: HouseStone
+        SubGraph: {fileID: 11400000, guid: 38aabab6bae65104f95ad48cdc1deb69, type: 2}
+        VariableValues: []
+    - rid: 778510598452805809
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 17
+        NodePosition: {x: 278, y: -196}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: HouseStone  /  9
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 9
+        SmoothSeams: 0
+    - rid: 778510598452805810
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 18
+        NodePosition: {x: -168, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Shed
+        SubGraph: {fileID: 11400000, guid: e68aba48a63d8624792c2afa09c26676, type: 2}
+        VariableValues: []
+    - rid: 778510598452805811
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 19
+        NodePosition: {x: 278, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Shed  /  10
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 10
+        SmoothSeams: 0
+    - rid: 778510598452805812
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 20
+        NodePosition: {x: -168, y: 196}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Linden
+        SubGraph: {fileID: 11400000, guid: 3817b5b2b4986bd46b344a772caa3e66, type: 2}
+        VariableValues: []
+    - rid: 778510598452805813
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 21
+        NodePosition: {x: 278, y: 196}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Linden  /  11
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 11
+        SmoothSeams: 1
+    - rid: 778510598452805814
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 22
+        NodePosition: {x: -168, y: 392}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Cypress
+        SubGraph: {fileID: 11400000, guid: f3c76aada5a83ea45ae2980aa6f95346, type: 2}
+        VariableValues: []
+    - rid: 778510598452805815
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 23
+        NodePosition: {x: 278, y: 392}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Cypress  /  12
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 12
+        SmoothSeams: 1
+    - rid: 778510598452805816
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 24
+        NodePosition: {x: -168, y: 588}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Fir
+        SubGraph: {fileID: 11400000, guid: e3491f250fb4a9f4898c0a0521b3d5cd, type: 2}
+        VariableValues: []
+    - rid: 778510598452805817
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 25
+        NodePosition: {x: 278, y: 588}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Fir  /  13
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 13
+        SmoothSeams: 1
+    - rid: 778510598452805818
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 26
+        NodePosition: {x: -168, y: 784}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Outcrop
+        SubGraph: {fileID: 11400000, guid: 4ca1411b960f598408ba63a1ee01ba5b, type: 2}
+        VariableValues: []
+    - rid: 778510598452805819
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 27
+        NodePosition: {x: 278, y: 784}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Outcrop  /  14
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 14
+        SmoothSeams: 1
+    - rid: 778510598452805820
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 28
+        NodePosition: {x: -168, y: 980}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: GrassPatch
+        SubGraph: {fileID: 11400000, guid: b9c989f366a32ef4aa337a67b4c027c3, type: 2}
+        VariableValues: []
+    - rid: 778510598452805821
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 29
+        NodePosition: {x: 278, y: 980}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: GrassPatch  /  15
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 15
+        SmoothSeams: 0
+    - rid: 778510598452805822
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 30
+        NodePosition: {x: -168, y: 1176}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MeadowPatch
+        SubGraph: {fileID: 11400000, guid: 7e63b8683d2201545ada29b2d1c13e98, type: 2}
+        VariableValues: []
+    - rid: 778510598452805823
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 31
+        NodePosition: {x: 278, y: 1176}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: MeadowPatch  /  16
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 16
+        SmoothSeams: 0
+    - rid: 778510598452805824
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 32
+        NodePosition: {x: -168, y: 1372}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Reed
+        SubGraph: {fileID: 11400000, guid: 91fe45df57ed1d349882c2c4c7488d4f, type: 2}
+        VariableValues: []
+    - rid: 778510598452805825
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 33
+        NodePosition: {x: 278, y: 1372}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Reed  /  17
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 17
+        SmoothSeams: 0
+    - rid: 778510598452805826
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 34
+        NodePosition: {x: -168, y: 1568}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Bramble
+        SubGraph: {fileID: 11400000, guid: 33aaf758d493e7546928654e65fc5dfd, type: 2}
+        VariableValues: []
+    - rid: 778510598452805827
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 35
+        NodePosition: {x: 278, y: 1568}
+        NodeCollapsed: 0
+        NodeWidth: 258
+        NodeTitle: Bramble  /  18
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 18
+        SmoothSeams: 0
+--- !u!4 &1055833715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1089761414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1089761417}
+  - component: {fileID: 1089761416}
+  - component: {fileID: 1089761415}
+  m_Layer: 29
+  m_Name: River - HDRP Water
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1089761415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 50
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: b4d2a76d495e29242ae17718cbd22fee, type: 2}
+--- !u!114 &1089761416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8f6fd535518f5540b4bcc3099582f77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  surfaceType: 1
+  geometryType: 0
+  mesh: {fileID: 0}
+  cpuSimulation: 0
+  cpuFullResolution: 0
+  cpuEvaluateRipples: 0
+  timeMultiplier: 1
+  repetitionSize: 36
+  largeWindSpeed: 12
+  largeWindOrientationValue: 256
+  largeCurrentSpeedValue: 3.8
+  largeCurrentOrientationValue: 270
+  largeChaos: 0.56
+  largeBand0Multiplier: 0.46
+  largeBand0FadeToggle: 1
+  largeBand0FadeStart: 1500
+  largeBand0FadeDistance: 3000
+  largeBand1Multiplier: 0.28
+  largeBand1FadeToggle: 1
+  largeBand1FadeStart: 300
+  largeBand1FadeDistance: 800
+  ripples: 1
+  ripplesWindSpeed: 6.5
+  ripplesWindOrientationMode: 0
+  ripplesWindOrientationValue: 0
+  ripplesCurrentMode: 0
+  ripplesCurrentSpeedValue: 0
+  ripplesCurrentOrientationValue: 0
+  ripplesChaos: 0.36
+  ripplesFadeToggle: 1
+  ripplesFadeStart: 50
+  ripplesFadeDistance: 200
+  customMaterial: {fileID: 0}
+  startSmoothness: 0.95
+  endSmoothness: 0.85
+  smoothnessFadeStart: 100
+  smoothnessFadeDistance: 500
+  refractionColor: {r: 0.21, g: 0.49, b: 0.43, a: 1}
+  maxRefractionDistance: 0.65
+  absorptionDistance: 1.2
+  scatteringColor: {r: 0.06, g: 0.23, b: 0.19, a: 1}
+  ambientScattering: 0.26
+  heightScattering: 0.1
+  displacementScattering: 0.3
+  directLightTipScattering: 0.6
+  directLightBodyScattering: 0.4
+  caustics: 1
+  causticsIntensity: 0.27
+  causticsPlaneBlendDistance: 1
+  causticsResolution: 256
+  causticsBand: 1
+  virtualPlaneDistance: 5
+  foam: 1
+  simulationFoamAmount: 0.24
+  simulationFoamDrag: 0
+  simulationFoamSmoothness: 1
+  foamMask: {fileID: 0}
+  foamMaskExtent: {x: 100, y: 100}
+  foamMaskOffset: {x: 0, y: 0}
+  windFoamCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  foamTexture: {fileID: 0}
+  foamTextureTiling: 0.2
+  waterMask: {fileID: 0}
+  waterMaskExtent: {x: 100, y: 100}
+  waterMaskOffset: {x: 0, y: 0}
+  decalLayerMask: 1
+  lightLayerMask: 1
+  underWater: 0
+  volumeBounds: {fileID: 0}
+  volumeDepth: 50
+  volumePrority: 0
+  transitionSize: 0.1
+  absorbtionDistanceMultiplier: 1
+--- !u!4 &1089761417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.2, z: 0}
+  m_LocalScale: {x: 10.2, y: 1, z: 220}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1326474502
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 840325747063061118, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Name
+      value: Light and camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1055833715}
+  - {fileID: 1326474502}
+  - {fileID: 1089761417}
