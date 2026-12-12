@@ -14,12 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GraphData:
     Nodes:
-    - rid: 778510594478703032
-    - rid: 778510594478703033
-    - rid: 778510594478703034
-    - rid: 778510594478703035
-    - rid: 778510594478703036
-    - rid: 778510594478703037
+    - rid: 778510598452805753
+    - rid: 778510598452805754
+    - rid: 778510598452805755
+    - rid: 778510598452805756
+    - rid: 778510598452805757
+    - rid: 778510598452805758
+    - rid: 778510598452805759
+    - rid: 778510598452805760
+    - rid: 778510598452805761
+    - rid: 778510598452805762
+    - rid: 778510598452805763
+    - rid: 778510598452805764
+    - rid: 778510598452805765
+    - rid: 778510598452805766
+    - rid: 778510598452805767
+    - rid: 778510598452805768
+    - rid: 778510598452805769
+    - rid: 778510598452805770
+    - rid: 778510598452805771
     Edges:
     - FromNodeId: 1
       FromPort: Geometry
@@ -41,13 +54,65 @@ MonoBehaviour:
       FromPort: Geometry
       ToNodeId: 6
       ToPort: Value
-    NextNodeId: 7
+    - FromNodeId: 8
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 9
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 10
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 11
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 12
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 13
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 14
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 15
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 16
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 17
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 18
+      FromPort: Section
+      ToNodeId: 7
+      ToPort: Sections
+    - FromNodeId: 7
+      FromPort: Geometry
+      ToNodeId: 19
+      ToPort: Source
+    - FromNodeId: 19
+      FromPort: Geometry
+      ToNodeId: 3
+      ToPort: Sources
+    NextNodeId: 20
     Variables: []
-  ContentVersion: 1
+  ContentVersion: 3
   references:
     version: 2
     RefIds:
-    - rid: 778510594478703032
+    - rid: 778510598452805753
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 1
@@ -61,30 +126,20 @@ MonoBehaviour:
           PointSize: 1
         IsPreviewLocal: 0
         Shapes:
-        - Shape: 6
-          Center: {x: 0, y: 0, z: 0}
-          Size: {x: 1.6, y: 1.07, z: 1.16}
-          Rotation: {x: 19, y: 37, z: 6}
+        - Shape: 5
+          Center: {x: 0.4352, y: -0.1, z: -0.28}
+          Size: {x: 1.12, y: 0.799, z: 0.93}
+          Rotation: {x: 8, y: -22, z: 12}
           Surface: 41
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
           RowStep: {x: 0, y: 0, z: 0}
           Variation: 0
-        - Shape: 6
-          Center: {x: 0.32, y: -0.1, z: -0.28}
-          Size: {x: 1.12, y: 0.94, z: 0.93}
-          Rotation: {x: 8, y: -22, z: 12}
-          Surface: 11
-          Columns: 0
-          ColumnStep: {x: 0, y: 0, z: 0}
-          Rows: 0
-          RowStep: {x: 0, y: 0, z: 0}
-          Variation: 0
-        - Shape: 6
-          Center: {x: -0.47, y: -0.2, z: 0.23}
-          Size: {x: 0.82, y: 0.6, z: 0.9}
-          Rotation: {x: 12, y: 34, z: 5}
+        - Shape: 5
+          Center: {x: -0.63920003, y: -0.2, z: 0.23}
+          Size: {x: 0.82, y: 0.51000005, z: 0.9}
+          Rotation: {x: 12, y: 34, z: 18}
           Surface: 41
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
@@ -93,8 +148,8 @@ MonoBehaviour:
           Variation: 0
         Scale: 1
         Seed: 141
-        Segments: 12
-    - rid: 778510594478703033
+        Segments: 10
+    - rid: 778510598452805754
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 2
@@ -130,8 +185,8 @@ MonoBehaviour:
           Variation: 0
         Scale: 1
         Seed: 142
-        Segments: 12
-    - rid: 778510594478703034
+        Segments: 8
+    - rid: 778510598452805755
       type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 3
@@ -144,7 +199,7 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-    - rid: 778510594478703035
+    - rid: 778510598452805756
       type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 4
@@ -160,8 +215,8 @@ MonoBehaviour:
         Enabled: 1
         DataOnly: 1
         Name: Outcrop
-        Material: {fileID: 2100000, guid: 7c81972ec5cb9fe40994680f70ba4fa8, type: 2}
-        CapMaterial: {fileID: 0}
+        Material: {fileID: 2100000, guid: a02c64f03a498b5469d55825b99c47a5, type: 2}
+        CapMaterial: {fileID: 2100000, guid: a02c64f03a498b5469d55825b99c47a5, type: 2}
         InteriorMaterial: {fileID: 0}
         BevelMaterial: {fileID: 0}
         PanelTopMaterial: {fileID: 0}
@@ -207,7 +262,7 @@ MonoBehaviour:
         - {fileID: 2100000, guid: 69b2d426db4f88f4c89fa3cc0f2537f9, type: 2}
         - {fileID: 2100000, guid: c17c6853ec9d35e46b08d1a350ab958a, type: 2}
         Collider: 0
-    - rid: 778510594478703036
+    - rid: 778510598452805757
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 5
@@ -217,8 +272,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Model
         Value:
-          rid: 778510594478703038
-    - rid: 778510594478703037
+          rid: 778510598452805772
+    - rid: 778510598452805758
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 6
@@ -228,12 +283,472 @@ MonoBehaviour:
         NodeTitle: 
         Name: Geometry
         Value:
-          rid: 778510594478703039
-    - rid: 778510594478703038
+          rid: 778510598452805773
+    - rid: 778510598452805759
+      type: {class: LoftSectionsNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 7
+        NodePosition: {x: -795, y: -535}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Eroded ledges
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Caps: 1
+    - rid: 778510598452805760
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 8
+        NodePosition: {x: -1180, y: -955}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 1
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.34061855, y: 0}
+        - {x: 0.37577733, y: 0.1333906}
+        - {x: 0.27900517, y: 0.18533006}
+        - {x: 0.2038788, y: 0.2309416}
+        - {x: 0.08987916, y: 0.24038585}
+        - {x: -0.087786235, y: 0.23478812}
+        - {x: -0.20095353, y: 0.22762795}
+        - {x: -0.28647986, y: 0.19029514}
+        - {x: -0.37737754, y: 0.1339586}
+        - {x: -0.33098143, y: -0.0000010972448}
+        - {x: -0.26640818, y: -0.09456757}
+        - {x: -0.27533144, y: -0.18288982}
+        - {x: -0.2038478, y: -0.2309065}
+        - {x: -0.10052355, y: -0.2688547}
+        - {x: 0.10261651, y: -0.2744524}
+        - {x: 0.20677312, y: -0.23422013}
+        - {x: 0.26785675, y: -0.17792462}
+        - {x: 0.264808, y: -0.0939995}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: -0.11880001, y: 0}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: -0.54
+    - rid: 778510598452805761
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 9
+        NodePosition: {x: -1180, y: -875}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.5994618, y: 0}
+        - {x: 0.6595163, y: 0.2341101}
+        - {x: 0.48025978, y: 0.31901404}
+        - {x: 0.34765044, y: 0.3937974}
+        - {x: 0.15587685, y: 0.41689965}
+        - {x: -0.15354699, y: 0.41066813}
+        - {x: -0.3562585, y: 0.40354803}
+        - {x: -0.50221664, y: 0.33359894}
+        - {x: -0.64875185, y: 0.23028897}
+        - {x: -0.5685382, y: -0.0000018847751}
+        - {x: -0.45732814, y: -0.16233888}
+        - {x: -0.4838039, y: -0.32136834}
+        - {x: -0.36143932, y: -0.40941668}
+        - {x: -0.1752583, y: -0.4687361}
+        - {x: 0.17758824, y: -0.4749676}
+        - {x: 0.3528313, y: -0.399666}
+        - {x: 0.46184707, y: -0.30678323}
+        - {x: 0.46809247, y: -0.16615985}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: -0.0902, y: 0.042348187}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: -0.41
+    - rid: 778510598452805762
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 10
+        NodePosition: {x: -1180, y: -795}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.6972296, y: 0}
+        - {x: 0.7633753, y: 0.2709772}
+        - {x: 0.54562336, y: 0.362432}
+        - {x: 0.39187852, y: 0.44389632}
+        - {x: 0.17929594, y: 0.47953504}
+        - {x: -0.17804736, y: 0.47619542}
+        - {x: -0.4171104, y: 0.47247738}
+        - {x: -0.58089507, y: 0.38586134}
+        - {x: -0.73577714, y: 0.26118055}
+        - {x: -0.6459704, y: -0.0000021414726}
+        - {x: -0.52099574, y: -0.18493913}
+        - {x: -0.5630499, y: -0.37400776}
+        - {x: -0.4235747, y: -0.47979987}
+        - {x: -0.20150948, y: -0.5389461}
+        - {x: 0.20275815, y: -0.5422856}
+        - {x: 0.3983429, y: -0.4512188}
+        - {x: 0.5277782, y: -0.3505782}
+        - {x: 0.54859394, y: -0.19473563}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: -0.057199996, y: 0.069902934}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: -0.26
+    - rid: 778510598452805763
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 11
+        NodePosition: {x: -1180, y: -715}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 4
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.75044185, y: 0}
+        - {x: 0.8162182, y: 0.28973496}
+        - {x: 0.5732738, y: 0.38079888}
+        - {x: 0.40926135, y: 0.46358654}
+        - {x: 0.1916185, y: 0.5124923}
+        - {x: -0.19165389, y: 0.5125867}
+        - {x: -0.4515948, y: 0.51153916}
+        - {x: -0.6209335, y: 0.412457}
+        - {x: -0.77136606, y: 0.27381364}
+        - {x: -0.6803581, y: -0.0000022554723}
+        - {x: -0.5519162, y: -0.19591503}
+        - {x: -0.6077042, y: -0.40366957}
+        - {x: -0.4593736, y: -0.5203507}
+        - {x: -0.21402204, y: -0.5724115}
+        - {x: 0.21398672, y: -0.57231694}
+        - {x: 0.4170403, y: -0.4723981}
+        - {x: 0.5600446, y: -0.3720112}
+        - {x: 0.59676826, y: -0.21183619}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: -0.0176, y: 0.07303858}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: -0.08
+    - rid: 778510598452805764
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 12
+        NodePosition: {x: -1180, y: -635}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 5
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.7727318, y: 0}
+        - {x: 0.83370197, y: 0.29594123}
+        - {x: 0.57627535, y: 0.3827927}
+        - {x: 0.4097516, y: 0.46414185}
+        - {x: 0.19677278, y: 0.52627766}
+        - {x: -0.19796601, y: 0.5294687}
+        - {x: -0.46741012, y: 0.5294538}
+        - {x: -0.6343235, y: 0.42135134}
+        - {x: -0.773299, y: 0.27449977}
+        - {x: -0.6872682, y: -0.00000227838}
+        - {x: -0.56235343, y: -0.19961996}
+        - {x: -0.62880427, y: -0.4176853}
+        - {x: -0.4766106, y: -0.53987575}
+        - {x: -0.21714614, y: -0.58076704}
+        - {x: 0.21595302, y: -0.5775759}
+        - {x: 0.41895217, y: -0.47456378}
+        - {x: 0.57075614, y: -0.37912637}
+        - {x: 0.6227563, y: -0.22106123}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.0132, y: 0.05065974}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.06
+    - rid: 778510598452805765
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 13
+        NodePosition: {x: -1180, y: -555}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 6
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.73180836, y: 0}
+        - {x: 0.7823078, y: 0.2776977}
+        - {x: 0.5332014, y: 0.3541807}
+        - {x: 0.37841097, y: 0.42864108}
+        - {x: 0.18668474, y: 0.49929672}
+        - {x: -0.18860967, y: 0.5044448}
+        - {x: -0.4446152, y: 0.5036331}
+        - {x: -0.595554, y: 0.3955986}
+        - {x: -0.71314895, y: 0.25314817}
+        - {x: -0.6405916, y: -0.0000021236413}
+        - {x: -0.5299843, y: -0.18812983}
+        - {x: -0.59957343, y: -0.39826864}
+        - {x: -0.4547695, y: -0.51513547}
+        - {x: -0.20239903, y: -0.5413252}
+        - {x: 0.2004742, y: -0.5361771}
+        - {x: 0.38856536, y: -0.4401434}
+        - {x: 0.53722084, y: -0.3568505}
+        - {x: 0.59914315, y: -0.21267922}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.0396, y: 0.0105840005}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.18
+    - rid: 778510598452805766
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 14
+        NodePosition: {x: -1180, y: -475}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 7
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.7202624, y: 0}
+        - {x: 0.76227957, y: 0.27058825}
+        - {x: 0.5134788, y: 0.34107992}
+        - {x: 0.36452925, y: 0.41291672}
+        - {x: 0.18490075, y: 0.49452534}
+        - {x: -0.18724078, y: 0.5007836}
+        - {x: -0.43921468, y: 0.4975157}
+        - {x: -0.5808815, y: 0.38585234}
+        - {x: -0.6840927, y: 0.24283399}
+        - {x: -0.62293756, y: -0.000002065116}
+        - {x: -0.52209145, y: -0.18532808}
+        - {x: -0.59519446, y: -0.39535987}
+        - {x: -0.45092395, y: -0.5107795}
+        - {x: -0.19590467, y: -0.52395576}
+        - {x: 0.19356473, y: -0.5176974}
+        - {x: 0.37623864, y: -0.42618045}
+        - {x: 0.5277918, y: -0.3505872}
+        - {x: 0.6002783, y: -0.21308215}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.0517, y: -0.033189043}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.235
+    - rid: 778510598452805767
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 15
+        NodePosition: {x: -1180, y: -395}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 8
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.7542457, y: 0}
+        - {x: 0.7898834, y: 0.28038684}
+        - {x: 0.5272692, y: 0.3502402}
+        - {x: 0.37525138, y: 0.4250621}
+        - {x: 0.19570304, y: 0.5234166}
+        - {x: -0.19823375, y: 0.5301848}
+        - {x: -0.46129817, y: 0.52253056}
+        - {x: -0.602781, y: 0.40039915}
+        - {x: -0.69926524, y: 0.24821982}
+        - {x: -0.64735425, y: -0.00000214606}
+        - {x: -0.55032986, y: -0.19535194}
+        - {x: -0.62960714, y: -0.41821864}
+        - {x: -0.47565624, y: -0.5387947}
+        - {x: -0.20165911, y: -0.5393463}
+        - {x: 0.19912851, y: -0.532578}
+        - {x: 0.38960963, y: -0.4413263}
+        - {x: 0.5540955, y: -0.36805952}
+        - {x: 0.64094794, y: -0.22751875}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.066, y: -0.0653682}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.3
+    - rid: 778510598452805768
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 16
+        NodePosition: {x: -1180, y: -315}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 9
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.6844491, y: 0}
+        - {x: 0.70914906, y: 0.2517284}
+        - {x: 0.47053564, y: 0.31255478}
+        - {x: 0.3363943, y: 0.38104716}
+        - {x: 0.18023835, y: 0.48205557}
+        - {x: -0.18223502, y: 0.48739552}
+        - {x: -0.4195446, y: 0.47523466}
+        - {x: -0.54220194, y: 0.36015934}
+        - {x: -0.6207543, y: 0.22035061}
+        - {x: -0.58575094, y: -0.0000019418376}
+        - {x: -0.50541914, y: -0.17940988}
+        - {x: -0.5778836, y: -0.3838611}
+        - {x: -0.43474075, y: -0.49244812}
+        - {x: -0.17987111, y: -0.48107332}
+        - {x: 0.17787454, y: -0.47573328}
+        - {x: 0.3515906, y: -0.39826065}
+        - {x: 0.50621736, y: -0.33625633}
+        - {x: 0.5938139, y: -0.21078748}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.0902, y: -0.07471235}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.41
+    - rid: 778510598452805769
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 17
+        NodePosition: {x: -1180, y: -235}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 10
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.55803627, y: 0}
+        - {x: 0.5720826, y: 0.20307355}
+        - {x: 0.37858707, y: 0.25147763}
+        - {x: 0.27237788, y: 0.30853322}
+        - {x: 0.1496966, y: 0.4003703}
+        - {x: -0.15076463, y: 0.40322655}
+        - {x: -0.3425732, y: 0.38804612}
+        - {x: -0.43845516, y: 0.29124522}
+        - {x: -0.49648407, y: 0.17623812}
+        - {x: -0.4785637, y: -0.0000015864985}
+        - {x: -0.4191168, y: -0.1487749}
+        - {x: -0.4770194, y: -0.31686172}
+        - {x: -0.35693923, y: -0.40431923}
+        - {x: -0.14418583, y: -0.3856314}
+        - {x: 0.14311789, y: -0.3827751}
+        - {x: 0.286744, y: -0.3248063}
+        - {x: 0.41715136, y: -0.27709398}
+        - {x: 0.49471518, y: -0.17561017}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.1023, y: -0.057957336}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.465
+    - rid: 778510598452805770
+      type: {class: GeometrySectionNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 18
+        NodePosition: {x: -1180, y: -155}
+        NodeCollapsed: 1
+        NodeWidth: 285
+        NodeTitle: Stratum 11
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Outline:
+        - {x: 0.35252166, y: 0}
+        - {x: 0.35773882, y: 0.12698743}
+        - {x: 0.23697881, y: 0.15741391}
+        - {x: 0.17183115, y: 0.19463995}
+        - {x: 0.09664977, y: 0.25849414}
+        - {x: -0.09676831, y: 0.25881106}
+        - {x: -0.21657847, y: 0.24532694}
+        - {x: -0.27498275, y: 0.18265815}
+        - {x: -0.30871692, y: 0.10958597}
+        - {x: -0.30447832, y: -0.0000010093837}
+        - {x: -0.27048606, y: -0.0960151}
+        - {x: -0.30530697, y: -0.20280117}
+        - {x: -0.22703181, y: -0.25716794}
+        - {x: -0.089613736, y: -0.23967594}
+        - {x: 0.08949525, y: -0.23935899}
+        - {x: 0.18228455, y: -0.20648095}
+        - {x: 0.2673031, y: -0.17755684}
+        - {x: 0.31950805, y: -0.1134165}
+        Closed: 1
+        Scale: {x: 1, y: 1}
+        Rotation: 0
+        Offset: {x: 0.1056, y: -0.020956162}
+        CornerCut: 0
+        CornerSteps: 1
+        Station: 0.48
+    - rid: 778510598452805771
+      type: {class: TransformGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 19
+        NodePosition: {x: -435, y: -570}
+        NodeCollapsed: 0
+        NodeWidth: 285
+        NodeTitle: Tilt
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Position: {x: 0, y: 0, z: 0}
+        Rotation: {x: -78, y: 31, z: 11}
+        Scale: {x: 1, y: 1, z: 1}
+        Pivot: {x: 0, y: 0, z: 0}
+    - rid: 778510598452805772
       type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
       data:
         InstanceDatas: []
-    - rid: 778510594478703039
+    - rid: 778510598452805773
       type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
       data:
         AssemblyName: PCG.Geometry
