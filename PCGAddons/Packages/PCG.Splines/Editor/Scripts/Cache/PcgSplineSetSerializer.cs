@@ -135,11 +135,9 @@ namespace PCG.Splines
 			for (int c = 0; c < channelCount; c++)
 			{
 				string key = reader.ReadString();
-				var data = new SplineData<float>
-				{
-					PathIndexUnit = (PathIndexUnit)reader.ReadByte(),
-					DefaultValue = reader.ReadSingle()
-				};
+				var data = spline.GetOrCreateFloatData(key);
+				data.PathIndexUnit = (PathIndexUnit)reader.ReadByte();
+				data.DefaultValue = reader.ReadSingle();
 
 				int pointCount = reader.ReadInt32();
 				for (int p = 0; p < pointCount; p++)
@@ -148,8 +146,6 @@ namespace PCG.Splines
 					float value = reader.ReadSingle();
 					data.Add(index, value);
 				}
-
-				spline.SetFloatData(key, data);
 			}
 		}
 

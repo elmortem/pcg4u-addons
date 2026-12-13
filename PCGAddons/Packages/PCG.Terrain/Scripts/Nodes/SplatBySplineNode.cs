@@ -7,7 +7,7 @@ namespace PCG.Terrain
 	[Serializable]
 	[PcgNodeInfo("Paint a terrain layer in a variable-width corridor.",
 		DisplayName = "Splat By Spline", Category = "Terrain", Tags = new[] { "terrain", "splat", "layer" })]
-	public sealed class SplatBySplineNode : TerrainLayerNode
+	public sealed class SplatBySplineNode : TerrainBankNode
 	{
 		[Input(Backing = PcgShowBackingValue.Never)]
 		[PcgMemberInfo("Apply the patch along each spline in world coordinates.")]

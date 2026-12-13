@@ -1,10 +1,10 @@
 # PCG.Terrain — слои высот, покраски и дыр
 
-Пакет `Packages/PCG.Terrain` использует PCG4U и PCG.Splines. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
+Пакет `Packages/PCG.Terrain` 0.2.1 использует PCG4U и PCG.Splines 0.2.1. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
 
 ## Перенос высот из Geometry
 
-Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.0 зависит от Geometry и Terrain 0.2.0. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
+Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.1 зависит от Geometry 0.2.0 и Terrain 0.2.1. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
 
 `SurfaceSnapshot` в Geometry снимает вершины и индексы. `RegularHeightGrid` проверяет решётку и диагонали. Для треугольников используется `SurfaceHeightIndex.TryRange`. `GeometryHeightRaster` считает строки на мировой сетке `PcgTerrainGrid`, сохраняет абсолютный Y в метрах и маску покрытия. `GeometryHeightsLayerTests` сравнивает высоты и края четырёх тайлов, проверяет навес, поворот хоста, ограничение высоты, пустой слой и отмену.
 
@@ -12,20 +12,22 @@
 
 | Нода | Результат |
 |---|---|
-| Flatten Around Points | Круглые площадки. Целевая высота равна Y точки плюс Height Offset. |
-| Flatten Along Spline | Полоса заданной ширины вдоль сплайна. Profile задаёт поперечное сечение в метрах. |
+| Flatten Around Points | Круглые площадки. При подключении Channels узел проверяет уровень воды в пределах Flood Distance от края и учитывает Freeboard. |
+| Flatten Along Spline | Smoothing сглаживает продольный профиль в метрах. Side Slope и Shoulder Limit задают откосы. Profile управляет поперечным сечением. |
 | Splat Around Points | Вес сохранённого Terrain Layer вокруг точек. |
 | Splat By Spline | Вес Terrain Layer в коридоре сплайна. |
 | Splat By Slope | Вес Terrain Layer по уклону указанной входной поверхности. |
 | Holes Around Points | Вырез или заполнение отверстий по точкам. |
 | Terrain Stack Source | Принимает несколько Layer. Выдаёт временный TerrainData в Surface, мировое начало в Offset и готовый тайл в Tile. |
-| Watershed Erosion | Высоты русел, стариц и промоин. Выходы Gravel Layer, Stone Layer и Silt Layer дают веса трёх сохранённых материалов. |
+| Watershed Erosion | WatershedPath соединяет притоки с основным руслом. Channels передаёт пути, ширину и уровень воды узлам Flatten и Splat. Высоты русел, стариц и промоин. Выходы Gravel Layer, Stone Layer и Silt Layer дают веса трёх сохранённых материалов. |
 | Biome Scatter | Точки на итоговой поверхности. Правила учитывают высоту, уклон, сторону склона, влажность, покраску и свободное место. Атрибут model выбирает префаб или подграф. |
 | Terrain Tiles Output | Принимает несколько Tile. Выдаёт число подготовленных тайлов. Команда Apply Tiles применяет высоты, покраску и отверстия к выходным копиям. |
 
 `TerrainStackSourceNodeExecutor` принимает слои одной сетки. Terrain и Offset слоёв должны совпасть с Terrain и Terrain Offset источника. `Limit Stage` исключает все стадии текущего узла, начиная с `Before Stage`. Выходы Surface и Offset подходят для последующего чтения рельефа в графе.
 
 ## Русло, осадки и растительность
+
+Для соседних участков разрешите всю речную сеть в одном Watershed без Terrain. Подайте Channels на вход Rivers каждого участка и задайте Join Distance = 0. Передайте тот же Channels в узлы площадок, дорог и их окраски. TerrainGrading защищает русло, плавно меняет вес слоя у берега и расширяет откос по разнице высот на Previous Tile. RoadProfile сглаживает высоты вдоль оси дороги. Для расстановки зданий используйте итоговую Surface.
 
 В [Oxbow](notes/oxbow/README.md) два узла Spline задают текущее русло и старые протоки. WatershedNodeExecutor считывает высоты, материалы и линейную карту породы в редакторе. Watershed работает с копией карты высот в мировых метрах. Runoff строит пути стока к руслу и краям участка, распределяет воду и осадок между нижними соседями. Для маршрутизации используется сглаженная поверхность. Углубление распределяется по соседним ячейкам. Последний проход ограничивает просадки по направлению стока и сохраняет надводный берег вдоль текущего русла. RockField читает карту породы по мировым XZ. Watershed совмещает повёрнутые выборки в нескольких масштабах. На мягких участках расширяется врез русла. Расчёт водосбора ограничен одним тайлом.
 

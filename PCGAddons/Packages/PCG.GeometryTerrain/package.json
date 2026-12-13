@@ -2,13 +2,13 @@
 	"name": "com.elmortem.pcg.geometryterrain",
 	"displayName": "PCG Geometry Terrain",
 	"description": "Sample mesh surfaces as non-destructive PCG4U terrain height layers.",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"pcgMinimumCore": "2.0.0",
 	"unity": "2022.3",
 	"author": "Makar Osokin",
 	"dependencies": {
 		"com.elmortem.pcg.geometry": "0.2.0",
-		"com.elmortem.pcg.terrain": "0.2.0",
+		"com.elmortem.pcg.terrain": "0.2.1",
 		"com.unity.mathematics": "1.2.6",
 		"com.unity.modules.terrain": "1.0.0"
 	}

@@ -43,7 +43,8 @@ namespace PCG.Terrain
 
 		public override int GetVersionSalt()
 		{
-			return TerrainInput.Version(Source, Paint);
+			int salt = TerrainInput.Version(Source, Paint);
+			return Data is TerrainBankNode ? unchecked(397 * salt ^ 2) : salt;
 		}
 
 		public override void CollectExternalObjects(List<Object> result)
@@ -105,8 +106,41 @@ namespace PCG.Terrain
 			var brushes = await Brushes(ct);
 			var heights = slope ? source.GetHeights(0, 0, source.heightmapResolution, source.heightmapResolution) : null;
 			var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
+			TerrainGrading grading = null;
+			if (Data is TerrainBankNode shape)
+			{
+				float width = GetInputValue(nameof(shape.ChannelWidth), shape.ChannelWidth);
+				float blend = GetInputValue(nameof(shape.BankBlend), shape.BankBlend);
+				float side = 0;
+				float limit = 0;
+				if (shape is TerrainGradingNode grade)
+				{
+					side = GetInputValue(nameof(grade.SideSlope), grade.SideSlope);
+					limit = GetInputValue(nameof(grade.ShoulderLimit), grade.ShoulderLimit);
+				}
+				float distance = 0;
+				float freeboard = 0;
+				bool fit = Data is FlattenAroundPointsNode && heightMode != PcgTerrainHeightMode.Add;
+				if (Data is FlattenAroundPointsNode sites)
+				{
+					distance = GetInputValue(nameof(sites.FloodDistance), sites.FloodDistance);
+					freeboard = GetInputValue(nameof(sites.Freeboard), sites.Freeboard);
+				}
+				var rivers = await RiverBrushes(width, size, source.heightmapResolution - 1, ct);
+				var surface = side > 0 && falloff > 0 && limit > falloff && heightMode != PcgTerrainHeightMode.Add
+					? source.GetHeights(0, 0, resolution, resolution) : null;
+				grading = new TerrainGrading(rivers, blend, distance, freeboard, side, limit, surface, origin.y, size.y);
+				if (fit && rivers.Count > 0)
+				{
+					await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
+					{
+						grading.FitSites(brushes, offset, work);
+						return true;
+					}, ct);
+				}
+			}
 			var raster = await PcgWorkerScheduler.RunWithProgressAsync(this,
-				() => new TerrainRaster(grid, resolution, brushes, falloff, offset, heightMode, profile, slope, work), ct);
+				() => new TerrainRaster(grid, resolution, brushes, falloff, offset, heightMode, profile, slope, work, grading), ct);
 			await PcgWorkerScheduler.RunIndexedWithProgressAsync(this, raster.BandCount, band =>
 			{
 				if (slope)
@@ -165,7 +199,51 @@ namespace PCG.Terrain
 			return brushes;
 		}
 
-		protected async UniTask<List<TerrainBrush>> Corridors(float width, bool channel, int segments, CancellationToken ct)
+		private async UniTask<List<TerrainBrush>> RiverBrushes(float width, Vector3 size, int cells, CancellationToken ct)
+		{
+			var brushes = new List<TerrainBrush>();
+			using var scope = OperationScope.Start(this);
+			foreach (var set in GetInputValues<PcgSplineSet>(nameof(TerrainBankNode.Channels)))
+			{
+				if (set == null)
+				{
+					continue;
+				}
+				foreach (var spline in set.Splines)
+				{
+					if (spline.Count < 2)
+					{
+						continue;
+					}
+					float length = spline.GetLength();
+					if (!float.IsFinite(length) || length <= 0 || !float.IsFinite(width) || width <= 0)
+					{
+						throw new ArgumentException("Connect channels with positive length and width.");
+					}
+					float arc = 0;
+					float radius = SplineWidthUtility.Evaluate(spline, 0, width) * 0.5f;
+					int count = spline.Closed ? spline.Count : spline.Count - 1;
+					for (int i = 0; i < count; i++)
+					{
+						int next = (i + 1) % spline.Count;
+						arc += spline.GetCurveLength(i);
+						float end = SplineWidthUtility.Evaluate(spline, next == 0 ? 0 : Mathf.Clamp01(arc / length), width) * 0.5f;
+						Vector3 a = spline[i].Position;
+						Vector3 b = spline[next].Position;
+						float minimum = RiverReach.MinimumRadius(b - a, size.x / cells, size.z / cells);
+						brushes.Add(new TerrainBrush(a, b, Math.Max(minimum, radius), Math.Max(minimum, end)));
+						radius = end;
+						if (scope.ShouldYield(ct: ct))
+						{
+							await scope.YieldAsync(ct);
+						}
+					}
+				}
+			}
+			return brushes;
+		}
+
+		protected async UniTask<List<TerrainBrush>> Corridors(float width, bool channel, int segments, CancellationToken ct, float smoothing = 0)
 		{
 			if (segments < 2 || segments > 4096)
 			{
@@ -173,6 +251,11 @@ namespace PCG.Terrain
 			}
 			var brushes = new List<TerrainBrush>();
 			using var scope = OperationScope.Start(this);
+			if (!float.IsFinite(smoothing) || smoothing < 0)
+			{
+				throw new ArgumentException("Use a nonnegative smoothing distance.");
+			}
+			var ranges = new List<(int Start, bool Closed)>();
 			foreach (var set in GetInputValues<PcgSplineSet>("Splines"))
 			{
 				if (set == null)
@@ -186,6 +269,10 @@ namespace PCG.Terrain
 						continue;
 					}
 					SplinesCache.GetCachedPositions(spline, segments, out var positions);
+					if (smoothing > 0)
+					{
+						ranges.Add((brushes.Count, spline.Closed));
+					}
 					float r = Width(0);
 					for (int i = 1; i < positions.Length; i++)
 					{
@@ -213,6 +300,20 @@ namespace PCG.Terrain
 						return SplineWidthUtility.Evaluate(spline, t, width) * 0.5f;
 					}
 				}
+			}
+			if (ranges.Count > 0)
+			{
+				var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
+				await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
+				{
+					for (int i = ranges.Count - 1; i >= 0; i--)
+					{
+						var range = ranges[i];
+						int end = i + 1 < ranges.Count ? ranges[i + 1].Start : brushes.Count;
+						RoadProfile.Smooth(brushes, range.Start, range.Closed, smoothing, work, end);
+					}
+					return true;
+				}, ct);
 			}
 			return brushes;
 		}

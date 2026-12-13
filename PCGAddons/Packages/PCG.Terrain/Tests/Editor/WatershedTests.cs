@@ -4,17 +4,192 @@ using System.Threading;
 using NUnit.Framework;
 using PCG.Exec;
 using PCG.GraphModel;
+using PCG.Splines;
 using Cysharp.Threading.Tasks;
+using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine.TestTools;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Splines;
 
 namespace PCG.Terrain.Tests
 {
 	public sealed class WatershedTests
 	{
 		private static readonly RiverReach[] Empty = Array.Empty<RiverReach>();
+
+		[UnityTest]
+		public IEnumerator ChannelsJoinTheDownhillEndAndPreserveIndependentRivers()
+		{
+			return UniTask.ToCoroutine(async () =>
+			{
+				var graph = new PcgExecGraph();
+				graph.Bind(new PcgGraphData(), "river-network");
+				try
+				{
+					var main = (SplineNode)graph.AddNode(typeof(SplineNode), Vector2.zero);
+					var branches = (SplineNode)graph.AddNode(typeof(SplineNode), Vector2.zero);
+					main.Splines.Add(Path(new float3(0, 6, -32), new float3(0, 2, 32)));
+					SplineWidthUtility.SetConstant(main.Splines[0], 8);
+					branches.Splines.Add(Path(new float3(-5, 5, 0), new float3(-20, 8, 0),
+						new float3(-32, 7, 0), new float3(-45, 10, 0)));
+					branches.Splines.Add(Path(new float3(6, 5, -16), new float3(6, 3, 20)));
+					branches.Splines.Add(Path(new float3(45, 25, -10), new float3(5, 20, -10)));
+					var basin = (WatershedNode)graph.AddNode(typeof(WatershedNode), Vector2.zero);
+					basin.Width = 2;
+					var reader = (WatershedNodeExecutor)graph.GetExecutor(basin);
+					foreach (var node in new[] { main, branches })
+					{
+						var source = graph.GetExecutor(node);
+						Assert.IsTrue(graph.Connect(source.GetOutputPort("Results"), reader.GetInputPort("Rivers")));
+						await source.ComputeAsync(CancellationToken.None);
+					}
+					await reader.ComputeAsync(CancellationToken.None);
+					var channels = reader.Channels.Value;
+					Assert.AreEqual(4, channels.Count);
+					Assert.AreEqual(8f, SplineWidthUtility.Evaluate(channels[0], .5f, -1), .001f);
+					var branch = channels[1];
+					Assert.AreEqual(2f, SplineWidthUtility.Evaluate(branch, 0, -1), .001f);
+					Assert.AreEqual(0f, branch[0].Position.x, .001f);
+					Assert.AreEqual(4f, branch[0].Position.y, .001f);
+					Assert.AreEqual(0f, branch[0].Position.z, .001f);
+					for (int i = 1; i < branch.Count; i++)
+					{
+						Assert.GreaterOrEqual(branch[i].Position.y, branch[i - 1].Position.y);
+					}
+					Assert.AreEqual(6f, channels[2][channels[2].Count - 1].Position.x, .001f);
+					Assert.AreEqual(5f, channels[3][channels[3].Count - 1].Position.x, .001f);
+					Assert.AreEqual(-5f, branches.Splines[0][0].Position.x, .001f);
+					basin.JoinDistance = 0;
+					reader.OnParametersChanged();
+					await reader.ComputeAsync(CancellationToken.None);
+					Assert.AreEqual(-5f, reader.Channels.Value[1][0].Position.x, .001f);
+				}
+				finally
+				{
+					foreach (var step in graph.Executors)
+					{
+						step.ReleaseOutputs();
+					}
+				}
+			});
+		}
+
+		private static Spline Path(params float3[] points)
+		{
+			var spline = new Spline();
+			foreach (var point in points)
+			{
+				spline.Add(new BezierKnot(point), TangentMode.Linear);
+			}
+			return spline;
+		}
+
+		[UnityTest]
+		public IEnumerator ReusingChannelsPreservesWorldSamplesWidthsAndMouths()
+		{
+			return UniTask.ToCoroutine(async () =>
+			{
+				var graph = new PcgExecGraph();
+				graph.Bind(new PcgGraphData(), "river-tiles");
+				try
+				{
+					var input = (SplineNode)graph.AddNode(typeof(SplineNode), Vector2.zero);
+					var origin = new float3(2560, 75, -8192);
+					var main = Path(origin + new float3(0, 8, -32), origin + new float3(0, 2, 32));
+					SplineWidthUtility.SetSamples(main, new[] { 0f, .5f, 1f }, new[] { 4f, 8f, 14f });
+					var branch = Path(origin + new float3(-64, 9, 0), origin + new float3(-5, 6, 0));
+					SplineWidthUtility.SetConstant(branch, 1);
+					input.Splines.Add(main);
+					input.Splines.Add(branch);
+					var source = graph.GetExecutor(input);
+					var network = (WatershedNodeExecutor)graph.GetExecutor(graph.AddNode(typeof(WatershedNode), Vector2.zero));
+					var tile = (WatershedNode)graph.AddNode(typeof(WatershedNode), Vector2.zero);
+					tile.JoinDistance = 0;
+					tile.Offset = new Vector3(2500, 40, -8250);
+					var consumer = (WatershedNodeExecutor)graph.GetExecutor(tile);
+					Assert.IsTrue(graph.Connect(source.GetOutputPort("Results"), network.GetInputPort("Rivers")));
+					Assert.IsTrue(graph.Connect(network.GetOutputPort("Channels"), consumer.GetInputPort("Rivers")));
+					await source.ComputeAsync(CancellationToken.None);
+					await network.ComputeAsync(CancellationToken.None);
+					await consumer.ComputeAsync(CancellationToken.None);
+					var first = network.Channels.Value;
+					var second = consumer.Channels.Value;
+					Assert.AreEqual(2, first.Count);
+					Assert.AreEqual(2, second.Count);
+					var mouth = first[1][first[1].Count - 1].Position;
+					Assert.AreEqual(origin.x, mouth.x, .001f);
+					Assert.AreEqual(origin.y + 5, mouth.y, .001f);
+					Assert.AreEqual(origin.z, mouth.z, .001f);
+					Assert.AreEqual(8f, SplineWidthUtility.Evaluate(first[0], .5f, -1), .05f);
+					Assert.AreEqual(first.GetContentHash(), second.GetContentHash());
+					for (int i = 0; i < first.Count; i++)
+					{
+						Assert.AreEqual(first[i].Count, second[i].Count);
+						for (int k = 0; k < first[i].Count; k++)
+						{
+							Assert.AreEqual(first[i][k].Position, second[i][k].Position);
+						}
+					}
+				}
+				finally
+				{
+					foreach (var step in graph.Executors)
+					{
+						step.ReleaseOutputs();
+					}
+				}
+			});
+		}
+
+		[Test]
+		public void SubCellStreamsCutBothSidesOfAnOffsetRectangularGrid()
+		{
+			var origin = new Vector3(4096, 20, -16384);
+			var grid = new WatershedGrid(new float[65, 65], origin, new Vector3(64, 100, 512));
+			Array.Fill(grid.Height, 27);
+			var a = origin + new Vector3(32.5f, 5, 0);
+			var b = origin + new Vector3(32.5f, 5, 512);
+			Assert.AreEqual(.75f, RiverReach.MinimumRadius(b - a, grid.Dx, grid.Dz));
+			Assert.AreEqual(6f, RiverReach.MinimumRadius(Vector3.right, grid.Dx, grid.Dz));
+			var stream = new RiverReach(a, b, .1f, .1f, 0);
+			new Watershed(grid, default).Erode(new[] { stream }, Empty, 1, 1, 0, 0, null, 8, 0, 0, 30, 0);
+			for (int z = 0; z < 65; z++)
+			{
+				Assert.Less(grid.Height[z * 65 + 32], 25);
+				Assert.Less(grid.Height[z * 65 + 33], 25);
+				Assert.Greater(grid.Height[z * 65 + 34], 25);
+			}
+		}
+
+		[Test]
+		public void NarrowTributaryLeavesTheWideBedOpenInEitherOrder()
+		{
+			var main = River(0)[0];
+			var branch = new RiverReach(new Vector3(-32, 0, 0), Vector3.zero, 1, 1, 0);
+			var a = Grid();
+			var b = Grid();
+			new Watershed(a, default).Erode(new[] { main, branch }, Empty, 2, 2, 0, 0, null, 8, 0, 0, 30, 0);
+			new Watershed(b, default).Erode(new[] { branch, main }, Empty, 2, 2, 0, 0, null, 8, 0, 0, 30, 0);
+			CollectionAssert.AreEqual(a.Height, b.Height);
+			CollectionAssert.AreEqual(a.Gravel, b.Gravel);
+			CollectionAssert.AreEqual(a.Silt, b.Silt);
+			Assert.Less(a.Height[34 * 65 + 29], 0);
+		}
+
+		[Test]
+		public void DeepCutsBlendIntoTheHillsideBeyondTheNominalBank()
+		{
+			var g = Grid();
+			Array.Fill(g.Height, 22);
+			new Watershed(g, default).Erode(River(0), Empty, 2, 2, 0, 0, null, 8, 0, 0, 30, 0);
+			for (int x = 7; x <= 32; x++)
+			{
+				int i = 32 * 65 + 32 + x;
+				Assert.That(g.Height[i] - g.Height[i - 1], Is.InRange(0f, 1.2f));
+			}
+		}
 
 		[Test]
 		public void WeatheringDoesNotOpenPondsBesideTheRiver()

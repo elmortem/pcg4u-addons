@@ -28,7 +28,8 @@ namespace PCG.Terrain
 
 		protected override UniTask<List<TerrainBrush>> Brushes(CancellationToken ct)
 		{
-			return Corridors(GetInputValue(nameof(Data.Width), Data.Width), GetInputValue(nameof(Data.UseWidthChannel), Data.UseWidthChannel), GetInputValue(nameof(Data.Segments), Data.Segments), ct);
+			return Corridors(GetInputValue(nameof(Data.Width), Data.Width), GetInputValue(nameof(Data.UseWidthChannel), Data.UseWidthChannel), GetInputValue(nameof(Data.Segments), Data.Segments), ct,
+				smoothing: GetInputValue(nameof(Data.Smoothing), Data.Smoothing));
 		}
 	}
 }

@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using PCG.Attributes;
 using PCG.Exec;
 using PCG.GraphModel;
+using PCG.Splines.Tools;
 using Unity.Mathematics;
 using UnityEngine.Splines;
 using UnityEngine.TestTools;
@@ -111,6 +113,53 @@ namespace PCG.Splines.Tests
 				await Compute();
 				Check(24, 9, 4);
 			});
+		}
+
+		[TestCase(PathIndexUnit.Normalized, 0.5f)]
+		[TestCase(PathIndexUnit.Knot, 1f)]
+		[TestCase(PathIndexUnit.Distance, 10f)]
+		public void WidthUnitsSurviveCopyAndCache(PathIndexUnit unit, float middle)
+		{
+			var spline = new Spline(new[]
+			{
+				new BezierKnot(new float3(0, 0, 0)),
+				new BezierKnot(new float3(0, 0, 10)),
+				new BezierKnot(new float3(0, 0, 20))
+			});
+			if (unit == PathIndexUnit.Normalized)
+			{
+				SplineWidthUtility.SetSamples(spline, new[] { 0f, .5f, 1f }, new[] { 4f, 8f, 14f });
+			}
+			else
+			{
+				var data = spline.GetOrCreateFloatData(SplineWidthUtility.DataKey);
+				data.PathIndexUnit = unit;
+				data.DefaultValue = 4;
+				data.Add(0, 4);
+				data.Add(middle, 8);
+				data.Add(2 * middle, 14);
+			}
+
+			var copy = SplineCopyUtility.CopySpline(spline);
+			var set = new PcgSplineSet();
+			set.Add(copy);
+			var serializer = new PcgSplineSetSerializer();
+			using var stream = new MemoryStream();
+			using var writer = new BinaryWriter(stream);
+			serializer.Write(writer, set);
+			writer.Flush();
+			stream.Position = 0;
+			using var reader = new BinaryReader(stream);
+			var restored = (PcgSplineSet)serializer.Read(reader, typeof(PcgSplineSet));
+			foreach (var item in new[] { spline, copy, restored[0] })
+			{
+				Assert.IsTrue(item.TryGetFloatData(SplineWidthUtility.DataKey, out var channel));
+				Assert.AreEqual(unit, channel.PathIndexUnit);
+				Assert.AreEqual(4f, channel.DefaultValue);
+				Assert.AreEqual(8f, SplineWidthUtility.Evaluate(item, .5f, -1), .001f);
+			}
+			SplineWidthUtility.SetConstant(copy, 1);
+			Assert.AreEqual(8f, SplineWidthUtility.Evaluate(spline, .5f, -1), .001f);
 		}
 
 		[UnityTest]

@@ -15,7 +15,7 @@ To study the HDRP examples, open the **PCGAddons** project with Unity 2022.3.62f
 - [Wetland plants](PCGAddons/Docs/notes/river-valley/Wetland.md) show how to adjust three plants and use one material per mesh.
 - [Meridian](PCGAddons/Docs/notes/meridian/README.md) lets you edit the city boundary, building models and traffic. [Street Network](PCGAddons/Docs/notes/meridian/Street-Network.md) explains how to draw streets and subdivide lots.
 
-The sample project contains PCG4U 2.1.0, the 0.2.0 add-ons, Geometry Terrain 0.1.0 and a local MCP 0.1.0 archive. Keep the archive in `Packages/PCG4UArchives~` when you copy the project. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
+The sample project contains PCG4U 2.1.0, Splines 0.2.1, Terrain 0.2.1, Geometry Terrain 0.1.1 and a local MCP 0.1.0 archive. The other add-ons use 0.2.0. Keep the archive in `Packages/PCG4UArchives~` when you copy the project. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
 
 ## Splines
 

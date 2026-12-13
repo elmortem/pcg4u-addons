@@ -67,7 +67,7 @@
       "source": "embedded",
       "dependencies": {
         "com.elmortem.pcg.geometry": "0.2.0",
-        "com.elmortem.pcg.terrain": "0.2.0",
+        "com.elmortem.pcg.terrain": "0.2.1",
         "com.unity.mathematics": "1.2.6",
         "com.unity.modules.terrain": "1.0.0"
       }
@@ -159,7 +159,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.splines": "0.2.0",
+        "com.elmortem.pcg.splines": "0.2.1",
         "com.unity.splines": "2.8.2",
         "com.unity.mathematics": "1.2.6",
         "com.unity.burst": "1.8.21",

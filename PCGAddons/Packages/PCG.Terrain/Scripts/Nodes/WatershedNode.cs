@@ -10,8 +10,16 @@ namespace PCG.Terrain
 	public sealed class WatershedNode : TerrainLayerNode
 	{
 		[Input(Backing = PcgShowBackingValue.Never, MultipleEdges = true)]
-		[PcgMemberInfo("River centerlines. Use world Y at the water surface. Leave empty to erode hills only.")]
+		[PcgMemberInfo("Active centerlines in world space. Water flows toward the lower end. At equal heights, draw downstream.")]
 		public global::PCG.Splines.PcgSplineSet Rivers;
+
+		[Input(Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Maximum gap in meters from a tributary outlet to the receiving bank. Use zero to keep the original paths.")]
+		public float JoinDistance = 4;
+
+		[Input(Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Maximum difference in water level in meters at a possible junction.")]
+		public float JoinHeight = 3;
 
 		[Input(Backing = PcgShowBackingValue.Never, MultipleEdges = true)]
 		[PcgMemberInfo("Former courses. Use world Y at the former water level. Use separate curves for cutoffs.")]
@@ -26,7 +34,7 @@ namespace PCG.Terrain
 		public float Depth = 2.2f;
 
 		[Input(Connection = PcgConnectionType.Override)]
-		[PcgMemberInfo("Distance in meters for banks to join the source terrain.")]
+		[PcgMemberInfo("Bank transition distance in meters. Deep cuts use a wider transition to reduce cliffs.")]
 		public float BankWidth = 10;
 
 		[Range(0, 1)]
@@ -69,6 +77,10 @@ namespace PCG.Terrain
 
 		[PcgMemberInfo("Optional saved layer for wet banks, gullies and sediment fans.")]
 		public TerrainLayer Silt;
+
+		[Output]
+		[PcgMemberInfo("Resolved active centerlines in world space, with water levels and full pcg.width values. Connect these to other terrain tools.")]
+		public global::PCG.Splines.PcgSplineSet Channels => default;
 
 		[Output]
 		public PcgTerrainPatch GravelLayer => default;

@@ -16,12 +16,15 @@ namespace PCG.Terrain
 		private readonly IReadOnlyList<TerrainBrush> _brushes;
 		private readonly RectInt[] _windows;
 		private readonly float _falloff;
+		private readonly float _reach;
+		private readonly TerrainGrading _grading;
+		private readonly int _resolution;
 		private readonly float _offset;
 		private readonly float[] _profile;
 		private readonly bool _add;
 
 		public TerrainRaster(PcgTerrainGrid grid, int resolution, IReadOnlyList<TerrainBrush> brushes,
-			float falloff, float offset, PcgTerrainHeightMode mode, float[] profile, bool slope, PcgTerrainWork work)
+			float falloff, float offset, PcgTerrainHeightMode mode, float[] profile, bool slope, PcgTerrainWork work, TerrainGrading grading = null)
 		{
 			if (!float.IsFinite(falloff) || falloff < 0 || !float.IsFinite(offset))
 			{
@@ -29,6 +32,9 @@ namespace PCG.Terrain
 			}
 			Grid = grid;
 			_falloff = falloff;
+			_grading = grading;
+			_resolution = resolution;
+			_reach = grading?.Reach(falloff) ?? falloff;
 			_offset = offset;
 			_profile = profile;
 			_add = mode == PcgTerrainHeightMode.Add;
@@ -39,7 +45,7 @@ namespace PCG.Terrain
 			for (int i = 0; i < brushes.Count; i++)
 			{
 				work.Step();
-				var bounds = brushes[i].Window(grid, resolution, falloff);
+				var bounds = brushes[i].Window(grid, resolution, _reach);
 				_windows[i] = bounds;
 				if (bounds.width == 0 || bounds.height == 0)
 				{
@@ -65,6 +71,7 @@ namespace PCG.Terrain
 			int start = Window.y + band * BandRows;
 			int end = Math.Min(Window.yMax, start + BandRows);
 			var distances = new float[(end - start) * Window.width];
+			var edges = _reach > _falloff ? new float[distances.Length] : null;
 			for (int i = 0; i < _brushes.Count; i++)
 			{
 				work.Step();
@@ -85,7 +92,7 @@ namespace PCG.Terrain
 						float sx = dx - span.x * t;
 						float sz = dz - span.z * t;
 						float distance = MathF.Sqrt(sx * sx + sz * sz);
-						float weight = Feather(distance - radius, _falloff);
+						float weight = Feather(distance - radius, _reach);
 						int index = (z - Window.y) * Window.width + x - Window.x;
 						int local = (z - start) * Window.width + x - Window.x;
 						if (weight <= 0 || weight < Mask[index] || weight == Mask[index] && distance >= distances[local])
@@ -93,6 +100,10 @@ namespace PCG.Terrain
 							continue;
 						}
 						distances[local] = distance;
+						if (edges != null)
+						{
+							edges[local] = distance - radius;
+						}
 						Mask[index] = weight;
 						if (Meters.Length > 0)
 						{
@@ -103,6 +114,24 @@ namespace PCG.Terrain
 					}
 				}
 			}
+			if (edges != null)
+			{
+				for (int z = start; z < end; z++)
+				{
+					for (int x = Window.x; x < Window.xMax; x++)
+					{
+						work.Step();
+						int local = (z - start) * Window.width + x - Window.x;
+						if (edges[local] > 0)
+						{
+							int index = (z - Window.y) * Window.width + x - Window.x;
+							float width = _grading.Width(x, z, Meters[index], _add, _falloff);
+							Mask[index] = Feather(edges[local], width);
+						}
+					}
+				}
+			}
+			_grading?.Protect(this, _resolution, start, end, work);
 		}
 
 		public void SlopeBand(int band, float[,] heights, Vector3 size, Vector2 degrees, float feather, PcgTerrainWork work)
@@ -146,7 +175,7 @@ namespace PCG.Terrain
 			return _profile[index] + (_profile[index + 1] - _profile[index]) * (n - index);
 		}
 
-		private static float Feather(float distance, float width)
+		internal static float Feather(float distance, float width)
 		{
 			if (distance <= 0)
 			{

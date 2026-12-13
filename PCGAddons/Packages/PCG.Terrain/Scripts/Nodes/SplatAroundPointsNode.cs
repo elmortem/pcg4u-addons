@@ -7,7 +7,7 @@ namespace PCG.Terrain
 	[Serializable]
 	[PcgNodeInfo("Paint circular terrain patches at point positions.",
 		DisplayName = "Splat Around Points", Category = "Terrain", Tags = new[] { "terrain", "splat", "layer" })]
-	public sealed class SplatAroundPointsNode : TerrainLayerNode
+	public sealed class SplatAroundPointsNode : TerrainBankNode
 	{
 		[Input(Backing = PcgShowBackingValue.Never)]
 		[PcgMemberInfo("Use each point as a brush center. Point scale multiplies Radius.")]

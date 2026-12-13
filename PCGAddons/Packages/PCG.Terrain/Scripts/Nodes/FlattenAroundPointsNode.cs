@@ -7,7 +7,7 @@ namespace PCG.Terrain
 	[Serializable]
 	[PcgNodeInfo("Shape terrain at point positions with circular falloff.",
 		DisplayName = "Flatten Around Points", Category = "Terrain", Tags = new[] { "terrain", "flatten", "layer" })]
-	public sealed class FlattenAroundPointsNode : TerrainLayerNode
+	public sealed class FlattenAroundPointsNode : TerrainGradingNode
 	{
 		[Input(Backing = PcgShowBackingValue.Never)]
 		[PcgMemberInfo("Use each point as a brush center. Point scale multiplies Radius.")]
@@ -20,6 +20,14 @@ namespace PCG.Terrain
 		[Input(Connection = PcgConnectionType.Override)]
 		[PcgMemberInfo("Brush radius in meters.")]
 		public float Radius = 5;
+
+		[Input(Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Check for water within this distance of the site edge in meters.")]
+		public float FloodDistance = 40;
+
+		[Input(Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Keep the absolute site target this many meters above nearby water. Add uses relative heights.")]
+		public float Freeboard = 1.5f;
 
 		[Input(Connection = PcgConnectionType.Override)]
 		[PcgMemberInfo("Distance in meters over which the brush fades to zero.")]

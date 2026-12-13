@@ -7,8 +7,13 @@ namespace PCG.Terrain
 	[Serializable]
 	[PcgNodeInfo("Shape a terrain corridor along a spline.",
 		DisplayName = "Flatten Along Spline", Category = "Terrain", Tags = new[] { "terrain", "flatten", "layer" })]
-	public sealed class FlattenAlongSplineNode : TerrainLayerNode
+	public sealed class FlattenAlongSplineNode : TerrainGradingNode
 	{
+		public FlattenAlongSplineNode()
+		{
+			SideSlope = 0.5f;
+		}
+
 		[Input(Backing = PcgShowBackingValue.Never)]
 		[PcgMemberInfo("Apply the patch along each spline in world coordinates.")]
 		public global::PCG.Splines.PcgSplineSet Splines;
@@ -24,6 +29,10 @@ namespace PCG.Terrain
 		[Input(Connection = PcgConnectionType.Override)]
 		[PcgMemberInfo("Samples per curve, including the endpoints.")]
 		public int Segments = 32;
+
+		[Input(Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Smooth the road height within this distance in meters. Keep open ends fixed. Zero uses the exact spline.")]
+		public float Smoothing = 6;
 
 		[Input(Connection = PcgConnectionType.Override)]
 		[PcgMemberInfo("Distance in meters over which the brush fades to zero.")]

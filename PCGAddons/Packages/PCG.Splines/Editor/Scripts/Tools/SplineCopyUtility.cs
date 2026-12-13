@@ -73,8 +73,14 @@ namespace PCG.Splines.Tools
 		{
 			foreach (var key in source.GetFloatDataKeys())
 			{
-				if (source.TryGetFloatData(key, out var data))
+				if (key == SplineWidthUtility.DataKey)
+				{
+					SplineWidthUtility.Copy(source, target);
+				}
+				else if (source.TryGetFloatData(key, out var data))
+				{
 					target.SetFloatData(key, data);
+				}
 			}
 
 			foreach (var key in source.GetFloat4DataKeys())

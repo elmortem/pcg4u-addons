@@ -25,47 +25,41 @@ namespace PCG.Splines
 
 		public static void SetConstant(Spline spline, float width)
 		{
-			var data = new SplineData<float>
-			{
-				PathIndexUnit = PathIndexUnit.Normalized,
-				DefaultValue = width
-			};
+			var data = Reset(spline, PathIndexUnit.Normalized, width);
 			data.Add(0f, width);
-			spline.SetFloatData(DataKey, data);
 		}
 
 		public static void SetSamples(Spline spline, IReadOnlyList<float> normalizedTimes, IReadOnlyList<float> widths)
 		{
-			var data = new SplineData<float>
-			{
-				PathIndexUnit = PathIndexUnit.Normalized
-			};
-
 			int count = math.min(normalizedTimes.Count, widths.Count);
+			var data = Reset(spline, PathIndexUnit.Normalized, count > 0 ? widths[0] : 0f);
 			for (int i = 0; i < count; i++)
+			{
 				data.Add(math.clamp(normalizedTimes[i], 0f, 1f), widths[i]);
-
-			if (count > 0)
-				data.DefaultValue = widths[0];
-
-			spline.SetFloatData(DataKey, data);
+			}
 		}
 
 		public static void Copy(Spline source, Spline target)
 		{
-			if (!source.TryGetFloatData(DataKey, out var sourceData) || sourceData == null)
-				return;
-
-			var targetData = new SplineData<float>
+			if (source == target || !source.TryGetFloatData(DataKey, out var sourceData) || sourceData == null)
 			{
-				PathIndexUnit = sourceData.PathIndexUnit,
-				DefaultValue = sourceData.DefaultValue
-			};
+				return;
+			}
 
+			var targetData = Reset(target, sourceData.PathIndexUnit, sourceData.DefaultValue);
 			foreach (var point in sourceData)
+			{
 				targetData.Add(point);
+			}
+		}
 
-			target.SetFloatData(DataKey, targetData);
+		private static SplineData<float> Reset(Spline spline, PathIndexUnit unit, float defaultValue)
+		{
+			var data = spline.GetOrCreateFloatData(DataKey);
+			data.Clear();
+			data.PathIndexUnit = unit;
+			data.DefaultValue = defaultValue;
+			return data;
 		}
 
 		public static void CopyResampled(Spline source, Spline target, IReadOnlyList<float> normalizedTimes)

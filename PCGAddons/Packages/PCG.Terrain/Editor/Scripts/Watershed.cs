@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PCG.Terrain
@@ -70,8 +71,8 @@ namespace PCG.Terrain
 			}
 			var water = _g.Stone;
 			Array.Fill(water, float.NegativeInfinity);
-			Cut(old, true, depth, bank, bend, infill, water);
-			Cut(rivers, false, depth, bank, bend, infill, water);
+			Cut(old, true, depth, bank, bend, infill, water, before);
+			Cut(rivers, false, depth, bank, bend, infill, water, before);
 			var ground = _g.Height;
 			var baseHeight = _nearest;
 			bool weather = rain > 0 || rock != null && abrasion > 0;
@@ -113,7 +114,7 @@ namespace PCG.Terrain
 			}
 		}
 
-		private void Cut(RiverReach[] reaches, bool abandoned, float depth, float bank, float bias, float fill, float[] waterLevel)
+		private void Cut(RiverReach[] reaches, bool abandoned, float depth, float bank, float bias, float fill, float[] waterLevel, float[] original)
 		{
 			if (reaches.Length == 0)
 			{
@@ -122,10 +123,15 @@ namespace PCG.Terrain
 			int n = _g.N;
 			var work = _work;
 			Array.Fill(_nearest, float.PositiveInfinity);
+			var touched = new List<int>();
 			for (int j = 0; j < reaches.Length; j++)
 			{
 				work.Step();
 				var r = reaches[j];
+				if (j > 0 && (r.Path < 0 || reaches[j - 1].Path != r.Path))
+				{
+					ApplyPath();
+				}
 				Vector3 a = r.Start - _g.Origin;
 				Vector3 b = r.End - _g.Origin;
 				float dx = b.x - a.x;
@@ -135,7 +141,8 @@ namespace PCG.Terrain
 				{
 					continue;
 				}
-				float pad = Mathf.Max(r.Radius, r.EndRadius) * 1.15f + bank * 1.38f;
+				float radius = Mathf.Max(Mathf.Max(r.Radius, r.EndRadius), RiverReach.MinimumRadius(r.End - r.Start, _g.Dx, _g.Dz));
+				float pad = radius + Mathf.Max(bank * 1.38f, BankLimit(radius));
 				int left = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, b.x) - pad) / _g.Dx));
 				int right = Mathf.Min(n - 1, Mathf.CeilToInt((Mathf.Max(a.x, b.x) + pad) / _g.Dx));
 				int bottom = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.z, b.z) - pad) / _g.Dz));
@@ -154,19 +161,33 @@ namespace PCG.Terrain
 						int i = z * n + x;
 						if (d < _nearest[i])
 						{
+							if (float.IsPositiveInfinity(_nearest[i]))
+							{
+								touched.Add(i);
+							}
 							_nearest[i] = d;
 							_segment[i] = j;
 						}
 					}
 				}
 			}
-			for (int i = 0; i < _nearest.Length; i++)
+			ApplyPath();
+
+			float BankLimit(float radius) => Mathf.Max(Mathf.Max(bank * 3, radius * 5), depth * 8);
+
+			void ApplyPath()
 			{
-				work.Step();
-				if (float.IsPositiveInfinity(_nearest[i]))
+				foreach (int index in touched)
 				{
-					continue;
+					work.Step();
+					Apply(index);
+					_nearest[index] = float.PositiveInfinity;
 				}
+				touched.Clear();
+			}
+
+			void Apply(int i)
+			{
 				var r = reaches[_segment[i]];
 				Vector3 a = r.Start - _g.Origin;
 				var dir = r.End - r.Start;
@@ -178,25 +199,28 @@ namespace PCG.Terrain
 				float hardness = _g.Hardness[i];
 				float distance = Mathf.Sqrt(_nearest[i]);
 				radius *= (abandoned ? .74f : 1f) * (1 - .114f * hardness);
+				radius = Mathf.Max(radius, RiverReach.MinimumRadius(dir, _g.Dx, _g.Dz));
 				float spread = bank * (1 - .46f * Mathf.Clamp01(-turn)) * (1 + .74f * _g.Change[i]);
+				float water = r.Start.y + dir.y * t;
+				float relief = Mathf.Max(0, original[i] - water);
+				float transition = Mathf.Min(BankLimit(radius), relief * 1.875f);
+				spread = Mathf.Max(spread, transition);
 				float u = distance / radius;
 				float edge = 1 - Step(radius, radius + spread, distance);
 				if (edge <= 0)
 				{
-					continue;
-				}
-				float water = r.Start.y + dir.y * t;
-				if (!abandoned)
-				{
-					waterLevel[i] = water;
+					return;
 				}
 				float inner = Mathf.Clamp01(turn) * Step(.15f, .83f, u);
 				float bed = (1 - Step(.26f, 1.04f, u)) * (1 - .58f * inner);
 				float bar = inner * (1 - Step(.85f, 1.28f, u));
 				float seat = water - depth * bed * (abandoned ? 1 - fill : 1) + depth * .17f * bar;
-				float bankHeight = Mathf.Clamp01((distance - radius) / spread);
-				seat += Mathf.Max(0, _g.Height[i] - water) * bankHeight * (.24f + .12f * hardness);
-				float value = Mathf.LerpUnclamped(_g.Height[i], seat, edge);
+				float value = Mathf.LerpUnclamped(original[i], seat, edge);
+				if (!abandoned && (value < _g.Height[i] || value == _g.Height[i] &&
+					(water < waterLevel[i] || float.IsNegativeInfinity(waterLevel[i]))))
+				{
+					waterLevel[i] = water;
+				}
 				_g.Height[i] = Mathf.Min(_g.Height[i], value);
 				float margin = Step(.5f, .97f, u) * (1 - Step(1, 1.58f, u));
 				float channel = 1 - Step(.94f, 1.34f, u);
@@ -204,7 +228,7 @@ namespace PCG.Terrain
 				_g.Silt[i] = Mathf.Max(_g.Silt[i], edge * Mathf.Max(margin * (.67f - .45f * hardness), abandoned ? fill * channel : 0));
 				if (!abandoned)
 				{
-					_g.River[i] = channel;
+					_g.River[i] = Mathf.Max(_g.River[i], channel);
 				}
 			}
 		}

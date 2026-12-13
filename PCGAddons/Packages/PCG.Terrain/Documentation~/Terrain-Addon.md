@@ -1,5 +1,7 @@
 # PCG Terrain
 
+Install PCG Splines 0.2.1 with PCG Terrain 0.2.1.
+
 Use these nodes to preview a changed surface in a graph. The source terrain stays unchanged. The temporary Surface contains height, terrain paint and holes. Keep the graph as the source of the procedural result. The editor releases Surface when it releases the output.
 
 ## Build a road
@@ -21,6 +23,17 @@ Use these nodes to preview a changed surface in a graph. The source terrain stay
 4. Optionally assign a tileable linear height map to **Rock Height**. Enable Read/Write and disable sRGB on the import. The red channel controls resistance. Dark areas wear away faster. **Rock Scale** sets the characteristic size in metres. The node blends rotated samples of the map at several scales and filters the result. Softer rock widens the cut bank. **Rock Cut** limits direct removal on slopes. Disconnect the texture to remove its influence on channel shape and rain.
 5. Set **Rain Cut** in metres, **Catchment** in square metres and **Sediment** as a fraction. A smaller catchment lets minor streams cut into hills. The node routes runoff towards the river and tile edges, spreads incision onto neighbouring cells and limits new pits along the bank. Drainage stops at each tile boundary. This is a terrain operation. Add water separately.
 6. Connect **Layer** to **Layers** on the stack. To paint, assign saved layers for gravel, exposed stone and silt. Connect their three outputs to the same **Layers** port.
+
+Supply the full set of active paths together. On open paths the lower end is the outlet. For level paths draw downstream. **Join Distance** measures the gap from the outlet to the receiving bank. **Join Height** limits the difference in water level. With defaults of 4 m and 3 m, a tributary approaching a bank within both limits can turn downstream and meet the receiving axis at its local water level. Parallel reaches stay separate. The node smooths the approach and redistributes any uphill stretches between the two end levels. Use **Join Distance** = 0 to keep the authored courses and elevations. Closed paths and **Former Channels** keep their shape.
+
+Use **Channels** as the shared reference for roads, town sites and water geometry. It works without Terrain and publishes sampled world-space paths in the original direction, with water Y, full width in `pcg.width` and row attributes. For adjoining tiles, resolve the whole network once, feed **Channels** to **Rivers** on each tile and set **Join Distance** to zero there. The terrain cut combines the lower bed at junctions and extends the bank transition on deep cuts.
+
+## Keep roads and sites clear of water
+
+1. Resolve the river network once. Connect **Channels** from Watershed Erosion to **Channels** on Flatten Along Spline, Flatten Around Points and their Splat nodes. The nodes read straight segments between sampled knots. They use the terrain sample spacing to protect narrow channels. **Bank Blend** fades the influence of each layer from the water edge. Leave enough room for a bridge deck or draw a separate ford.
+2. Composite the watershed first. Connect its stack **Tile** to **Previous Tile** on the next layers and their stack. Use the same network on adjacent tiles. The nodes read the actual height of the previous surface at each sample.
+3. Set **Smoothing** to the distance over which to average the road elevation. The default is 6 m. Open ends stay fixed. Set it to zero to follow the spline exactly. For a positive **Falloff**, **Side Slope** sets the target ratio of rise to run. A 10 m cut at 0.5 needs a 30 m smooth transition. **Shoulder Limit** caps the extension beyond Falloff. A steep source or a short limit can make the result steeper. Set Side Slope to zero for a fixed width.
+4. For a level site use Alpha and full opacity. Pads use a fixed falloff by default. Set Side Slope to 0.5 for the same adaptive transition as roads. **Flood Distance** measures from the scaled site edge to the bank. The target includes Height Offset and stays at least **Freeboard** above the highest nearby water level. The bank mask takes priority over the pad. Add applies a relative height. Min only cuts. Max only fills. Place buildings on the final **Surface**. The input points keep their original positions.
 
 ## Place objects by habitat
 

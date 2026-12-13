@@ -5,6 +5,7 @@ using Cysharp.Threading.Tasks;
 using PCG.Exec;
 using PCG.Splines;
 using PCG.Splines.Utilities;
+using PCG.Terrains;
 using PCG.Utilities;
 using UnityEditor;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace PCG.Terrain
 	public sealed class WatershedNodeExecutor : PcgAsyncPreviewNodeExecutor<WatershedNode>, INodeInfo
 	{
 		public PcgOutput<PcgTerrainPatch> Layer;
+		public PcgOutput<PcgSplineSet> Channels;
 		public PcgOutput<PcgTerrainPatch> GravelLayer;
 		public PcgOutput<PcgTerrainPatch> StoneLayer;
 		public PcgOutput<PcgTerrainPatch> SiltLayer;
@@ -24,17 +26,18 @@ namespace PCG.Terrain
 		private TerrainData Source => Previous?.Surface ?? GetInputValue(nameof(Data.Terrain), Data.Terrain);
 		private Texture2D Rock => GetInputValue(nameof(Data.RockHeight), Data.RockHeight);
 		public override bool CanCache => false;
-		public override bool IsEmpty => Layer.Value == null;
+		public override bool IsEmpty => Layer.Value == null && Channels.Value == null;
 		public bool HasNodeInfo => !string.IsNullOrEmpty(NodeInfo);
 		public string NodeInfo { get; private set; }
 
 		public override int GetVersionSalt()
 		{
-			var source = Source;
-			int salt = TerrainInput.Version(source, Data.Gravel);
-			salt = unchecked(salt * 397 ^ TerrainInput.Version(source, Data.Silt));
-			salt = unchecked(salt * 397 ^ TerrainInput.Version(source, Data.Stone));
-			var rock = Rock;
+			var source = GetInputPort(nameof(Data.PreviousTile)).IsConnected || GetInputPort(nameof(Data.Terrain)).IsConnected ? null : Data.Terrain;
+			int salt = unchecked(3 * 397 ^ TerrainInput.Version(source, null));
+			salt = unchecked(salt * 397 ^ PaintVersion(Data.Gravel));
+			salt = unchecked(salt * 397 ^ PaintVersion(Data.Silt));
+			salt = unchecked(salt * 397 ^ PaintVersion(Data.Stone));
+			var rock = GetInputPort(nameof(Data.RockHeight)).IsConnected ? null : Data.RockHeight;
 			if (rock != null)
 			{
 				salt = unchecked(salt * 397 ^ rock.imageContentsHash.GetHashCode() ^ (int)rock.updateCount ^ EditorUtility.GetDirtyCount(rock));
@@ -42,9 +45,15 @@ namespace PCG.Terrain
 			return salt;
 		}
 
+		private static int PaintVersion(TerrainLayer layer)
+		{
+			return layer == null ? 0 : PcgTerrainContentVersion.Get(layer);
+		}
+
 		public override void CollectExternalObjects(List<Object> result)
 		{
-			TerrainInput.Collect(Source, Data.Gravel, result);
+			var source = GetInputPort(nameof(Data.PreviousTile)).IsConnected || GetInputPort(nameof(Data.Terrain)).IsConnected ? null : Data.Terrain;
+			TerrainInput.Collect(source, Data.Gravel, result);
 			if (Data.Stone != null)
 			{
 				result.Add(Data.Stone);
@@ -53,7 +62,7 @@ namespace PCG.Terrain
 			{
 				result.Add(Data.Silt);
 			}
-			var rock = Rock;
+			var rock = GetInputPort(nameof(Data.RockHeight)).IsConnected ? null : Data.RockHeight;
 			if (rock != null)
 			{
 				result.Add(rock);
@@ -62,6 +71,7 @@ namespace PCG.Terrain
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)
 		{
+			Channels.Value = null;
 			Layer.Value = GravelLayer.Value = StoneLayer.Value = SiltLayer.Value = null;
 			_preview = null;
 			NodeInfo = null;
@@ -75,10 +85,32 @@ namespace PCG.Terrain
 			{
 				throw new InvalidOperationException("Recompute the previous terrain stage first.");
 			}
+			float width = GetInputValue(nameof(Data.Width), Data.Width);
+			if (!float.IsFinite(width) || width <= 0)
+			{
+				throw new ArgumentException("Use a positive finite river width.");
+			}
+			float gap = GetInputValue(nameof(Data.JoinDistance), Data.JoinDistance);
+			float tolerance = GetInputValue(nameof(Data.JoinHeight), Data.JoinHeight);
+			var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
+			var channels = new PcgSplineSet();
+			var current = await Sample(nameof(Data.Rivers), width, channels, ct);
+			int joins = await PcgWorkerScheduler.RunWithProgressAsync(this, () => WatershedPath.Resolve(current, gap, tolerance, work), ct);
+			using (var scope = OperationScope.Start(this))
+			{
+				for (int i = 0; i < current.Count; i++)
+				{
+					ct.ThrowIfCancellationRequested();
+					channels[i] = current[i].Channel(work);
+					await scope.Step(ct: ct);
+				}
+			}
 			var source = Source;
 			if (source == null)
 			{
-				NodeInfo = "Connect terrain data.";
+				ct.ThrowIfCancellationRequested();
+				Channels.Value = channels;
+				NodeInfo = $"Channels {channels.Count} · joins {joins} · connect terrain data to carve";
 				return;
 			}
 			var texture = Rock;
@@ -104,13 +136,7 @@ namespace PCG.Terrain
 				}
 				guids[i] = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(layers[i]));
 			}
-			float width = GetInputValue(nameof(Data.Width), Data.Width);
-			if (!float.IsFinite(width) || width <= 0)
-			{
-				throw new ArgumentException("Use a positive finite river width.");
-			}
-			var current = await Sample(nameof(Data.Rivers), width, ct);
-			var old = await Sample(nameof(Data.FormerChannels), width, ct);
+			var old = await Sample(nameof(Data.FormerChannels), width, null, ct);
 			int n = source.heightmapResolution;
 			int m = source.alphamapResolution;
 			var size = source.size;
@@ -139,13 +165,13 @@ namespace PCG.Terrain
 			}
 			var pixels = texture == null ? null : texture.GetPixels(mip);
 			var heights = source.GetHeights(0, 0, n, n);
-			var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
 			var patches = await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 			{
 				var rock = pixels == null ? null : new RockField(w, h, pixels);
 				var grid = new WatershedGrid(heights, origin, size);
 				var basin = new Watershed(grid, work);
-				basin.Erode(current, old, depth, bank, bias, fill, rock, scale, cut, strength, catchment, sediment);
+				basin.Erode(WatershedPath.Reaches(current, work), WatershedPath.Reaches(old, work), depth, bank,
+					bias, fill, rock, scale, cut, strength, catchment, sediment);
 				var outputs = new PcgTerrainLayerPayload[4];
 				outputs[0] = PcgTerrainLayerPayload.Height(order, new RectInt(0, 0, n, n), grid.Height, grid.Change, work: work);
 				var fields = new[] { grid.Gravel, grid.Stone, grid.Silt };
@@ -167,7 +193,8 @@ namespace PCG.Terrain
 			GravelLayer.Value = Paint(0);
 			StoneLayer.Value = Paint(1);
 			SiltLayer.Value = Paint(2);
-			NodeInfo = $"Grid {n} × {n} · reaches {current.Length} + {old.Length}";
+			Channels.Value = channels;
+			NodeInfo = $"Grid {n} × {n} · channels {channels.Count} · joins {joins} · former {old.Count}";
 
 			PcgTerrainPatch Paint(int i)
 			{
@@ -175,59 +202,121 @@ namespace PCG.Terrain
 			}
 		}
 
-		private async UniTask<RiverReach[]> Sample(string port, float width, CancellationToken ct)
+		private async UniTask<List<WatershedPath>> Sample(string port, float width, PcgSplineSet rows, CancellationToken ct)
 		{
-			var list = new List<RiverReach>();
+			var list = new List<WatershedPath>();
 			using var scope = OperationScope.Start(this);
-			const int steps = 25;
 			foreach (var set in GetInputValues<PcgSplineSet>(port))
 			{
 				if (set == null)
 				{
 					continue;
 				}
-				foreach (var spline in set.Splines)
+				for (int row = 0; row < set.Count; row++)
 				{
+					var spline = set[row];
 					if (spline.Count < 2)
 					{
 						continue;
 					}
-					SplinesCache.GetCachedPositions(spline, steps, out var points);
-					float radius = 0;
-					for (int i = 0; i < points.Length; i++)
+					float length = spline.GetLength();
+					if (!float.IsFinite(length))
 					{
-						int sample = i % steps;
-						float knot = i / steps + sample / (steps - 1f);
-						float t = SplineUtility.ConvertIndexUnit(spline, knot, PathIndexUnit.Knot, PathIndexUnit.Normalized);
-						float next = .5f * SplineWidthUtility.Evaluate(spline, t, width);
-						if (sample > 0)
+						throw new ArgumentException($"{port} spline {row} has a non-finite length.");
+					}
+					if (length <= .001f)
+					{
+						continue;
+					}
+					var points = new List<Vector3>(spline.Count + 1);
+					var radii = new List<float>(spline.Count + 1);
+					bool perKnot = spline.TryGetFloatData(SplineWidthUtility.DataKey, out var widths) &&
+						widths != null && widths.Count == spline.Count && widths.PathIndexUnit == PathIndexUnit.Normalized;
+					float offset = 0;
+					int curves = spline.Closed ? spline.Count : spline.Count - 1;
+					for (int index = 0; index < curves; index++)
+					{
+						var curve = spline.GetCurve(index);
+						float arc = spline.GetCurveLength(index);
+						int next = (index + 1) % spline.Count;
+						bool sampled = perKnot && Mathf.Abs(widths[index].Index - offset / length) <= .0000001f &&
+							(next == 0 || Mathf.Abs(widths[next].Index - (offset + arc) / length) <= .0000001f) &&
+							WatershedPath.IsSampledEdge(spline[index], spline[next]);
+						int steps = 1;
+						if (!sampled)
 						{
-							Vector3 a = points[i - 1];
-							Vector3 b = points[i];
-							Vector3 u = a - (Vector3)points[Math.Max(0, i - 6)];
-							Vector3 v = (Vector3)points[Math.Min(points.Length - 1, i + 5)] - b;
-							u.y = 0;
-							v.y = 0;
-							u.Normalize();
-							v.Normalize();
-							list.Add(new RiverReach(a, b, radius, next, 2 * (u.x * v.z - u.z * v.x)));
+							float first = SplineWidthUtility.Evaluate(spline, offset / length, width);
+							float middle = SplineWidthUtility.Evaluate(spline, (offset + arc * .5f) / length, width);
+							float last = SplineWidthUtility.Evaluate(spline, (offset + arc) / length, width);
+							float spacing = Mathf.Clamp(Mathf.Min(first, Mathf.Min(middle, last)) * .2f, .25f, 3f);
+							steps = Mathf.Max(4, Mathf.CeilToInt(arc / spacing));
 						}
-						radius = next;
-						if (scope.ShouldYield(ct: ct))
+						var local = new BezierCurve(default, curve.P1 - curve.P0, curve.P2 - curve.P0, curve.P3 - curve.P0);
+						for (int sample = index == 0 ? 0 : 1; sample <= steps; sample++)
 						{
-							await scope.YieldAsync(ct);
+							if (scope.ShouldYield(ct: ct))
+							{
+								await scope.YieldAsync(ct);
+							}
+							float distance = arc * (sample / (float)steps);
+							Vector3 point = sample == steps ? spline[next].Position : sample == 0 ? spline[index].Position :
+								curve.P0 + CurveUtility.EvaluatePosition(local, spline.GetCurveInterpolation(index, distance));
+							float radius = .5f * (sampled ? widths[sample == 0 ? index : next].Value :
+								SplineWidthUtility.Evaluate(spline, (offset + distance) / length, width));
+							if (!float.IsFinite(point.sqrMagnitude + radius) || radius <= 0)
+							{
+								throw new ArgumentException($"{port} spline {row}, curve {index} needs finite positions and positive widths.");
+							}
+							if (points.Count > 0)
+							{
+								var delta = point - points[points.Count - 1];
+								if (delta.x * delta.x + delta.z * delta.z < .000001f)
+								{
+									if (Mathf.Abs(delta.y) > .001f)
+									{
+										throw new ArgumentException($"{port} spline {row}, curve {index} has a vertical river segment.");
+									}
+									continue;
+								}
+							}
+							points.Add(point);
+							radii.Add(radius);
+						}
+						offset += arc;
+					}
+					if (points.Count >= (spline.Closed ? 4 : 2))
+					{
+						list.Add(new WatershedPath(points.ToArray(), radii.ToArray(), spline.Closed));
+						if (rows != null)
+						{
+							rows.AppendFrom(set, row);
 						}
 					}
 				}
 			}
-			return list.ToArray();
+			return list;
 		}
 
 		public override void DrawPreview(Transform transform)
 		{
-			if (!IsEmpty)
+			if (_preview != null)
 			{
 				_preview.Draw(GetGizmosOptions().Color);
+			}
+			if (Channels.Value != null)
+			{
+				var matrix = Gizmos.matrix;
+				var color = Gizmos.color;
+				try
+				{
+					Gizmos.color = GetGizmosOptions().Color;
+					SplinesGizmoUtility.DrawGizmos(Channels.Value.Splines);
+				}
+				finally
+				{
+					Gizmos.color = color;
+					Gizmos.matrix = matrix;
+				}
 			}
 		}
 	}
