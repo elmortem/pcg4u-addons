@@ -2,6 +2,14 @@
 
 Пакет `com.elmortem.pcg.geometry` добавляет категорию Geometry. Используйте его для построения сетки внутри графа. Список параметров и порядок сборки модели храните в сабграфе. Карту ядра см. в [PROJECT_MAP.md](PROJECT_MAP.md). Формат профиля описан в [SWEEP_MAP.md](SWEEP_MAP.md).
 
+## Внешняя сетка вдоль сплайна
+
+[Spline Road](notes/spline-road/README.md) показывает, как растянуть дорожный сегмент по трассе и заменить его сеткой из FBX. Граф находится в `Assets/Examples/SplineRoad/Spline Road.unity`. В примере есть исходный Mesh, шесть материалов HDRP и коллайдер. Откройте граф объекта Spline Road и нажмите Generate.
+
+- Mesh Along Spline принимает Mesh в Source и один или несколько PcgSplineSet в Splines. В Geometry выходят вершины, UV0 и грани с целочисленными атрибутами surface, spline и tile. Surface равен индексу подсетки. Назначьте материалы по этим индексам в Geometry Output.
+- В `Editor/Exec/MeshAlongSplineNodeExecutor.cs` источник входит в CollectExternalObjects и GetVersionSalt. При смене объекта или версии PcgMeshContentVersion узел заново читает данные сетки. SegmentSource читает данные MeshUtility в редакторе. SegmentSettings сохраняет выборки кривых. SplineSnapshot фиксирует контрольные точки.
+- В `Editor/Modeling` SegmentPath делит кривые Безье и использует SweepTransport. SegmentDeformation разрезает треугольники в поперечных сечениях, интерполирует UV и переносит вершины на трассу. Расчёт работает через PcgWorkerScheduler и GeometryWork. Проверки находятся в `Tests/Editor/MeshAlongSplineTests.cs`.
+
 ## Город внутри сплайна
 
 [Meridian](notes/meridian/README.md) хранит сцену и подграфы в Assets/Examples/Meridian. Узел District Grid получает один замкнутый контур от Spline. Он размещает целые кварталы, резервирует место под развязку и выбирает модель для каждой точки. Атрибуты model, heightScale и pitchDegrees задают номер модели, масштаб по высоте и наклон. Узел Place Scatter Group использует единичный масштаб по высоте и нулевой наклон, если этих дополнительных атрибутов нет. Для сборки сцены оставьте в проекте папку RiverValley с общими узлами и материалами.

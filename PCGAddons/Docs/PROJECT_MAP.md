@@ -33,8 +33,10 @@ PCGAddons/
 │  │  ├─ Setup/                   ← мастер первичной настройки + каталог extras (исходники)
 │  │  ├─ Documentation/PCG/       ← .md-документация по всем нодам ядра (по категориям)
 │  │  └─ Examples/                ← демо-сцены (Forest, Grass, Sample), модели, префабы, террейны
-│  ├─ Examples/                   ← демо-сцены CityForestV4, RiverValley, Meridian и примеры аддонов
-│  │  ├─ Meridian/                ← Tools → PCG → Examples → Meridian. Network/ строит улицы и участки внутри контура города, связывает эстакады и местные полосы, размечает переходы и парковки. Graphs/ содержит модели зданий с интерьерами, машин, пешеходов и уличной мебели. См. Docs/notes/meridian/README.md
+│  ├─ Examples/                   ← демо-сцены CityForestV4, RiverValley, Oxbow, Spline Road, Meridian и примеры аддонов
+│  │  ├─ Meridian/                ← Tools → PCG → Examples → Meridian. Network/ строит улицы и участки внутри контура города, связывает эстакады и местные полосы, размечает переходы и парковки. Узел 07 управляет разметкой и светофорами на переходах. Graphs/ содержит модели зданий с интерьерами, машин, пешеходов и уличной мебели. См. Docs/notes/meridian/README.md
+│  │  ├─ Oxbow/                   ← Tools → PCG → Examples → Oxbow. Сплайны русла и стариц, эрозия, Terrain, HDRP Water и размещение префабов по биомам. См. Docs/notes/oxbow/README.md
+│  │  ├─ SplineRoad/              ← Tools → PCG → Examples → Spline Road. Готовая секция дороги на сплайне. См. Docs/notes/spline-road/README.md
 │  │  ├─ RiverValley/             ← Tools → PCG → Examples → Mill Crossing или Pine Inlet. Здесь находятся три подграфа растений с атласом Wetland. PlaceGroupNode и ScatterGroupsNode готовят группы размещения, SharedGroupMaker создаёт общие сетки и LOD. StreetMovement координирует RouteFollowers, WalkingPose и WheelAnimation задают шаг и движение колёс. Editor/MeridianViews.cs задаёт ракурсы камеры города. Управление графом описано в Docs/notes/river-valley/README.md
 │  ├─ ThirdParty/                 ← сторонние паки (CC0), у каждого SOURCE.md + License.txt
 │  ├─ Scenes/SampleScene.unity    ← рабочая сцена проекта

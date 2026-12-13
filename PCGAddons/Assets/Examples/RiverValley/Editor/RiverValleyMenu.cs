@@ -27,6 +27,18 @@ namespace PCG.Geometry.Examples
 			Open("Meridian", "Meridian", 220);
 		}
 
+		[MenuItem("Tools/PCG/Examples/Oxbow")]
+		public static void Oxbow()
+		{
+			Open("Oxbow", "Oxbow", 28);
+		}
+
+		[MenuItem("Tools/PCG/Examples/Spline Road")]
+		public static void Road()
+		{
+			Open("Spline Road", "SplineRoad", 25);
+		}
+
 		private static void Open(string name, string folder = "RiverValley", float focus = 22)
 		{
 			if (EditorApplication.isPlayingOrWillChangePlaymode)

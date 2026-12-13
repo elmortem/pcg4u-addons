@@ -72,7 +72,12 @@ namespace PCG.Geometry.Examples
 
 		public override async UniTask<bool> TryAdd(string ownerKey, string groupName, IEnumerable<InstanceData> instances, CancellationToken ct = default)
 		{
-			if (instances.FirstOrDefault() is not GroupBatch batch)
+			var candidate = instances.FirstOrDefault();
+			if (candidate is CrossingBatch signals)
+			{
+				return await PlaceCrossings(ownerKey, groupName, signals, ct);
+			}
+			if (candidate is not GroupBatch batch)
 			{
 				return false;
 			}
@@ -226,6 +231,71 @@ namespace PCG.Geometry.Examples
 					DestroyImmediate(distant);
 				}
 				throw;
+			}
+		}
+
+		private async UniTask<bool> PlaceCrossings(string key, string name, CrossingBatch batch, CancellationToken ct)
+		{
+			var item = GetObjectsItem(key, name);
+			var parent = item.Parent;
+			bool visible = parent.gameObject.activeSelf;
+			parent.gameObject.SetActive(false);
+			parent.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+			parent.localScale = Vector3.one;
+			using var scope = OperationScope.Start(key);
+			try
+			{
+				for (int i = 0; i < batch.Crossings.Length; i++)
+				{
+					ct.ThrowIfCancellationRequested();
+					if (batch.Markings)
+					{
+						Place(batch.Markings, batch.MarkingTransforms[i]);
+					}
+					if (batch.Signal && batch.Program.Mode != CrossingMode.Uncontrolled)
+					{
+						var site = batch.Crossings[i];
+						site.First = Place(batch.Signal, batch.PoleTransforms[2 * i]);
+						site.Second = Place(batch.Signal, batch.PoleTransforms[2 * i + 1]);
+					}
+					await scope.Step(1, 16, ct);
+				}
+				if (batch.Program.Mode != CrossingMode.Uncontrolled)
+				{
+					var controller = parent.gameObject.AddComponent<SignalController>();
+					controller.Owner = this;
+					controller.Program = batch.Program;
+					controller.Crossings = batch.Crossings;
+					controller.Preview(0);
+				}
+				parent.gameObject.SetActive(visible);
+				return true;
+			}
+			catch
+			{
+				await Remove(key, CancellationToken.None);
+				throw;
+			}
+
+			CrossingHead Place(GameObject template, Matrix4x4 matrix)
+			{
+				var instance = Instantiate(template, parent, false);
+				item.Objects.Add(instance);
+				instance.name = template.name;
+				SetLayer(instance.transform, gameObject.layer);
+				instance.transform.SetLocalPositionAndRotation(matrix.GetColumn(3), matrix.rotation);
+				instance.transform.localScale = matrix.lossyScale;
+				instance.TryGetComponent<CrossingHead>(out var head);
+				return head;
+			}
+
+			static void SetLayer(Transform node, int layer)
+			{
+				node.gameObject.layer = layer;
+				for (int i = 0; i < node.childCount; i++)
+				{
+					SetLayer(node.GetChild(i), layer);
+				}
 			}
 		}
 

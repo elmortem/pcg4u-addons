@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Clipper2ZLib;
+using PCG.Points;
 using Unity.Mathematics;
 using Random = Unity.Mathematics.Random;
 
@@ -10,7 +11,6 @@ namespace PCG.Geometry.Examples
 		private readonly StreetPlan _plan;
 		private readonly StreetNetworkNode _settings;
 		private readonly List<Rect64> _bounds = new();
-		private readonly List<float2> _crossings = new();
 		private readonly Dictionary<int2, List<float2>> _occupied = new();
 		private Random _random;
 		private readonly StreetParking _parking;
@@ -103,14 +103,29 @@ namespace PCG.Geometry.Examples
 							continue;
 						}
 						linked[j] = true;
-						_crossings.Add(p);
-						_crossings.Add(q);
+						_plan.CrossingEnds.Add(p);
+						_plan.CrossingEnds.Add(q);
 						var offset = along * .76f;
 						Orbit(a, k, p, offset);
 						Cross(p - offset, q - offset, normal);
 						Orbit(b, m, q, -offset);
 						Cross(q + offset, p + offset, -normal);
-						_plan.Surface.Zebra(p + normal * inset, normal, along, _settings.Width, depth);
+						var crossings = _plan.Crossings;
+						int row = crossings.Count;
+						var center = (p + q) * .5f;
+						crossings.Add(new PointData
+						{
+							Position = new float3(center.x, 0, center.y),
+							Angle = math.degrees(math.atan2(along.x, along.y)),
+							Normal = math.up(),
+							Scale = 1,
+							Density = 1
+						});
+						crossings.Attributes.Set("width", row, _settings.Width);
+						crossings.Attributes.Set("sidewalk", row, _settings.Sidewalk);
+						crossings.Attributes.Set("paving", row, StreetShape.Paving);
+						crossings.Attributes.Set("separate", row, _settings.SeparateMarkings ? 1 : 0);
+						_plan.Surface.Zebra(p + normal * inset, normal, along, _settings.Width, depth, _settings.SeparateMarkings);
 						return true;
 					}
 				}
@@ -215,7 +230,7 @@ namespace PCG.Geometry.Examples
 						_ => _settings.TreeModel
 					};
 					if (j > 0 && j < n - 1 && parked < 2 && (model < 0 || model != _settings.ShelterModel) &&
-						!NearCrossing(p, 9) && _parking.TryPark(p + outward * 1.22f, -tangent, outward))
+						!_plan.NearCrossing(p, 9) && _parking.TryPark(p + outward * 1.22f, -tangent, outward))
 					{
 						parked++;
 					}
@@ -229,21 +244,9 @@ namespace PCG.Geometry.Examples
 			}
 		}
 
-		private bool NearCrossing(float2 point, float distance)
-		{
-			foreach (var crossing in _crossings)
-			{
-				if (math.distancesq(point, crossing) < distance * distance)
-				{
-					return true;
-				}
-			}
-			return false;
-		}
-
 		private bool Vacant(float2 point)
 		{
-			if (NearCrossing(point, 6))
+			if (_plan.NearCrossing(point, 6))
 			{
 				return false;
 			}

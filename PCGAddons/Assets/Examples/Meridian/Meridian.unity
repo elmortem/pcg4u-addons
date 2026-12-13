@@ -724,6 +724,7 @@ MonoBehaviour:
     - rid: 778510611864354821
     - rid: 778510611864354822
     - rid: 778510611864355123
+    - rid: 778510611864355136
     Edges:
     - FromNodeId: 2
       FromPort: Results
@@ -1293,7 +1294,15 @@ MonoBehaviour:
       FromPort: Results
       ToNodeId: 1
       ToPort: Instances
-    NextNodeId: 78
+    - FromNodeId: 56
+      FromPort: Crossings
+      ToNodeId: 78
+      ToPort: Crossings
+    - FromNodeId: 78
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    NextNodeId: 79
     Variables: []
     LibraryVersions:
     - Library: com.elmortem.pcg4u
@@ -9391,6 +9400,7 @@ MonoBehaviour:
         Traffic: 1
         Width: 16
         WholeCity: 1
+        SeparateMarkings: 1
         DowntownBuildings: 0d0000000e0000000f0000001000000011000000120000000e0000000f00000011000000
         Walkers: c9000000ca000000cb000000cc000000
         ShelterModel: 210
@@ -9793,6 +9803,37 @@ MonoBehaviour:
         NodeCollapsed: 0
         NodeWidth: 292
         NodeTitle: 06   Batch scatter groups
+    - rid: 778510611864355136
+      type: {class: StreetCrossingsNode, ns: PCG.Geometry.Examples, asm: PCG.Meridian.Network}
+      data:
+        NodeId: 78
+        NodePosition: {x: 2082, y: -1050}
+        NodeCollapsed: 0
+        NodeWidth: 315
+        NodeTitle: 07   Crossings and signals
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        CrossingPrefab: {fileID: 812401056488335008, guid: f183891606fb50940a377fa69639a290, type: 3}
+        ReferenceSize: {x: 16, y: 3.6}
+        CrossingOffset: {x: 0, y: 0.019, z: 0}
+        CrossingRotation: {x: 0, y: 0, z: 0}
+        CrossingScale: {x: 1, y: 1, z: 1}
+        SignalPrefab: {fileID: 6720026880300977742, guid: 949966974e740c143b61b080c16e42fe, type: 3}
+        SignalOffset: {x: 0, y: 0, z: 0}
+        SignalRotation: {x: 0, y: 0, z: 0}
+        SignalScale: {x: 1, y: 1, z: 1}
+        Mode: 1
+        VehicleGreen: 23
+        Amber: 3
+        AllRed: 1.5
+        WalkGreen: 8
+        Clearance: 6
+        StopLine: 3.2
+        Offset: 0
+        Stagger: 21
 --- !u!4 &1697402668
 Transform:
   m_ObjectHideFlags: 0

@@ -1,5 +1,5 @@
 {
 	"name": "PCG.Meridian.Network",
 	"rootNamespace": "PCG.Geometry.Examples",
-	"references": ["PCG", "PCG.Geometry", "PCG.Polygons", "PCG.Splines", "Unity.Mathematics", "Unity.Splines"]
+	"references": ["PCG.RiverValley", "PCG", "PCG.Geometry", "PCG.Polygons", "PCG.Splines", "Unity.Mathematics", "Unity.Splines"]
 }

@@ -11,6 +11,7 @@ namespace PCG.Geometry.Examples
 {
 	public sealed class StreetPlan
 	{
+		public readonly PcgPointCloud Crossings = new();
 		public readonly RegionSet Lots = new() { PlaneY = StreetShape.Paving };
 		public readonly List<(float3[] Knots, bool Closed)> Routes = new();
 		public GeometryMesh Geometry { get; private set; } = new();
@@ -22,6 +23,7 @@ namespace PCG.Geometry.Examples
 		private readonly PcgPointCloud _output;
 		private float2 _shift;
 		internal readonly StreetDistrict City = new();
+		internal readonly List<float2> CrossingEnds = new();
 		internal float3[] Feeder;
 
 		private StreetPlan(StreetNetworkNode settings, PcgPointCloud output, int routeCount, GeometryWork work)
@@ -83,9 +85,25 @@ namespace PCG.Geometry.Examples
 			return plan;
 		}
 
+		internal bool NearCrossing(float2 point, float distance)
+		{
+			foreach (var end in CrossingEnds)
+			{
+				if (math.distancesq(point, end) < distance * distance)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
 		internal void Add(int model, float2 position, float y, float yaw = 0, float size = 1,
 			float height = 1, int route = -1, float distance = 0, float period = 0, float pitch = 0)
 		{
+			if (Settings.TreeModel >= 0 && model == Settings.TreeModel && NearCrossing(position, 12))
+			{
+				return;
+			}
 			int row = _output.Count;
 			if (row >= 250000)
 			{
@@ -231,6 +249,12 @@ namespace PCG.Geometry.Examples
 				var point = _output[i];
 				point.Position += movement;
 				_output[i] = point;
+			}
+			for (int i = 0; i < Crossings.Count; i++)
+			{
+				var p = Crossings[i];
+				p.Position += movement;
+				Crossings[i] = p;
 			}
 			for (int i = 0; i < Geometry.Vertices.Length; i++)
 			{

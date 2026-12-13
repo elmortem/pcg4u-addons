@@ -13,6 +13,21 @@ Use these nodes to preview a changed surface in a graph. The source terrain stay
 7. Add Terrain Stack Source. Set Terrain and Terrain Offset to the same terrain and world origin. Connect both Layer outputs to Layers.
 8. Connect Surface and Offset to a terrain reader. Enable Limit Stage and set Before Stage to 1 to see only the elevation change. Disable Limit Stage to include paint.
 
+## Carve a river and route runoff
+
+1. Add **Watershed Erosion** and **Terrain Stack Source** with the same saved TerrainData and world origin. To work on an earlier result, connect its **Tile** to **Previous Tile** on both nodes.
+2. Connect one or more spline paths to **Rivers**. Use world Y at water level. Width is the full width in metres. A `pcg.width` channel takes precedence. **Depth** controls the bed and **Bank Width** sets the distance to the hillside. **Bend Bias** makes the inner bank shallower.
+3. Connect older courses to **Former Channels**. Increase **Infill** for partially buried channels. Raise a path above water level to leave a dry hollow. Leave both spline inputs empty to work on hills only.
+4. Optionally assign a tileable linear height map to **Rock Height**. Enable Read/Write and disable sRGB on the import. The red channel controls resistance. Dark areas wear away faster. **Rock Scale** is the tile size in world metres. **Rock Cut** limits direct removal on slopes. Disconnect the texture to remove its influence on channel shape and rain.
+5. Set **Rain Cut** in metres, **Catchment** in square metres and **Sediment** as a fraction. A smaller catchment lets minor streams cut into hills. Each terrain drains to its own edges. This is a terrain operation. Add water separately.
+6. Connect **Layer** to **Layers** on the stack. To paint, assign saved layers for gravel, exposed stone and silt. Connect their three outputs to the same **Layers** port.
+
+## Place objects by habitat
+
+Connect the stack's **Surface** and **Offset** to **Biome Scatter**. Assign heights in world metres, slopes in degrees and ranges for exposure and moisture. A pair of zeros disables a range. Set Water Level to match the water surface. Moisture decreases with height and distance from flooded cells. A Terrain Layer optionally scales the weight by its painted coverage.
+
+Leave **Candidates** open for a seeded scatter or supply points to project. One rule wins at each accepted position. The sum of two exclusion radii and the minimum spacing determine the gap. **Root Offset** sinks rocks and tree roots. **Align To Slope** aims local +Z downhill. Route the integer `model` attribute of **Points** to a prefab selector. Use **Weight**, **Max Count** and **Grouping** to tune coverage.
+
 ## Shape pads and holes
 
 Flatten Around Points uses the world Y of each point. Radius is in meters. Point scale multiplies the radius. Connect multiple point clouds to include all their points. Leave Points disconnected to use Center. An empty connected point cloud has no effect.
@@ -74,3 +89,9 @@ Use the same terrain size, base elevation and resolutions for all tiles. Put eac
 Two tiles share one row or column of height samples. At a corner up to four tiles share one height. A height change on one side reaches the other side. For conflicting changes the smaller X coordinate wins. The smaller Z coordinate resolves ties. Paint and hole samples occupy the centers of separate cells.
 
 Cancel during the operation to restore previous output data. Use **Edit > Undo** or **Edit > Redo** to change all affected copies together. To remove a layer, disable it in the graph, compute again and click **Apply Tiles**. The command preserves the original assets and scene references.
+
+## Apply during Generate
+
+For a single tile, leave **Height Output** on the stack empty and set **Single Output** on **Terrain Tiles Output** to the separate PCG copy. This keeps the placement cache independent of writes to that copy. For multiple tiles use the stack outputs described above and clear **Single Output**.
+
+Connect **Apply On Generate** directly to **Instances** on **Result**. Generate writes the prepared changes. Preview leaves the assets alone. Clear removes generated objects and keeps the terrain. Use Undo to revert a terrain write. Leave the port disconnected for manual application.

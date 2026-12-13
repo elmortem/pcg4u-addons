@@ -20,6 +20,7 @@ namespace PCG.Geometry.Examples
 		public PcgOutput<GeometryMesh> Geometry;
 		public PcgOutput<RegionSet> Lots;
 		public PcgOutput<PcgSplineSet> Lanes;
+		public PcgOutput<PcgPointCloud> Crossings;
 		private Vector3[] _preview = Array.Empty<Vector3>();
 
 		public override bool IsEmpty => Results.Value == null;
@@ -52,6 +53,7 @@ namespace PCG.Geometry.Examples
 				}
 				_preview = Array.Empty<Vector3>();
 				Geometry.Value = new GeometryMesh();
+				Crossings.Value = new PcgPointCloud();
 				Lots.Value = new RegionSet();
 				Lanes.Value = lanes;
 				lease.Publish();
@@ -120,6 +122,7 @@ namespace PCG.Geometry.Examples
 			ct.ThrowIfCancellationRequested();
 			_preview = Preview(plan);
 			Geometry.Value = plan.Geometry;
+			Crossings.Value = plan.Crossings;
 			Lots.Value = plan.Lots;
 			Lanes.Value = lanes;
 			lease.Publish();

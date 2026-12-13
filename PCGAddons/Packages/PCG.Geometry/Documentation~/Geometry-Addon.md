@@ -1,6 +1,6 @@
 # PCG Geometry
 
-Use the Geometry category in a PCG4U graph. The package uses the profile type from PCG Sweep. Install PCG Polygons 0.0.7 for the editor operations.
+Use the Geometry category in a PCG4U graph. Install the PCG Sweep, PCG Splines and PCG Polygons dependencies with PCG Geometry.
 
 ## Make a section and a solid
 
@@ -32,6 +32,23 @@ Each profile supports up to 4096 points. Keep consecutive points at least 0.0001
 5. Connect **Geometry** to other mesh operations. U measures distance along the original profile. V measures distance along the path. The integer face attributes `pathSegment` and `profileEdge` start at zero. Caps use −1 in both columns.
 
 Remove repeated points, reversals and crossings on the path. If a section folds back across a segment, reduce the profile size or increase the bend radius. Inspect the result where distant parts of the path come close. The node does not test all intersections between the swept faces.
+
+## Fit a mesh to a spline
+
+1. Add **Spline**, **Mesh Along Spline**, **Geometry Output** and **Result**. Add **Mesh Instance Maker** to the graph host. Make sure **Instance Maker Components** contains this component.
+2. Connect **Spline → Results** to **Splines**. Connect **Geometry** to **Geometry Output → Geometry**. Connect **Geometry Output → Results** to **Result → Instances**.
+3. Expand an FBX in the Project window. Drag its **Mesh** to **Mesh Along Spline → Source**. A standalone Mesh asset also works. Use triangle submeshes. The editor can read the mesh with **Read/Write** disabled.
+4. Set **Forward** to the length axis of the mesh. For X and Z, the up axis is Y. For Y, the up axis is Z. Set **Scale** to adjust width, height and nominal length in that order. Disable **Center Width** to keep the source pivot across the path. **Offset** moves the section right and up in metres.
+5. Set **Geometry Output** materials in source submesh order. Indices 0 through 5 use **Material**, **Cap Material**, **Interior Material**, **Bevel Material**, **Panel Top Material** and **Panel Edge Material**. **Extra Materials** starts at index 6. Empty slots use the main material. Equal materials share a draw section.
+6. Click **Start Edit** on **Spline**. Move the knots in the Scene view. Click **Stop Edit**, then **Generate**. Each spline starts a separate run of tiles.
+
+**Start Trim** and **End Trim** reserve a distance in metres at each end. **Fit** rounds the tile count and adjusts all lengths to fill the path. **Whole** leaves space for a partial tile. **Trim** cuts the last tile and leaves the cut open. **Stretch** fits one tile to the full path.
+
+Use matching sections at both ends of the source. **Remove Internal** drops triangles on internal end planes. **Remove All** also drops the two outer end faces. **Keep** retains the source faces. The node keeps separate vertices at UV seams. Use **Fit** or **Stretch** for a continuous loop.
+
+**Width By T** and **Height By T** multiply the section size. **Bank By T** adds degrees to **Roll**. Time runs from 0 to 1 along the used part of each path. Match both end values on a closed loop. **Miter** maintains the width at corners. Reduce **Max Step** to get more cuts on long triangles. Avoid reversals, crossings and bends tighter than half the mesh width.
+
+**Source** keeps UV0. **Tile U** or **Tile V** adds the tile index to one coordinate. **Distance U** or **Distance V** replaces that coordinate with path distance in metres. Apply **UV Scale** and **UV Offset** last. Without UV0, the node maps width and tile length onto a plane. Supply UV0 for vertical faces. The output uses UV0 and regenerates normals and tangents. Face attributes `surface`, `tile` and `spline` use zero-based indices.
 
 ## Edit surfaces
 

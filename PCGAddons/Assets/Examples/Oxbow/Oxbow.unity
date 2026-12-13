@@ -1,0 +1,2131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+  m_GIWorkflowMode: 1
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_FinalGather: 0
+    m_FinalGatherFiltering: 1
+    m_FinalGatherRayCount: 256
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1055833712
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1055833715}
+  - component: {fileID: 1055833714}
+  - component: {fileID: 1055833713}
+  - component: {fileID: 1055833716}
+  m_Layer: 29
+  m_Name: Oxbow - Open Graph
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1055833713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e4ee9d65b172748a3cd89fbf3f95c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Parent: {fileID: 1055833715}
+  Groups: []
+  Items: []
+  GeneratedMeshes: []
+--- !u!114 &1055833714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1518408817, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GraphId: d6bd863ec9d04393b0d18b07c6cfbdbd
+  AutoGenerate: 0
+  SubGraph: {fileID: 0}
+  SubGraphSyncedVersion: 0
+  GraphData:
+    Nodes:
+    - rid: 778510611864355137
+    - rid: 778510611864355138
+    - rid: 778510611864355139
+    - rid: 778510611864355140
+    - rid: 778510611864355141
+    - rid: 778510611864355142
+    - rid: 778510611864355143
+    - rid: 778510611864355144
+    - rid: 778510611864355145
+    - rid: 778510611864355148
+    - rid: 778510611864355149
+    - rid: 778510611864355150
+    - rid: 778510611864355151
+    - rid: 778510611864355152
+    - rid: 778510611864355153
+    - rid: 778510611864355187
+    - rid: 778510611864355188
+    Edges:
+    - FromNodeId: 5
+      FromPort: ApplyOnGenerate
+      ToNodeId: 9
+      ToPort: Instances
+    - FromNodeId: 1
+      FromPort: Results
+      ToNodeId: 3
+      ToPort: Rivers
+    - FromNodeId: 2
+      FromPort: Results
+      ToNodeId: 3
+      ToPort: FormerChannels
+    - FromNodeId: 3
+      FromPort: Layer
+      ToNodeId: 4
+      ToPort: Layers
+    - FromNodeId: 3
+      FromPort: GravelLayer
+      ToNodeId: 4
+      ToPort: Layers
+    - FromNodeId: 3
+      FromPort: StoneLayer
+      ToNodeId: 4
+      ToPort: Layers
+    - FromNodeId: 3
+      FromPort: SiltLayer
+      ToNodeId: 4
+      ToPort: Layers
+    - FromNodeId: 4
+      FromPort: Tile
+      ToNodeId: 5
+      ToPort: Tiles
+    - FromNodeId: 4
+      FromPort: Surface
+      ToNodeId: 6
+      ToPort: Surface
+    - FromNodeId: 4
+      FromPort: Offset
+      ToNodeId: 6
+      ToPort: Offset
+    - FromNodeId: 6
+      FromPort: Points
+      ToNodeId: 7
+      ToPort: Points
+    - FromNodeId: 7
+      FromPort: Results
+      ToNodeId: 9
+      ToPort: Instances
+    - FromNodeId: 8
+      FromPort: Results
+      ToNodeId: 9
+      ToPort: Instances
+    - FromNodeId: 12
+      FromPort: o16
+      ToNodeId: 13
+      ToPort: Model
+    - FromNodeId: 6
+      FromPort: Points
+      ToNodeId: 13
+      ToPort: Sites
+    - FromNodeId: 13
+      FromPort: Results
+      ToNodeId: 8
+      ToPort: Groups
+    - FromNodeId: 14
+      FromPort: o10
+      ToNodeId: 15
+      ToPort: Model
+    - FromNodeId: 6
+      FromPort: Points
+      ToNodeId: 15
+      ToPort: Sites
+    - FromNodeId: 15
+      FromPort: Results
+      ToNodeId: 8
+      ToPort: Groups
+    - FromNodeId: 16
+      FromPort: o11
+      ToNodeId: 17
+      ToPort: Model
+    - FromNodeId: 6
+      FromPort: Points
+      ToNodeId: 17
+      ToPort: Sites
+    - FromNodeId: 17
+      FromPort: Results
+      ToNodeId: 8
+      ToPort: Groups
+    - FromNodeId: 18
+      FromPort: o9
+      ToNodeId: 19
+      ToPort: Model
+    - FromNodeId: 6
+      FromPort: Points
+      ToNodeId: 19
+      ToPort: Sites
+    - FromNodeId: 19
+      FromPort: Results
+      ToNodeId: 8
+      ToPort: Groups
+    NextNodeId: 20
+    Variables: []
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.splines
+      Format: 1
+      Version: 0.1.0
+    - Library: com.elmortem.pcg.terrain
+      Format: 1
+      Version: 0.1.1
+  Variables: []
+  InstanceMakerComponents:
+  - {fileID: 1055833713}
+  - {fileID: 1055833716}
+  GeneratedVersions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 778510611864355137
+      type: {class: SplineNode, ns: PCG.Splines, asm: PCG.Splines}
+      data:
+        NodeId: 1
+        NodePosition: {x: 0, y: 80}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 01   River at water level
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Splines:
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 98
+              y: 0
+              z: -15
+            TangentIn:
+              x: -0
+              y: -0
+              z: -3.0083218
+            TangentOut:
+              x: 0
+              y: 0
+              z: 3.0083218
+            Rotation:
+              value:
+                x: 0
+                y: 0.13417783
+                z: 0
+                w: 0.9909573
+          - Position:
+              x: 106
+              y: 0
+              z: 14
+            TangentIn:
+              x: -0
+              y: -0
+              z: -10.423786
+            TangentOut:
+              x: 0
+              y: 0
+              z: 12.63556
+            Rotation:
+              value:
+                x: 0
+                y: 0.29143086
+                z: 0
+                w: 0.9565919
+          - Position:
+              x: 141
+              y: 0
+              z: 41
+            TangentIn:
+              x: -0
+              y: -0
+              z: -12.362931
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.481499
+            Rotation:
+              value:
+                x: 0
+                y: 0.32132486
+                z: 0
+                w: 0.946969
+          - Position:
+              x: 151
+              y: 0
+              z: 65
+            TangentIn:
+              x: -0
+              y: -0
+              z: -7.5844235
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.472583
+            Rotation:
+              value:
+                x: 0
+                y: -0.048284106
+                z: -0
+                w: 0.99883354
+          - Position:
+              x: 137
+              y: 0
+              z: 86
+            TangentIn:
+              x: -0
+              y: -0
+              z: -9.5323515
+            TangentOut:
+              x: 0
+              y: 0
+              z: 12.954782
+            Rotation:
+              value:
+                x: 0
+                y: -0.37580085
+                z: -0
+                w: 0.9267004
+          - Position:
+              x: 99
+              y: 0
+              z: 113
+            TangentIn:
+              x: -0
+              y: -0
+              z: -12.686392
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.215353
+            Rotation:
+              value:
+                x: 0
+                y: -0.34681398
+                z: -0
+                w: 0.93793386
+          - Position:
+              x: 88
+              y: 0
+              z: 135
+            TangentIn:
+              x: -0
+              y: -0
+              z: -7.929501
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.199403
+            Rotation:
+              value:
+                x: 0
+                y: -0.0067550526
+                z: -0
+                w: 0.99997723
+          - Position:
+              x: 102
+              y: 0
+              z: 165
+            TangentIn:
+              x: -0
+              y: -0
+              z: -9.947565
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.335097
+            Rotation:
+              value:
+                x: 0
+                y: 0.39414456
+                z: 0
+                w: 0.9190484
+          - Position:
+              x: 129
+              y: 0
+              z: 176
+            TangentIn:
+              x: -0
+              y: -0
+              z: -10.376168
+            TangentOut:
+              x: 0
+              y: 0
+              z: 12.063551
+            Rotation:
+              value:
+                x: 0
+                y: 0.50801563
+                z: 0
+                w: 0.86134785
+          - Position:
+              x: 161
+              y: 0
+              z: 199
+            TangentIn:
+              x: -0
+              y: -0
+              z: -10.140069
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.396139
+            Rotation:
+              value:
+                x: 0
+                y: 0.15351576
+                z: 0
+                w: 0.9881462
+          - Position:
+              x: 150
+              y: 0
+              z: 231
+            TangentIn:
+              x: -0
+              y: -0
+              z: -12.281262
+            TangentOut:
+              x: 0
+              y: 0
+              z: 15.048341
+            Rotation:
+              value:
+                x: 0
+                y: -0.23837936
+                z: -0
+                w: 0.97117215
+          - Position:
+              x: 120
+              y: 0
+              z: 272
+            TangentIn:
+              x: -0
+              y: -0
+              z: -5.080354
+            TangentOut:
+              x: 0
+              y: 0
+              z: 5.080354
+            Rotation:
+              value:
+                x: 0
+                y: -0.31062007
+                z: -0
+                w: 0.95053405
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data:
+            - Key: pcg.width
+              Value:
+                m_IndexUnit: 2
+                m_DefaultValue: 0
+                m_DataPoints:
+                - m_Index: 0
+                  m_Value: 16
+                - m_Index: 0.08
+                  m_Value: 11
+                - m_Index: 0.21
+                  m_Value: 23
+                - m_Index: 0.305
+                  m_Value: 20
+                - m_Index: 0.39
+                  m_Value: 11
+                - m_Index: 0.48
+                  m_Value: 22
+                - m_Index: 0.58
+                  m_Value: 17
+                - m_Index: 0.68
+                  m_Value: 12
+                - m_Index: 0.735
+                  m_Value: 23
+                - m_Index: 0.821
+                  m_Value: 21
+                - m_Index: 0.91
+                  m_Value: 14
+                - m_Index: 1
+                  m_Value: 18
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        Links:
+          m_KnotsLink: []
+    - rid: 778510611864355138
+      type: {class: SplineNode, ns: PCG.Splines, asm: PCG.Splines}
+      data:
+        NodeId: 2
+        NodePosition: {x: 0, y: 374}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 02   Cutoff and flood marks
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Splines:
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 132
+              y: 0.25
+              z: 101
+            TangentIn:
+              x: -0
+              y: -0
+              z: -2.6077826
+            TangentOut:
+              x: 0
+              y: 0
+              z: 2.6077826
+            Rotation:
+              value:
+                x: 0.0034310657
+                y: 0.67944205
+                z: -0.0027853004
+                w: 0.73371595
+          - Position:
+              x: 158
+              y: 0.02
+              z: 103
+            TangentIn:
+              x: -0
+              y: -0
+              z: -6.8078713
+            TangentOut:
+              x: 0
+              y: 0
+              z: 5.496699
+            Rotation:
+              value:
+                x: 0.00064846233
+                y: 0.47590443
+                z: -0.0016194746
+                w: 0.8794952
+          - Position:
+              x: 166
+              y: 0.09
+              z: 118
+            TangentIn:
+              x: -0
+              y: -0
+              z: -5.9608746
+            TangentOut:
+              x: 0
+              y: 0
+              z: 6.6550293
+            Rotation:
+              value:
+                x: 0.0006103041
+                y: 0.20519055
+                z: -0.00013078717
+                w: 0.9787219
+          - Position:
+              x: 173
+              y: -0.05
+              z: 138
+            TangentIn:
+              x: -0
+              y: -0
+              z: -6.437674
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.99102
+            Rotation:
+              value:
+                x: 0.001525604
+                y: -0.13346939
+                z: 0.00022561381
+                w: 0.99105173
+          - Position:
+              x: 148
+              y: 0
+              z: 159
+            TangentIn:
+              x: -0
+              y: -0
+              z: -9.1438265
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.174693
+            Rotation:
+              value:
+                x: -0.0033255625
+                y: -0.55286914
+                z: -0.0020693543
+                w: 0.8332589
+          - Position:
+              x: 128
+              y: 0.27
+              z: 161
+            TangentIn:
+              x: -0
+              y: -0
+              z: -5.793907
+            TangentOut:
+              x: 0
+              y: 0
+              z: 5.2141066
+            Rotation:
+              value:
+                x: 0.004843915
+                y: 0.8110429
+                z: 0.00456881
+                w: -0.58494866
+          - Position:
+              x: 116
+              y: 0.44
+              z: 150
+            TangentIn:
+              x: -0
+              y: -0
+              z: -1.6279708
+            TangentOut:
+              x: 0
+              y: 0
+              z: 1.6279708
+            Rotation:
+              value:
+                x: 0.0007188369
+                y: 0.9153378
+                z: 0.0053879377
+                w: -0.40265003
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data:
+            - Key: pcg.width
+              Value:
+                m_IndexUnit: 2
+                m_DefaultValue: 0
+                m_DataPoints:
+                - m_Index: 0
+                  m_Value: 3.7
+                - m_Index: 0.19
+                  m_Value: 16
+                - m_Index: 0.47
+                  m_Value: 8
+                - m_Index: 0.74
+                  m_Value: 19
+                - m_Index: 0.9
+                  m_Value: 5
+                - m_Index: 1
+                  m_Value: 2.4
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 115
+              y: 0.65
+              z: 100
+            TangentIn:
+              x: -0
+              y: -0
+              z: -2.3086848
+            TangentOut:
+              x: 0
+              y: 0
+              z: 2.3086848
+            Rotation:
+              value:
+                x: 0.0006905835
+                y: 0.8072181
+                z: -0.00083651266
+                w: 0.5902524
+          - Position:
+              x: 137
+              y: 0.6
+              z: 93
+            TangentIn:
+              x: -0
+              y: -0
+              z: -7.507575
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.812523
+            Rotation:
+              value:
+                x: -0.00090507115
+                y: 0.7113824
+                z: 0.0005145166
+                w: 0.7028045
+          - Position:
+              x: 161
+              y: 0.75
+              z: 100
+            TangentIn:
+              x: -0
+              y: -0
+              z: -8.297523
+            TangentOut:
+              x: 0
+              y: 0
+              z: 8.717172
+            Rotation:
+              value:
+                x: 0.004071337
+                y: 0.5007928
+                z: -0.0014241737
+                w: 0.8655565
+          - Position:
+              x: 181
+              y: 0.13
+              z: 119
+            TangentIn:
+              x: -0
+              y: -0
+              z: -8.366006
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.6964498
+            Rotation:
+              value:
+                x: -0.0012033648
+                y: 0.24334413
+                z: -0.00084426464
+                w: 0.9699389
+          - Position:
+              x: 185
+              y: 0.74
+              z: 142
+            TangentIn:
+              x: -0
+              y: -0
+              z: -7.787248
+            TangentOut:
+              x: 0
+              y: 0
+              z: 9.509902
+            Rotation:
+              value:
+                x: -0.007293457
+                y: -0.12756547
+                z: -0.00079964276
+                w: 0.991803
+          - Position:
+              x: 163
+              y: 0.76
+              z: 169
+            TangentIn:
+              x: -0
+              y: -0
+              z: -3.4828157
+            TangentOut:
+              x: 0
+              y: 0
+              z: 3.4828157
+            Rotation:
+              value:
+                x: -0.0003050378
+                y: -0.33523494
+                z: 0.0000007840462
+                w: 0.9421345
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          - Mode: 0
+            Tension: 0.5
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data:
+            - Key: pcg.width
+              Value:
+                m_IndexUnit: 2
+                m_DefaultValue: 0
+                m_DataPoints:
+                - m_Index: 0
+                  m_Value: 3
+                - m_Index: 0.27
+                  m_Value: 10
+                - m_Index: 0.5
+                  m_Value: 6
+                - m_Index: 0.79
+                  m_Value: 3.4
+                - m_Index: 1
+                  m_Value: 7
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        Links:
+          m_KnotsLink: []
+    - rid: 778510611864355139
+      type: {class: WatershedNode, ns: PCG.Terrain, asm: PCG.Terrain}
+      data:
+        NodeId: 3
+        NodePosition: {x: 393, y: 72}
+        NodeCollapsed: 0
+        NodeWidth: 323
+        NodeTitle: 03   Rain, rock and channels
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        Terrain: {fileID: 15600000, guid: 44cfd290d13f79642801816756d64364, type: 2}
+        Offset: {x: 0, y: -16, z: 0}
+        Stage: 0
+        Priority: 0
+        Width: 17
+        Depth: 2.09
+        BankWidth: 28
+        BendBias: 0.97
+        Infill: 0.76
+        RainCut: 4.24
+        Catchment: 39
+        Sediment: 0.66
+        RockHeight: {fileID: 2800000, guid: b4a5d0232b43f3243a9caf9131873ead, type: 3}
+        RockScale: 13
+        RockCut: 2.42
+        Gravel: {fileID: 8574412962073106934, guid: baeda17b9f50e9c4394132fd100857e1, type: 2}
+        Stone: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+        Silt: {fileID: 8574412962073106934, guid: 65db95d35f35a6f4682f97cb9df367c0, type: 2}
+    - rid: 778510611864355140
+      type: {class: TerrainStackSourceNode, ns: PCG.Terrain, asm: PCG.Terrain}
+      data:
+        NodeId: 4
+        NodePosition: {x: 829, y: 226}
+        NodeCollapsed: 0
+        NodeWidth: 303
+        NodeTitle: 04   Compose the terrain
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Terrain: {fileID: 15600000, guid: 44cfd290d13f79642801816756d64364, type: 2}
+        HeightOutput: {fileID: 0}
+        TerrainOffset: {x: 0, y: -16, z: 0}
+        BeforeStage: 1
+        LimitStage: 0
+    - rid: 778510611864355141
+      type: {class: TerrainTilesOutputNode, ns: PCG.Terrain, asm: PCG.Terrain}
+      data:
+        NodeId: 5
+        NodePosition: {x: 1224, y: 85}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 05   Apply on Generate
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        SingleOutput: {fileID: 15600000, guid: c53a63b7d86406d4cb1bbba8b43bdbe7, type: 2}
+    - rid: 778510611864355142
+      type: {class: BiomeScatterNode, ns: PCG.Terrain, asm: PCG.Terrain}
+      data:
+        NodeId: 6
+        NodePosition: {x: 1224, y: 402}
+        NodeCollapsed: 0
+        NodeWidth: 315
+        NodeTitle: 06   Plant and rock habitats
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Surface: {fileID: 0}
+        Offset: {x: 0, y: 0, z: 0}
+        Seed: 211
+        Spacing: 0.718
+        WaterLevel: 0
+        MoistureHeight: 6.5
+        MoistureDistance: 21
+        SunAzimuth: 163
+        PatchSize: 12.7
+        PatchStrength: 1
+        Rules:
+        - ModelId: 1
+          Height: {x: 0.79, y: 47}
+          Slope: {x: 0, y: 44}
+          Moisture: {x: 0, y: 0.96}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.53
+          Grouping: 0.93
+          Scale: {x: 0.4214, y: 1.2470001}
+          RootOffset: -0.43
+          Radius: 1.31
+          MaxCount: 785
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 2
+          Height: {x: 0.22, y: 23}
+          Slope: {x: 0, y: 36}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.35
+          Grouping: 0.95
+          Scale: {x: 0.83, y: 1.72}
+          RootOffset: -0.09
+          Radius: 0.54
+          MaxCount: 412
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 3
+          Height: {x: -0.245, y: 0.67}
+          Slope: {x: 0, y: 43}
+          Moisture: {x: 0.68, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: 65db95d35f35a6f4682f97cb9df367c0, type: 2}
+          Weight: 3.8
+          Grouping: 1
+          Scale: {x: 0.39, y: 1.1}
+          RootOffset: -0.065
+          Radius: 0.21
+          MaxCount: 402
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 4
+          Height: {x: 0.14, y: 13}
+          Slope: {x: 0, y: 26}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.66
+          Grouping: 0.96
+          Scale: {x: 0.73, y: 1.44}
+          RootOffset: -0.032
+          Radius: 0.28
+          MaxCount: 1180
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 11
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 11
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 12
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 12
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 13
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 13
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 14
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 14
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 15
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 15
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 16
+          Height: {x: -0.82, y: 0.97}
+          Slope: {x: 0, y: 37}
+          Moisture: {x: 0.32, y: 1}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.34
+          Grouping: 0.99
+          Scale: {x: 0.19, y: 1.94}
+          RootOffset: -0.018
+          Radius: 0.22
+          MaxCount: 85
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 16
+          Height: {x: 0.41, y: 47}
+          Slope: {x: 20, y: 43}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 0.112
+          Grouping: 0.93
+          Scale: {x: 2, y: 6.9}
+          RootOffset: -0.31
+          Radius: 1.18
+          MaxCount: 36
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 18
+          Height: {x: 1.5, y: 29}
+          Slope: {x: 47, y: 89}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
+          Weight: 5.1
+          Grouping: 0.13
+          Scale: {x: 0.53, y: 1.37}
+          RootOffset: -2.68
+          Radius: 1.17
+          MaxCount: 412
+          AlignToSlope: 1
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 5
+          Height: {x: 0.17, y: 16}
+          Slope: {x: 0, y: 32}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 1.13
+          Grouping: 0.86
+          Scale: {x: 0.81, y: 2.45}
+          RootOffset: -0.064
+          Radius: 0.2
+          MaxCount: 3870
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 1
+          Height: {x: 0.48, y: 3.4}
+          Slope: {x: 0, y: 29}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.127
+          Grouping: 0.98
+          Scale: {x: 0.4472, y: 1.0062}
+          RootOffset: -0.24
+          Radius: 1.23
+          MaxCount: 186
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 0
+        - ModelId: 17
+          Height: {x: -0.82, y: 0.53}
+          Slope: {x: 0, y: 27}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 2.13
+          Grouping: 0.9
+          Scale: {x: 0.89, y: 2.84}
+          RootOffset: -0.014
+          Radius: 0.25
+          MaxCount: 1360
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+        - ModelId: 17
+          Height: {x: 0.16, y: 2.12}
+          Slope: {x: 0, y: 36}
+          Moisture: {x: 0, y: 0}
+          Exposure: {x: 0, y: 0}
+          Layer: {fileID: 0}
+          Weight: 0.21
+          Grouping: 0.98
+          Scale: {x: 0.49, y: 1.07}
+          RootOffset: -0.01
+          Radius: 0.22
+          MaxCount: 190
+          AlignToSlope: 0
+          YawOffset: 0
+          UseSurfaceNormal: 1
+    - rid: 778510611864355143
+      type: {class: GameObjectsByAttributeNode, ns: PCG.Instances, asm: PCG}
+      data:
+        NodeId: 7
+        NodePosition: {x: 2065, y: 32}
+        NodeCollapsed: 0
+        NodeWidth: 313
+        NodeTitle: 07   Drop your prefabs here
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        Selector: model
+        Match: 0
+        Rules:
+        - Key: 1
+          Weights:
+          - Prefab: {fileID: 9163610615167509329, guid: 0af69e6c24e87d6418ffff92960f783f, type: 3}
+            Weight: 1
+          - Prefab: {fileID: 6437243996187681131, guid: 3ce932e356ab8d44aa048a62832b484d, type: 3}
+            Weight: 1
+          - Prefab: {fileID: 4503125966564016565, guid: 40a9894a5fba43349a01ed9cd6ac6214, type: 3}
+            Weight: 0.63
+        - Key: 11
+          Weights:
+          - Prefab: {fileID: 5100467208884397923, guid: 18d0f0e5e2a78dd4f901a6a04378e3cf, type: 3}
+            Weight: 1
+        - Key: 12
+          Weights:
+          - Prefab: {fileID: 7086915461762058360, guid: d95c1f2798bff584cb51a62f389a5743, type: 3}
+            Weight: 1
+        - Key: 13
+          Weights:
+          - Prefab: {fileID: 9203257256348933123, guid: 811450d23c67a8d4aaf6c8ff9ff0d7f8, type: 3}
+            Weight: 1
+        - Key: 14
+          Weights:
+          - Prefab: {fileID: 4147150031384823715, guid: edbb4f2a71288e646955c3269a39006f, type: 3}
+            Weight: 1
+        - Key: 15
+          Weights:
+          - Prefab: {fileID: 8349150815516722384, guid: 4e8b1d413b4203f4daef5f73ff15d505, type: 3}
+            Weight: 1
+        - Key: 16
+          Weights:
+          - Prefab: {fileID: 2781460875363600873, guid: e84297ef105363c4699d23b419dd6963, type: 3}
+            Weight: 1
+        - Key: 18
+          Weights:
+          - Prefab: {fileID: 8443764000303424224, guid: 1dde95e0aea5a30449e097b0cf1ef4b4, type: 3}
+            Weight: 1
+        - Key: 17
+          Weights:
+          - Prefab: {fileID: 7000473270884325127, guid: 0335d5b84f916254593d7e3d12002542, type: 3}
+            Weight: 1
+          - Prefab: {fileID: 5631166432160125639, guid: a1c4b01c00f741b408a2eab540e66129, type: 3}
+            Weight: 1
+          - Prefab: {fileID: 2122593596618485726, guid: e8630469440241f49bb69214493bf2f5, type: 3}
+            Weight: 1
+        Fallback: []
+        Seed: 2100
+    - rid: 778510611864355144
+      type: {class: ScatterGroupsNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 8
+        NodePosition: {x: 2482, y: 1115}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 08   Share plant meshes
+    - rid: 778510611864355145
+      type: {class: ResultNode, ns: PCG, asm: PCG}
+      data:
+        NodeId: 9
+        NodePosition: {x: 2894, y: 622}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Generate Oxbow
+    - rid: 778510611864355148
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 12
+        NodePosition: {x: 1640, y: 963}
+        NodeCollapsed: 0
+        NodeWidth: 264
+        NodeTitle: Bramble
+        SubGraph: {fileID: 11400000, guid: 33aaf758d493e7546928654e65fc5dfd, type: 2}
+        VariableValues:
+        - Id: Scale
+          Value:
+            rid: 778510611864355154
+    - rid: 778510611864355149
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 13
+        NodePosition: {x: 2030, y: 963}
+        NodeCollapsed: 0
+        NodeWidth: 272
+        NodeTitle: Bramble / 2
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 2
+        SmoothSeams: 1
+        RelativeHeight: 0.045
+        TravelSpeed: 0
+        Stride: 0
+        BodyScale: 0
+        CurbHeight: 0
+        WheelPivot: {x: 0, y: 0, z: 0}
+        WheelRim: {fileID: 0}
+        WheelTyre: {fileID: 0}
+    - rid: 778510611864355150
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 14
+        NodePosition: {x: 1640, y: 1438}
+        NodeCollapsed: 0
+        NodeWidth: 264
+        NodeTitle: Reed
+        SubGraph: {fileID: 11400000, guid: 91fe45df57ed1d349882c2c4c7488d4f, type: 2}
+        VariableValues:
+        - Id: Scale
+          Value:
+            rid: 778510611864355155
+        - Id: Seed
+          Value:
+            rid: 778510611864355156
+        - Id: Density
+          Value:
+            rid: 778510611864355157
+        - Id: Seed Heads
+          Value:
+            rid: 778510611864355158
+        - Id: Root Radius
+          Value:
+            rid: 778510611864355159
+        - Id: Height
+          Value:
+            rid: 778510611864355160
+        - Id: Spread
+          Value:
+            rid: 778510611864355161
+        - Id: Bend
+          Value:
+            rid: 778510611864355162
+        - Id: Head Height
+          Value:
+            rid: 778510611864355163
+    - rid: 778510611864355151
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 15
+        NodePosition: {x: 2030, y: 1438}
+        NodeCollapsed: 0
+        NodeWidth: 272
+        NodeTitle: Reed / 3
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 3
+        SmoothSeams: 1
+        RelativeHeight: 0.045
+        TravelSpeed: 0
+        Stride: 0
+        BodyScale: 0
+        CurbHeight: 0
+        WheelPivot: {x: 0, y: 0, z: 0}
+        WheelRim: {fileID: 0}
+        WheelTyre: {fileID: 0}
+    - rid: 778510611864355152
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 16
+        NodePosition: {x: 1640, y: 1913}
+        NodeCollapsed: 0
+        NodeWidth: 264
+        NodeTitle: MeadowPatch
+        SubGraph: {fileID: 11400000, guid: 7e63b8683d2201545ada29b2d1c13e98, type: 2}
+        VariableValues: []
+    - rid: 778510611864355153
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 17
+        NodePosition: {x: 2030, y: 1913}
+        NodeCollapsed: 0
+        NodeWidth: 272
+        NodeTitle: MeadowPatch / 4
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 4
+        SmoothSeams: 1
+        RelativeHeight: 0.045
+        TravelSpeed: 0
+        Stride: 0
+        BodyScale: 0
+        CurbHeight: 0
+        WheelPivot: {x: 0, y: 0, z: 0}
+        WheelRim: {fileID: 0}
+        WheelTyre: {fileID: 0}
+    - rid: 778510611864355154
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 1
+    - rid: 778510611864355155
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 1
+    - rid: 778510611864355156
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 2291
+    - rid: 778510611864355157
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 67
+    - rid: 778510611864355158
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 6
+    - rid: 778510611864355159
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.178
+    - rid: 778510611864355160
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.739
+    - rid: 778510611864355161
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.198
+    - rid: 778510611864355162
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.114
+    - rid: 778510611864355163
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.96
+    - rid: 778510611864355187
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 18
+        NodePosition: {x: 1640, y: 2388}
+        NodeCollapsed: 0
+        NodeWidth: 264
+        NodeTitle: GrassPatch
+        SubGraph: {fileID: 11400000, guid: b9c989f366a32ef4aa337a67b4c027c3, type: 2}
+        VariableValues:
+        - Id: Scale
+          Value:
+            rid: 778510611864355189
+        - Id: Seed
+          Value:
+            rid: 778510611864355190
+        - Id: Density
+          Value:
+            rid: 778510611864355191
+        - Id: Seed Heads
+          Value:
+            rid: 778510611864355192
+        - Id: Root Radius
+          Value:
+            rid: 778510611864355193
+        - Id: Height
+          Value:
+            rid: 778510611864355194
+        - Id: Spread
+          Value:
+            rid: 778510611864355195
+        - Id: Bend
+          Value:
+            rid: 778510611864355196
+        - Id: Head Height
+          Value:
+            rid: 778510611864355197
+    - rid: 778510611864355188
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 19
+        NodePosition: {x: 2030, y: 2388}
+        NodeCollapsed: 0
+        NodeWidth: 272
+        NodeTitle: Grass / 5
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 5
+        SmoothSeams: 0
+        RelativeHeight: 0.045
+        TravelSpeed: 0
+        Stride: 0
+        BodyScale: 0
+        CurbHeight: 0
+        WheelPivot: {x: 0, y: 0, z: 0}
+        WheelRim: {fileID: 0}
+        WheelTyre: {fileID: 0}
+    - rid: 778510611864355189
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 1
+    - rid: 778510611864355190
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 3388
+    - rid: 778510611864355191
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 85
+    - rid: 778510611864355192
+      type: {class: IntValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 5
+    - rid: 778510611864355193
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.211
+    - rid: 778510611864355194
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.23
+    - rid: 778510611864355195
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.113
+    - rid: 778510611864355196
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.035
+    - rid: 778510611864355197
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0.416
+--- !u!4 &1055833715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1055833716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055833712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 873139010, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Parent: {fileID: 1055833715}
+  Groups: []
+  Items: []
+--- !u!1 &1086981980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1086981983}
+  - component: {fileID: 1086981982}
+  - component: {fileID: 1086981981}
+  m_Layer: 29
+  m_Name: Floodplain - Terrain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!154 &1086981981
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086981980}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 15600000, guid: c53a63b7d86406d4cb1bbba8b43bdbe7, type: 2}
+  m_EnableTreeColliders: 1
+--- !u!218 &1086981982
+Terrain:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086981980}
+  m_Enabled: 1
+  serializedVersion: 6
+  m_TerrainData: {fileID: 15600000, guid: c53a63b7d86406d4cb1bbba8b43bdbe7, type: 2}
+  m_TreeDistance: 5000
+  m_TreeBillboardDistance: 50
+  m_TreeCrossFadeLength: 5
+  m_TreeMaximumFullLODCount: 50
+  m_DetailObjectDistance: 80
+  m_DetailObjectDensity: 1
+  m_HeightmapPixelError: 1
+  m_SplatMapDistance: 1000
+  m_HeightmapMinimumLODSimplification: 0
+  m_HeightmapMaximumLOD: 0
+  m_ShadowCastingMode: 2
+  m_DrawHeightmap: 1
+  m_DrawInstanced: 1
+  m_DrawTreesAndFoliage: 1
+  m_StaticShadowCaster: 0
+  m_IgnoreQualitySettings: 0
+  m_ReflectionProbeUsage: 1
+  m_MaterialTemplate: {fileID: 2100000, guid: 22ff8771d87ef27429e670136399094b, type: 2}
+  m_BakeLightProbesForTrees: 1
+  m_PreserveTreePrototypeLayers: 0
+  m_DeringLightProbesForTrees: 1
+  m_ReceiveGI: 1
+  m_ScaleInLightmap: 0.1
+  m_LightmapParameters: {fileID: 15203, guid: 0000000000000000f000000000000000, type: 0}
+  m_GroupingID: 0
+  m_RenderingLayerMask: 257
+  m_AllowAutoConnect: 1
+  m_EnableHeightmapRayTracing: 1
+  m_EnableTreesAndDetailsRayTracing: 0
+  m_TreeMotionVectorModeOverride: 3
+--- !u!4 &1086981983
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086981980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -16, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1089761414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1089761417}
+  - component: {fileID: 1089761416}
+  - component: {fileID: 1089761415}
+  m_Layer: 29
+  m_Name: River - HDRP Water
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1089761415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 50
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: b4d2a76d495e29242ae17718cbd22fee, type: 2}
+--- !u!114 &1089761416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8f6fd535518f5540b4bcc3099582f77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  surfaceType: 1
+  geometryType: 0
+  mesh: {fileID: 0}
+  cpuSimulation: 0
+  cpuFullResolution: 0
+  cpuEvaluateRipples: 0
+  timeMultiplier: 1
+  repetitionSize: 36
+  largeWindSpeed: 7.86
+  largeWindOrientationValue: 256
+  largeCurrentSpeedValue: 6.8
+  largeCurrentOrientationValue: 270
+  largeChaos: 0.56
+  largeBand0Multiplier: 0.46
+  largeBand0FadeToggle: 1
+  largeBand0FadeStart: 1500
+  largeBand0FadeDistance: 3000
+  largeBand1Multiplier: 0.28
+  largeBand1FadeToggle: 1
+  largeBand1FadeStart: 300
+  largeBand1FadeDistance: 800
+  ripples: 1
+  ripplesWindSpeed: 4.36
+  ripplesWindOrientationMode: 0
+  ripplesWindOrientationValue: 0
+  ripplesCurrentMode: 0
+  ripplesCurrentSpeedValue: 0
+  ripplesCurrentOrientationValue: 0
+  ripplesChaos: 0.36
+  ripplesFadeToggle: 1
+  ripplesFadeStart: 50
+  ripplesFadeDistance: 200
+  customMaterial: {fileID: 0}
+  startSmoothness: 0.95
+  endSmoothness: 0.85
+  smoothnessFadeStart: 100
+  smoothnessFadeDistance: 500
+  refractionColor: {r: 0.325, g: 0.564, b: 0.42, a: 1}
+  maxRefractionDistance: 0.65
+  absorptionDistance: 2.12
+  scatteringColor: {r: 0.105, g: 0.338, b: 0.243, a: 1}
+  ambientScattering: 0.64
+  heightScattering: 0.38
+  displacementScattering: 0.3
+  directLightTipScattering: 0.6
+  directLightBodyScattering: 0.4
+  caustics: 1
+  causticsIntensity: 0.27
+  causticsPlaneBlendDistance: 1
+  causticsResolution: 256
+  causticsBand: 1
+  virtualPlaneDistance: 5
+  foam: 1
+  simulationFoamAmount: 0.24
+  simulationFoamDrag: 0
+  simulationFoamSmoothness: 1
+  foamMask: {fileID: 0}
+  foamMaskExtent: {x: 100, y: 100}
+  foamMaskOffset: {x: 0, y: 0}
+  windFoamCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  foamTexture: {fileID: 0}
+  foamTextureTiling: 0.2
+  waterMask: {fileID: 0}
+  waterMaskExtent: {x: 100, y: 100}
+  waterMaskOffset: {x: 0, y: 0}
+  decalLayerMask: 1
+  lightLayerMask: 1
+  underWater: 0
+  volumeBounds: {fileID: 0}
+  volumeDepth: 50
+  volumePrority: 0
+  transitionSize: 0.1
+  absorbtionDistanceMultiplier: 1
+--- !u!4 &1089761417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089761414}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128, y: 0, z: 128}
+  m_LocalScale: {x: 254, y: 1, z: 255.98}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1326474502
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 840325747063061118, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Name
+      value: Light and camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285933337713204534, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: field of view
+      value: 54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285933337713204534, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: far clip plane
+      value: 580
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285933337713204534, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 536870913
+      objectReference: {fileID: 0}
+    - target: {fileID: 1559621133840888839, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Intensity
+      value: 3358
+      objectReference: {fileID: 0}
+    - target: {fileID: 1559621133840888839, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 536870913
+      objectReference: {fileID: 0}
+    - target: {fileID: 1957976393294188617, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Intensity
+      value: 4232
+      objectReference: {fileID: 0}
+    - target: {fileID: 1957976393294188617, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 536870913
+      objectReference: {fileID: 0}
+    - target: {fileID: 2379779141234775239, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Intensity
+      value: 44368
+      objectReference: {fileID: 0}
+    - target: {fileID: 2379779141234775239, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 536870913
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 132
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9434487
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.01841073
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.33094394
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685827841570932360, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.006458135
+      objectReference: {fileID: 0}
+    - target: {fileID: 6815750999600924003, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_Intensity
+      value: 3358
+      objectReference: {fileID: 0}
+    - target: {fileID: 6815750999600924003, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 536870913
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762876981433984875, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eb5c13442be1b50439ab928a21b3a810, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1055833715}
+  - {fileID: 1326474502}
+  - {fileID: 1089761417}
+  - {fileID: 1086981983}

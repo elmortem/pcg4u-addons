@@ -4,7 +4,7 @@
 	"references": [
 		"UnityEngine.TestRunner",
 		"UnityEditor.TestRunner",
-		"PCG", "PCG.Editors", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Sweep", "Unity.Mathematics", "UniTask"
+		"PCG", "PCG.Editors", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Splines", "PCG.Splines.Editor", "PCG.Sweep", "Unity.Splines", "Unity.Mathematics", "UniTask"
 	],
 	"includePlatforms": ["Editor"],
 	"autoReferenced": false,

@@ -112,18 +112,23 @@ namespace PCG.Geometry.Examples
 			}
 		}
 
-		public void Zebra(float2 start, float2 d, float2 along, float width, float depth)
+		public void Zebra(float2 start, float2 d, float2 along, float width, float depth, bool separate)
 		{
+
+			var end = start + d * width;
+			_crossings.Add(StreetShape.Rectangle((start + end) * .5f, d * (.5f * width), along * 2.6f));
+			Mouth(start, d);
+			Mouth(end, -d);
+			if (separate)
+			{
+				return;
+			}
 			int stripes = math.max(3, (int)math.floor((width - 3) / .8f));
 			for (int i = 0; i < stripes; i++)
 			{
 				float t = 1.5f + (i + .5f) * (width - 3) / stripes;
 				Paint(start + d * t, along * 1.8f, d * .21f);
 			}
-			var end = start + d * width;
-			_crossings.Add(StreetShape.Rectangle((start + end) * .5f, d * (.5f * width), along * 2.6f));
-			Mouth(start, d);
-			Mouth(end, -d);
 			Paint(start + d * (.25f * width) + along * 3.2f, along * .19f, d * (.25f * width - .6f));
 			Paint(start + d * (.75f * width) - along * 3.2f, along * .19f, d * (.25f * width - .6f));
 

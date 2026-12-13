@@ -35,6 +35,8 @@ namespace PCG.Geometry.Examples
 		public float Width = 10;
 		[PcgMemberInfo("Use the city outline for all streets. With an upstream District Grid enable its Express Only mode.")]
 		public bool WholeCity;
+		[PcgMemberInfo("Let Street Crossings place the zebra markings and stop bars. Keep ramp and curb geometry.")]
+		public bool SeparateMarkings;
 		public List<int> DowntownBuildings = new();
 		public List<int> Walkers = new();
 		public int ShelterModel = -1;
@@ -82,6 +84,9 @@ namespace PCG.Geometry.Examples
 		public RegionSet Lots => default;
 		[Output]
 		public PcgSplineSet Lanes => default;
+		[Output]
+		[PcgMemberInfo("One site per crossing. Local X points across the road, +Z faces approaching traffic on the near side.")]
+		public PcgPointCloud Crossings => default;
 
 		public StreetNetworkNode Snapshot()
 		{

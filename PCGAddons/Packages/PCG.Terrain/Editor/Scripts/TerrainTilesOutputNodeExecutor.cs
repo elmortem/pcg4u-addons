@@ -2,6 +2,9 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using PCG.Exec;
+using PCG.Splines;
+using PCG.Instances;
+using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine;
 
@@ -10,6 +13,7 @@ namespace PCG.Terrain
 	public sealed class TerrainTilesOutputNodeExecutor : PcgAsyncPreviewNodeExecutor<TerrainTilesOutputNode>, INodeInfo
 	{
 		public PcgOutput<int> Count;
+		public PcgOutput<List<InstanceData>> ApplyOnGenerate;
 		private PcgTerrainTile[] _tiles = Array.Empty<PcgTerrainTile>();
 		private int _version;
 
@@ -32,8 +36,26 @@ namespace PCG.Terrain
 		{
 			_tiles = Array.Empty<PcgTerrainTile>();
 			Count.Value = 0;
+			ApplyOnGenerate.Value = null;
 			ct.ThrowIfCancellationRequested();
 			var tiles = GetInputValues<PcgTerrainTile>(nameof(Data.Tiles));
+			if (Data.SingleOutput != null)
+			{
+				if (tiles.Length != 1 || tiles[0] == null || tiles[0].Output != null)
+				{
+					throw new ArgumentException("Single Output requires one terrain stack with an empty Height Output.");
+				}
+				var source = tiles[0];
+				if (source.Source == Data.SingleOutput || source.Surface == Data.SingleOutput)
+				{
+					throw new ArgumentException("Select a separate PCG output asset.");
+				}
+				tiles = new[]
+				{
+					new PcgTerrainTile(source.Source, Data.SingleOutput, source.Surface, source.Origin, source.Heights,
+						source.Splat, source.Holes, source.GetContentHash(), () => source.IsCurrent)
+				};
+			}
 			foreach (var tile in tiles)
 			{
 				if (tile == null || tile.Output == null)
@@ -44,6 +66,18 @@ namespace PCG.Terrain
 			_version = Graph.ComputeEffectiveVersion(this);
 			_tiles = tiles;
 			Count.Value = tiles.Length;
+			if (tiles.Length > 0 && PcgGenerationScope.IsGeneratingFor(this))
+			{
+				foreach (var target in GetOutputPort(nameof(Data.ApplyOnGenerate)).GetConnections())
+				{
+					if (target.Owner is ResultNodeExecutor)
+					{
+						PcgTerrainStackOps.ApplyTiles(_tiles, ct);
+						break;
+					}
+				}
+			}
+			ApplyOnGenerate.Value = new List<InstanceData>();
 			return UniTask.CompletedTask;
 		}
 

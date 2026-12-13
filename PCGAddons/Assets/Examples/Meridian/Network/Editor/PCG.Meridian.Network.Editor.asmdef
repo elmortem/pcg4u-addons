@@ -1,6 +1,6 @@
 {
 	"name": "PCG.Meridian.Network.Editor",
 	"rootNamespace": "PCG.Geometry.Examples",
-	"references": ["PCG", "PCG.Editors", "PCG.Meridian.Network", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Polygons", "PCG.Splines", "PCG.Splines.Editor", "Unity.Mathematics", "Unity.Splines", "UniTask"],
+	"references": ["PCG.RiverValley", "PCG", "PCG.Editors", "PCG.Meridian.Network", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Polygons", "PCG.Splines", "PCG.Splines.Editor", "Unity.Mathematics", "Unity.Splines", "UniTask"],
 	"includePlatforms": ["Editor"]
 }
