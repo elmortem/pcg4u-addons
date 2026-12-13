@@ -1,0 +1,6 @@
+{
+	"name": "PCG.Terrain.Spike.Editor",
+	"rootNamespace": "PCG.Terrain.Spike",
+	"references": ["PCG.Terrain.Spike.Probe", "Unity.Burst", "Unity.Collections", "Unity.Mathematics"],
+	"includePlatforms": ["Editor"]
+}

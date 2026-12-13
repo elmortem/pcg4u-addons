@@ -85,3 +85,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /PCGAddons/[Aa]ssets/[Ss]treamingAssets/aa.meta
 /PCGAddons/[Aa]ssets/[Ss]treamingAssets/aa/*
+# Local bakes of the two River Valley samples
+/PCGAddons/Assets/Mill Crossing Generated/
+/PCGAddons/Assets/Mill Crossing Generated.meta
+/PCGAddons/Assets/Pine Inlet Generated/
+/PCGAddons/Assets/Pine Inlet Generated.meta

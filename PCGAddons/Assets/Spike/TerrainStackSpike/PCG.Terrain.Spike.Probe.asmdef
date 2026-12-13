@@ -1,0 +1,6 @@
+{
+	"name": "PCG.Terrain.Spike.Probe",
+	"rootNamespace": "PCG.Terrain.Spike",
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_EDITOR"]
+}

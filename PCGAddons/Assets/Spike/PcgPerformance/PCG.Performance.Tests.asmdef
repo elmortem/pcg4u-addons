@@ -1,0 +1,23 @@
+{
+	"name": "PCG.Performance.Tests",
+	"references": [
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"UniTask",
+		"Unity.Mathematics"
+	],
+	"includePlatforms": [
+		"Editor"
+	],
+	"overrideReferences": true,
+	"precompiledReferences": [
+		"PCG.dll",
+		"PCG.Editors.dll",
+		"PCG.Gizmos.Editor.dll",
+		"nunit.framework.dll"
+	],
+	"autoReferenced": false,
+	"defineConstraints": [
+		"UNITY_INCLUDE_TESTS"
+	]
+}

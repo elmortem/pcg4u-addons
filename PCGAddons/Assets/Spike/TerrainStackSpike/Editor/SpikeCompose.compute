@@ -1,0 +1,17 @@
+#pragma kernel Compose
+
+Texture2DArray<float> Layers;
+RWTexture2D<unorm float> Result;
+float Alpha;
+
+[numthreads(8, 8, 1)]
+void Compose(uint3 index : SV_DispatchThreadID)
+{
+	float height = 0.0;
+	[unroll]
+	for (int i = 0; i < 8; i++)
+	{
+		height = lerp(height, Layers.Load(int4(index.xy, i, 0)), Alpha);
+	}
+	Result[index.xy] = height * (32766.0 / 65535.0);
+}
