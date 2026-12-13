@@ -81,6 +81,7 @@ namespace PCG.Setup
 				EditorGUILayout.HelpBox("PcgExtrasCatalog asset not found.", MessageType.Warning);
 				return;
 			}
+			EditorGUILayout.HelpBox("Import the matching PCG4U Extras package before you install or update add-ons. Local uses archives in Assets/PCG4UExtras.", MessageType.Info);
 			_scroll = EditorGUILayout.BeginScrollView(_scroll);
 			foreach (var entry in _catalog.Packages)
 				DrawRow(entry);
@@ -103,7 +104,7 @@ namespace PCG.Setup
 				EditorGUILayout.LabelField("Install:", GUILayout.Width(50f));
 				using (new EditorGUI.DisabledScope(PcgPackageInstaller.IsBusy))
 				{
-					if (GUILayout.Button("Local", GUILayout.Width(80f)))
+					if (GUILayout.Button("Git", GUILayout.Width(80f)))
 						PcgPackageInstaller.Install(new[] { PcgSetupConstants.UniTaskGitUrl, PcgSetupConstants.CollectionsPackageName });
 					if (GUILayout.Button("OpenUPM", GUILayout.Width(80f)))
 					{
@@ -156,7 +157,7 @@ namespace PCG.Setup
 				EditorGUILayout.LabelField("Install:", GUILayout.Width(50f));
 				using (new EditorGUI.DisabledScope(PcgPackageInstaller.IsBusy))
 				{
-					if (hasGit && GUILayout.Button("Git", GUILayout.Width(80f)))
+					if (hasGit && GUILayout.Button("Local", GUILayout.Width(80f)))
 						InstallEntry(entry, false);
 					if (hasOpenUpm && GUILayout.Button("OpenUPM", GUILayout.Width(80f)))
 						InstallEntry(entry, true);
