@@ -20,6 +20,11 @@ namespace PCG.Geometry.Examples
 		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
 		public IReadOnlyList<InstanceData> Model;
 
+		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
+		public global::PCG.Splines.PcgSplineSet Lanes;
+		public float TravelSpeed;
+		public float Stride;
+
 		[Output]
 		public List<InstanceData> Results => default;
 	}

@@ -48,6 +48,13 @@ MonoBehaviour:
       ToPort: Value
     NextNodeId: 8
     Variables: []
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
   ContentVersion: 6
   references:
     version: 2

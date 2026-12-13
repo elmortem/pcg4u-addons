@@ -81,6 +81,15 @@ namespace PCG.Geometry.Examples.Tests
 		}
 
 		[Test]
+		public void ExitApronsReplaceOnlyTheFourTerminalRoadTiles()
+		{
+			var tile = Rule(DistrictZone.Block);
+			tile.SkipAtExit = true;
+			Assert.AreEqual(49 - 4, Generate(Square(3), tile).Count);
+			Assert.AreEqual(9, Generate(Square(1), tile).Count);
+		}
+
+		[Test]
 		public void PairedRowsRotateWithTheirLane()
 		{
 			var rule = Rule(DistrictZone.Block);

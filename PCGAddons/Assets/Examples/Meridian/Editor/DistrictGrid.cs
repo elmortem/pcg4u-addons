@@ -37,7 +37,7 @@ namespace PCG.Geometry.Examples
 		}
 
 		public static void Build(Vector2[] polygon, int seed, Vector2 origin, float pitch, int radius, Vector2 center,
-			float falloff, DistrictRule[] rules, PcgPointCloud cloud, CancellationToken ct)
+			float falloff, DistrictRule[] rules, PcgPointCloud cloud, CancellationToken ct, DistrictPaths paths = null)
 		{
 			if (polygon.Length < 3)
 			{
@@ -133,6 +133,10 @@ namespace PCG.Geometry.Examples
 					routes.Add(p, cells.Contains(p + dir) ? line : end);
 					p += dir;
 				}
+				if (paths != null)
+				{
+					paths.Approaches.Register(origin, dir, Mathf.Abs(p.x + p.y) - 1, pitch);
+				}
 			}
 
 			void Emit(Vector2Int index, DistrictZone zone)
@@ -143,6 +147,11 @@ namespace PCG.Geometry.Examples
 				{
 					var rule = rules[i];
 					if (rule.Zone != zone || rule.Probability <= 0)
+					{
+						continue;
+					}
+					if (rule.SkipAtExit && routes.TryGetValue(index, out var lane)
+						&& (lane == DistrictZone.ExitX || lane == DistrictZone.ExitZ))
 					{
 						continue;
 					}
@@ -182,6 +191,10 @@ namespace PCG.Geometry.Examples
 							Normal = math.up(),
 							Density = 1
 						});
+						if (paths != null)
+						{
+							paths.Emit(rule, pos, p, yaw + rule.Yaw);
+						}
 						ids[row] = id;
 						slopes[row] = rule.Slope;
 						heights[row] = Range(rule.HeightRange) * Mathf.Lerp(1, rule.EdgeHeight > 0 ? rule.EdgeHeight : 1, edge);

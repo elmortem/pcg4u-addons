@@ -5,6 +5,8 @@
 		"PCG",
 		"PCG.Editors",
 		"PCG.Geometry",
+		"PCG.Splines",
+		"Unity.Splines",
 		"PCG.RiverValley",
 		"PCG.Splines.Editor",
 		"PCG.Geometry.Editor",

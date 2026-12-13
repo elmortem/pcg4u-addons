@@ -16,6 +16,12 @@ namespace PCG.Geometry.Examples
 		public Vector3 Step;
 		public float Slope;
 		public bool Traffic;
+		public float Corner;
+		public Vector3[] Path;
+		public bool Straight;
+		public bool UseApproaches;
+		public bool SkipAtExit;
+		public float Landing;
 		public bool QuarterTurn;
 		public Vector2 Jitter;
 		public Vector2 SizeRange;

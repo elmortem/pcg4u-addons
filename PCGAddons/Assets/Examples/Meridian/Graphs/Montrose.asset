@@ -21,6 +21,9 @@ MonoBehaviour:
     - rid: 778510599461535800
     - rid: 778510599461535801
     - rid: 778510599461535802
+    - rid: 778510610304336116
+    - rid: 778510610304336208
+    - rid: 778510610304336209
     Edges:
     - FromNodeId: 2
       FromPort: Geometry
@@ -46,9 +49,28 @@ MonoBehaviour:
       FromPort: Results
       ToNodeId: 7
       ToPort: Value
-    NextNodeId: 8
+    - FromNodeId: 8
+      FromPort: Geometry
+      ToNodeId: 1
+      ToPort: Sources
+    - FromNodeId: 9
+      FromPort: Geometry
+      ToNodeId: 1
+      ToPort: Sources
+    - FromNodeId: 10
+      FromPort: Geometry
+      ToNodeId: 1
+      ToPort: Sources
+    NextNodeId: 11
     Variables: []
-  ContentVersion: 3
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+  ContentVersion: 5
   references:
     version: 2
     RefIds:
@@ -81,7 +103,7 @@ MonoBehaviour:
         Shapes:
         - Shape: 0
           Center: {x: 0, y: 3.23, z: 0}
-          Size: {x: 61.2, y: 6.25, z: 61.2}
+          Size: {x: 48.64, y: 6.25, z: 48.64}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 6
           Columns: 0
@@ -153,7 +175,7 @@ MonoBehaviour:
           Center: {x: 0, y: 1.85, z: -31.28}
           Size: {x: 6.2, y: 3.68, z: 1.5}
           Rotation: {x: -0, y: 0, z: 0}
-          Surface: 11
+          Surface: 22
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
@@ -283,7 +305,7 @@ MonoBehaviour:
           Center: {x: -31.279999, y: 1.85, z: -0.0000018644333}
           Size: {x: 6.2, y: 3.68, z: 1.5}
           Rotation: {x: -0, y: 90, z: 0}
-          Surface: 11
+          Surface: 22
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
@@ -413,7 +435,7 @@ MonoBehaviour:
           Center: {x: 0.0000027345845, y: 1.85, z: 31.28}
           Size: {x: 6.2, y: 3.68, z: 1.5}
           Rotation: {x: -0, y: 180, z: 0}
-          Surface: 11
+          Surface: 22
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
@@ -543,7 +565,7 @@ MonoBehaviour:
           Center: {x: 31.279999, y: 1.85, z: -0.0000018644333}
           Size: {x: 6.2, y: 3.68, z: 1.5}
           Rotation: {x: -0, y: 270, z: 0}
-          Surface: 11
+          Surface: 22
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
@@ -648,9 +670,9 @@ MonoBehaviour:
         Shapes:
         - Shape: 0
           Center: {x: 0, y: 12.059999, z: 0}
-          Size: {x: 61.2, y: 10.8, z: 57.6}
+          Size: {x: 49.4, y: 10.8, z: 45.8}
           Rotation: {x: -0, y: 0, z: 0}
-          Surface: 6
+          Surface: 8
           Columns: 0
           ColumnStep: {x: 0, y: 0, z: 0}
           Rows: 0
@@ -1192,6 +1214,13 @@ MonoBehaviour:
         - {fileID: 2100000, guid: 10258e7161285f944a4fec2b624d50dc, type: 2}
         - {fileID: 2100000, guid: f177d50688af44649a21117d5a422c65, type: 2}
         - {fileID: 2100000, guid: 57707d42df35b3d4daa3cb7c1662eea3, type: 2}
+        - {fileID: 2100000, guid: 78cdcc9dc9fdca8438764a00215a530a, type: 2}
+        - {fileID: 2100000, guid: 6132839aa5ab20447b1a776b4baec567, type: 2}
+        - {fileID: 2100000, guid: 4ce32625e87745046bdaaceb415f6542, type: 2}
+        - {fileID: 2100000, guid: ef47ac6c8df6fdc47af622005892e703, type: 2}
+        - {fileID: 2100000, guid: be0f7f6e0fd183d4196f4a5703681b81, type: 2}
+        - {fileID: 2100000, guid: b37c3edd93e6fad448f9d5365d3f6cad, type: 2}
+        - {fileID: 2100000, guid: d65cc1b2ebcef6044adfcba7e1b2222e, type: 2}
         Collider: 0
     - rid: 778510599461535802
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
@@ -1208,3 +1237,3544 @@ MonoBehaviour:
       type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
       data:
         InstanceDatas: []
+    - rid: 778510610304336116
+      type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 8
+        NodePosition: {x: 0, y: 1240}
+        NodeCollapsed: 0
+        NodeWidth: 262
+        NodeTitle: Shopfronts, lobby and fittings
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Shapes:
+        - Shape: 0
+          Center: {x: 0, y: 0.179, z: 0}
+          Size: {x: 61.48, y: 0.085, z: 61.48}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 19
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 4.632, z: 0}
+          Size: {x: 61.22, y: 1.221, z: 61.22}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 8
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0, y: 2.14, z: -30.633}
+          Size: {x: 61.19, y: 3.89, z: 0.0001}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 22
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 0.33, z: -30.68}
+          Size: {x: 61.22, y: 0.23, z: 0.18}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 3.385, z: -30.718}
+          Size: {x: 61.22, y: 0.108, z: 0.198}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 9
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 1.14, z: -30.725}
+          Size: {x: 61.19, y: 0.027, z: 0.19}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -23, y: 2.124, z: -27.381}
+          Size: {x: 0.33, y: 3.8, z: 6.04}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 9
+          Columns: 3
+          ColumnStep: {x: 23, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 2.141, z: -24.412}
+          Size: {x: 48.94, y: 3.85, z: 0.176}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.95, y: 1.9, z: -24.55}
+          Size: {x: 0.26, y: 3.42, z: 0.334}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 13
+          ColumnStep: {x: 3.825, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -21.02, y: 3.66, z: -24.63}
+          Size: {x: 2.19, y: 0.083, z: 0.145}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 12
+          ColumnStep: {x: 3.825, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 0.76, z: -25.15}
+          Size: {x: 43.42, y: 1.08, z: 0.86}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 25
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 1.317, z: -25.149}
+          Size: {x: 43.57, y: 0.087, z: 1.01}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -20, y: 1.632, z: -25.16}
+          Size: {x: 0.72, y: 0.562, z: 0.37}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 11
+          ColumnStep: {x: 4, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -19.18, y: 1.533, z: -25.16}
+          Size: {x: 0.515, y: 0.421, z: 0.37}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 11
+          ColumnStep: {x: 4, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.14, y: 3.509, z: -28.26}
+          Size: {x: 0.044, y: 0.977, z: 0.044}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 25
+          Columns: 15
+          ColumnStep: {x: 3.87, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -27.14, y: 3.021, z: -28.26}
+          Size: {x: 0.537, y: 0.22, z: 0.537}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 15
+          ColumnStep: {x: 3.87, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -27.14, y: 2.889, z: -28.26}
+          Size: {x: 0.461, y: 0.06, z: 0.461}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 15
+          ColumnStep: {x: 3.87, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 0.618, z: -26.3}
+          Size: {x: 6.27, y: 0.797, z: 0.981}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 1.035, z: -26.3}
+          Size: {x: 6.35, y: 0.096, z: 1.09}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 0.771, z: -26.845}
+          Size: {x: 5.76, y: 0.054, z: 0.016}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -1.37, y: 1.25, z: -26.22}
+          Size: {x: 0.65, y: 0.326, z: 0.089}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 25
+          Columns: 3
+          ColumnStep: {x: 1.37, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -3.46, y: 2.113, z: -30.42}
+          Size: {x: 0.193, y: 3.81, z: 0.25}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 6.92, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -1.22, y: 1.56, z: -32.05}
+          Size: {x: 0.1, y: 2.815, z: 0.11}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 3
+          ColumnStep: {x: 1.22, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -0.163, y: 1.36, z: -32.135}
+          Size: {x: 0.061, y: 0.71, z: 0.063}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 12
+          Columns: 2
+          ColumnStep: {x: 0.326, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 2.942, z: -32.121}
+          Size: {x: 2.66, y: 0.158, z: 0.175}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 8
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 2.94, z: -32.218}
+          Size: {x: 1.86, y: 0.044, z: 0.028}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.09, y: 0.568, z: -28.859}
+          Size: {x: 2.73, y: 0.673, z: 1.166}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.09, y: 0.946, z: -28.859}
+          Size: {x: 2.829, y: 0.112, z: 1.238}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.09, y: 0.94, z: -29.488}
+          Size: {x: 2.633, y: 0.043, z: 0.022}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.09, y: 0.993, z: -28.858}
+          Size: {x: 0.738, y: 1.26, z: 0.49}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -4.329, y: 1.298, z: -28.858}
+          Size: {x: 0.585, y: 0.606, z: 0.489}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -5.768, y: 1.183, z: -28.858}
+          Size: {x: 0.474, y: 0.36, z: 0.474}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.66, y: 2.12, z: -25.173}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.66, y: 2.79, z: -25.351}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.66, y: 0.651, z: -27.71}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.66, y: 1.17, z: -27.36}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.09, y: 0.568, z: -28.859}
+          Size: {x: 2.73, y: 0.673, z: 1.166}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.09, y: 0.946, z: -28.859}
+          Size: {x: 2.829, y: 0.112, z: 1.238}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.09, y: 0.94, z: -29.488}
+          Size: {x: 2.633, y: 0.043, z: 0.022}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.09, y: 0.993, z: -28.858}
+          Size: {x: 0.738, y: 1.26, z: 0.49}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.851, y: 1.298, z: -28.858}
+          Size: {x: 0.585, y: 0.606, z: 0.489}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 4.412, y: 1.183, z: -28.858}
+          Size: {x: 0.474, y: 0.36, z: 0.474}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.66, y: 2.12, z: -25.173}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.66, y: 2.79, z: -25.351}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.66, y: 0.651, z: -27.71}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.66, y: 1.17, z: -27.36}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: -30.632998, y: 2.14, z: -0.000001825869}
+          Size: {x: 61.19, y: 3.89, z: 0.0001}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 22
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.679998, y: 0.33, z: -0.0000018286705}
+          Size: {x: 61.22, y: 0.23, z: 0.18}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.717999, y: 3.385, z: -0.0000018309355}
+          Size: {x: 61.22, y: 0.108, z: 0.198}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 9
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.724998, y: 1.14, z: -0.0000018313527}
+          Size: {x: 61.19, y: 0.027, z: 0.19}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.381, y: 2.124, z: 22.999996}
+          Size: {x: 0.33, y: 3.8, z: 6.04}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 9
+          Columns: 3
+          ColumnStep: {x: 0.0000013709068, y: 0, z: -22.999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.411999, y: 2.141, z: -0.0000014550686}
+          Size: {x: 48.94, y: 3.85, z: 0.176}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.55, y: 1.9, z: 22.949999}
+          Size: {x: 0.26, y: 3.42, z: 0.334}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 13
+          ColumnStep: {x: 0.00000022798777, y: 0, z: -3.8249998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.63, y: 3.66, z: 21.019999}
+          Size: {x: 2.19, y: 0.083, z: 0.145}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 12
+          ColumnStep: {x: 0.00000022798777, y: 0, z: -3.8249998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.149998, y: 0.76, z: -0.0000014990568}
+          Size: {x: 43.42, y: 1.08, z: 0.86}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.148998, y: 1.317, z: -0.0000014989972}
+          Size: {x: 43.57, y: 0.087, z: 1.01}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.16, y: 1.632, z: 19.999998}
+          Size: {x: 0.72, y: 0.562, z: 0.37}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 11
+          ColumnStep: {x: 0.00000023841858, y: 0, z: -3.9999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.16, y: 1.533, z: 19.179998}
+          Size: {x: 0.515, y: 0.421, z: 0.37}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 11
+          ColumnStep: {x: 0.00000023841858, y: 0, z: -3.9999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -28.26, y: 3.509, z: 27.139996}
+          Size: {x: 0.044, y: 0.977, z: 0.044}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: -3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -28.26, y: 3.021, z: 27.139996}
+          Size: {x: 0.537, y: 0.22, z: 0.537}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: -3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -28.26, y: 2.889, z: 27.139996}
+          Size: {x: 0.461, y: 0.06, z: 0.461}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: -3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.299997, y: 0.618, z: -0.0000015676021}
+          Size: {x: 6.27, y: 0.797, z: 0.981}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.299997, y: 1.035, z: -0.0000015676021}
+          Size: {x: 6.35, y: 0.096, z: 1.09}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.844997, y: 0.771, z: -0.0000016000866}
+          Size: {x: 5.76, y: 0.054, z: 0.016}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.219997, y: 1.25, z: 1.3699983}
+          Size: {x: 0.65, y: 0.326, z: 0.089}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 3
+          ColumnStep: {x: 0.000000081658364, y: 0, z: -1.3699999}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.419998, y: 2.113, z: 3.4599981}
+          Size: {x: 0.193, y: 3.81, z: 0.25}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 0.00000041246415, y: 0, z: -6.9199996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -32.05, y: 1.56, z: 1.219998}
+          Size: {x: 0.1, y: 2.815, z: 0.11}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 3
+          ColumnStep: {x: 0.00000007271767, y: 0, z: -1.2199999}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -32.135, y: 1.36, z: 0.16299808}
+          Size: {x: 0.061, y: 0.71, z: 0.063}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 12
+          Columns: 2
+          ColumnStep: {x: 0.000000019431114, y: 0, z: -0.32599998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -32.120995, y: 2.942, z: -0.0000019145607}
+          Size: {x: 2.66, y: 0.158, z: 0.175}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 8
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -32.217995, y: 2.94, z: -0.0000019203424}
+          Size: {x: 1.86, y: 0.044, z: 0.028}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.58, z: 5.0899982}
+          Size: {x: 0.109, y: 0.688, z: 0.109}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.279, z: 5.0899982}
+          Size: {x: 0.482, y: 0.075, z: 0.482}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.966, z: 5.0899982}
+          Size: {x: 1.185, y: 0.081, z: 0.733}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.294998, y: 0.999, z: 5.0899982}
+          Size: {x: 0.125, y: 0.204, z: 0.116}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.452, z: 6.013998}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.702, z: 6.013998}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.988, z: 6.2357583}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.452, z: 4.165998}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.702, z: 4.165998}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.988, z: 3.9442382}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.173, y: 2.12, z: 26.659996}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.351, y: 2.79, z: 26.659996}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.71, y: 0.651, z: 26.659996}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.36, y: 1.17, z: 26.659996}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.58, z: -5.0900016}
+          Size: {x: 0.109, y: 0.688, z: 0.109}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.279, z: -5.0900016}
+          Size: {x: 0.482, y: 0.075, z: 0.482}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.966, z: -5.0900016}
+          Size: {x: 1.185, y: 0.081, z: 0.733}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.294998, y: 0.999, z: -5.0900016}
+          Size: {x: 0.125, y: 0.204, z: 0.116}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.452, z: -4.1660013}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.702, z: -4.1660013}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.988, z: -3.9442415}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.452, z: -6.0140014}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.702, z: -6.0140014}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.988, z: -6.2357616}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.172997, y: 2.12, z: -26.66}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.350996, y: 2.79, z: -26.66}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.709995, y: 0.651, z: -26.66}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.359997, y: 1.17, z: -26.66}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0.000002678022, y: 2.14, z: 30.633}
+          Size: {x: 61.19, y: 3.89, z: 0.0001}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 22
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000026821308, y: 0.33, z: 30.68}
+          Size: {x: 61.22, y: 0.23, z: 0.18}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.000002685453, y: 3.385, z: 30.718}
+          Size: {x: 61.22, y: 0.108, z: 0.198}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 9
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000026860648, y: 1.14, z: 30.725}
+          Size: {x: 61.19, y: 0.027, z: 0.19}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 23.000002, y: 2.124, z: 27.380999}
+          Size: {x: 0.33, y: 3.8, z: 6.04}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 9
+          Columns: 3
+          ColumnStep: {x: -23, y: 0, z: 0.0000020107238}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000021341648, y: 2.141, z: 24.412}
+          Size: {x: 48.94, y: 3.85, z: 0.176}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.950003, y: 1.9, z: 24.549997}
+          Size: {x: 0.26, y: 3.42, z: 0.334}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 13
+          ColumnStep: {x: -3.825, y: 0, z: 0.00000033439213}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 21.020002, y: 3.66, z: 24.629997}
+          Size: {x: 2.19, y: 0.083, z: 0.145}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 12
+          ColumnStep: {x: -3.825, y: 0, z: 0.00000033439213}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000021986828, y: 0.76, z: 25.15}
+          Size: {x: 43.42, y: 1.08, z: 0.86}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 25
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000021985954, y: 1.317, z: 25.149}
+          Size: {x: 43.57, y: 0.087, z: 1.01}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 20.000002, y: 1.632, z: 25.159998}
+          Size: {x: 0.72, y: 0.562, z: 0.37}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 11
+          ColumnStep: {x: -4, y: 0, z: 0.0000003496911}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 19.180002, y: 1.533, z: 25.159998}
+          Size: {x: 0.515, y: 0.421, z: 0.37}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 11
+          ColumnStep: {x: -4, y: 0, z: 0.0000003496911}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.140001, y: 3.509, z: 28.259998}
+          Size: {x: 0.044, y: 0.977, z: 0.044}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 25
+          Columns: 15
+          ColumnStep: {x: -3.87, y: 0, z: 0.00000033832615}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 27.140001, y: 3.021, z: 28.259998}
+          Size: {x: 0.537, y: 0.22, z: 0.537}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 15
+          ColumnStep: {x: -3.87, y: 0, z: 0.00000033832615}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 27.140001, y: 2.889, z: 28.259998}
+          Size: {x: 0.461, y: 0.06, z: 0.461}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 15
+          ColumnStep: {x: -3.87, y: 0, z: 0.00000033832615}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.000002299219, y: 0.618, z: 26.3}
+          Size: {x: 6.27, y: 0.797, z: 0.981}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.000002299219, y: 1.035, z: 26.3}
+          Size: {x: 6.35, y: 0.096, z: 1.09}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000023468644, y: 0.771, z: 26.845}
+          Size: {x: 5.76, y: 0.054, z: 0.016}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 1.3700023, y: 1.25, z: 26.22}
+          Size: {x: 0.65, y: 0.326, z: 0.089}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 25
+          Columns: 3
+          ColumnStep: {x: -1.37, y: 0, z: 0.0000001197692}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 3.4600027, y: 2.113, z: 30.42}
+          Size: {x: 0.193, y: 3.81, z: 0.25}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: -6.92, y: 0, z: 0.00000060496563}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 1.2200029, y: 1.56, z: 32.05}
+          Size: {x: 0.1, y: 2.815, z: 0.11}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 3
+          ColumnStep: {x: -1.22, y: 0, z: 0.00000010665579}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.16300282, y: 1.36, z: 32.135}
+          Size: {x: 0.061, y: 0.71, z: 0.063}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 12
+          Columns: 2
+          ColumnStep: {x: -0.326, y: 0, z: 0.000000028499825}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.000002808107, y: 2.942, z: 32.121}
+          Size: {x: 2.66, y: 0.158, z: 0.175}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 8
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.0000028165869, y: 2.94, z: 32.218}
+          Size: {x: 1.86, y: 0.044, z: 0.028}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.0900025, y: 0.568, z: 28.859}
+          Size: {x: 2.73, y: 0.673, z: 1.166}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.0900025, y: 0.946, z: 28.859}
+          Size: {x: 2.829, y: 0.112, z: 1.238}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.0900025, y: 0.94, z: 29.488}
+          Size: {x: 2.633, y: 0.043, z: 0.022}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.0900025, y: 0.993, z: 28.858}
+          Size: {x: 0.738, y: 1.26, z: 0.49}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 4.3290024, y: 1.298, z: 28.858}
+          Size: {x: 0.585, y: 0.606, z: 0.489}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 5.7680025, y: 1.183, z: 28.858}
+          Size: {x: 0.474, y: 0.36, z: 0.474}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.660002, y: 2.12, z: 25.172998}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.660002, y: 2.79, z: 25.350998}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.660002, y: 0.651, z: 27.709997}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.660002, y: 1.17, z: 27.359999}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.089998, y: 0.568, z: 28.859}
+          Size: {x: 2.73, y: 0.673, z: 1.166}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.089998, y: 0.946, z: 28.859}
+          Size: {x: 2.829, y: 0.112, z: 1.238}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.089998, y: 0.94, z: 29.488}
+          Size: {x: 2.633, y: 0.043, z: 0.022}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.089998, y: 0.993, z: 28.858}
+          Size: {x: 0.738, y: 1.26, z: 0.49}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.8509974, y: 1.298, z: 28.858}
+          Size: {x: 0.585, y: 0.606, z: 0.489}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -4.411998, y: 1.183, z: 28.858}
+          Size: {x: 0.474, y: 0.36, z: 0.474}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.659998, y: 2.12, z: 25.173002}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.659998, y: 2.79, z: 25.351002}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.659998, y: 0.651, z: 27.710001}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.659998, y: 1.17, z: 27.360003}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 30.632998, y: 2.14, z: -0.000001825869}
+          Size: {x: 61.19, y: 3.89, z: 0.0001}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 22
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.679998, y: 0.33, z: -0.0000018286705}
+          Size: {x: 61.22, y: 0.23, z: 0.18}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.717999, y: 3.385, z: -0.0000018309355}
+          Size: {x: 61.22, y: 0.108, z: 0.198}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 9
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.724998, y: 1.14, z: -0.0000018313527}
+          Size: {x: 61.19, y: 0.027, z: 0.19}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.380997, y: 2.124, z: -23}
+          Size: {x: 0.33, y: 3.8, z: 6.04}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 9
+          Columns: 3
+          ColumnStep: {x: 0.0000013709068, y: 0, z: 22.999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.411999, y: 2.141, z: -0.0000014550686}
+          Size: {x: 48.94, y: 3.85, z: 0.176}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.549997, y: 1.9, z: -22.95}
+          Size: {x: 0.26, y: 3.42, z: 0.334}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 13
+          ColumnStep: {x: 0.00000022798777, y: 0, z: 3.8249998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.629997, y: 3.66, z: -21.02}
+          Size: {x: 2.19, y: 0.083, z: 0.145}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 12
+          ColumnStep: {x: 0.00000022798777, y: 0, z: 3.8249998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.149998, y: 0.76, z: -0.0000014990568}
+          Size: {x: 43.42, y: 1.08, z: 0.86}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.148998, y: 1.317, z: -0.0000014989972}
+          Size: {x: 43.57, y: 0.087, z: 1.01}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.159998, y: 1.632, z: -20}
+          Size: {x: 0.72, y: 0.562, z: 0.37}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 11
+          ColumnStep: {x: 0.00000023841858, y: 0, z: 3.9999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.159998, y: 1.533, z: -19.18}
+          Size: {x: 0.515, y: 0.421, z: 0.37}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 11
+          ColumnStep: {x: 0.00000023841858, y: 0, z: 3.9999998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 28.259996, y: 3.509, z: -27.14}
+          Size: {x: 0.044, y: 0.977, z: 0.044}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: 3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 28.259996, y: 3.021, z: -27.14}
+          Size: {x: 0.537, y: 0.22, z: 0.537}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: 3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 28.259996, y: 2.889, z: -27.14}
+          Size: {x: 0.461, y: 0.06, z: 0.461}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 15
+          ColumnStep: {x: 0.00000023066997, y: 0, z: 3.8699996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.299997, y: 0.618, z: -0.0000015676021}
+          Size: {x: 6.27, y: 0.797, z: 0.981}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.299997, y: 1.035, z: -0.0000015676021}
+          Size: {x: 6.35, y: 0.096, z: 1.09}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.844997, y: 0.771, z: -0.0000016000866}
+          Size: {x: 5.76, y: 0.054, z: 0.016}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.219997, y: 1.25, z: -1.3700014}
+          Size: {x: 0.65, y: 0.326, z: 0.089}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 3
+          ColumnStep: {x: 0.000000081658364, y: 0, z: 1.3699999}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.419998, y: 2.113, z: -3.4600017}
+          Size: {x: 0.193, y: 3.81, z: 0.25}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 0.00000041246415, y: 0, z: 6.9199996}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 32.049995, y: 1.56, z: -1.2200018}
+          Size: {x: 0.1, y: 2.815, z: 0.11}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 3
+          ColumnStep: {x: 0.00000007271767, y: 0, z: 1.2199999}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 32.134995, y: 1.36, z: -0.16300191}
+          Size: {x: 0.061, y: 0.71, z: 0.063}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 12
+          Columns: 2
+          ColumnStep: {x: 0.000000019431114, y: 0, z: 0.32599998}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 32.120995, y: 2.942, z: -0.0000019145607}
+          Size: {x: 2.66, y: 0.158, z: 0.175}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 8
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 32.217995, y: 2.94, z: -0.0000019203424}
+          Size: {x: 1.86, y: 0.044, z: 0.028}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.58, z: -5.0900016}
+          Size: {x: 0.109, y: 0.688, z: 0.109}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.279, z: -5.0900016}
+          Size: {x: 0.482, y: 0.075, z: 0.482}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.966, z: -5.0900016}
+          Size: {x: 1.185, y: 0.081, z: 0.733}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.294998, y: 0.999, z: -5.0900016}
+          Size: {x: 0.125, y: 0.204, z: 0.116}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.452, z: -6.0140014}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.702, z: -6.0140014}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.988, z: -6.2357616}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.452, z: -4.1660013}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.702, z: -4.1660013}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.988, z: -3.9442415}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.172997, y: 2.12, z: -26.66}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.350996, y: 2.79, z: -26.66}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.709995, y: 0.651, z: -26.66}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.359997, y: 1.17, z: -26.66}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.58, z: 5.0899982}
+          Size: {x: 0.109, y: 0.688, z: 0.109}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.279, z: 5.0899982}
+          Size: {x: 0.482, y: 0.075, z: 0.482}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.966, z: 5.0899982}
+          Size: {x: 1.185, y: 0.081, z: 0.733}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.294998, y: 0.999, z: 5.0899982}
+          Size: {x: 0.125, y: 0.204, z: 0.116}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.452, z: 4.165998}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.702, z: 4.165998}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.988, z: 3.9442382}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.452, z: 6.013998}
+          Size: {x: 0.249, y: 0.45, z: 0.296}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 8
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.702, z: 6.013998}
+          Size: {x: 0.503, y: 0.116, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.988, z: 6.2357583}
+          Size: {x: 0.076, y: 0.538, z: 0.516}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.173, y: 2.12, z: 26.659996}
+          Size: {x: 5.39, y: 3.86, z: 0.293}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.351, y: 2.79, z: 26.659996}
+          Size: {x: 2.5, y: 0.058, z: 0.106}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.71, y: 0.651, z: 26.659996}
+          Size: {x: 3.669, y: 0.867, z: 0.891}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.36, y: 1.17, z: 26.659996}
+          Size: {x: 3.669, y: 0.327, z: 0.181}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        Scale: 1
+        Seed: 1
+        Segments: 7
+    - rid: 778510610304336208
+      type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 9
+        NodePosition: {x: 0, y: 1580}
+        NodeCollapsed: 0
+        NodeWidth: 262
+        NodeTitle: Shelves and table settings
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Shapes:
+        - Shape: 0
+          Center: {x: 0, y: 2.547, z: -24.744}
+          Size: {x: 4.96, y: 1.026, z: 0.16}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0, y: 2.547, z: -24.842}
+          Size: {x: 4.72, y: 0.861, z: 0.0001}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 17
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -12.3, y: 2.135, z: -24.841}
+          Size: {x: 13.9, y: 0.078, z: 0.682}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 24.6, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -12.3, y: 2.092, z: -25.153}
+          Size: {x: 13.8, y: 0.021, z: 0.029}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 2
+          ColumnStep: {x: 24.6, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -13.19, y: 2.829, z: -24.87}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -13.19, y: 2.08, z: -24.781}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.09, y: 2.49, z: -24.793}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -4.637, y: 2.412, z: -24.793}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -4.204, y: 2.327, z: -24.793}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -3.822, y: 2.446, z: -24.793}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 13.19, y: 2.829, z: -24.87}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 13.19, y: 2.08, z: -24.781}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.09, y: 2.49, z: -24.793}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.543, y: 2.412, z: -24.793}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.976, y: 2.327, z: -24.793}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 6.358, y: 2.446, z: -24.793}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.743998, y: 2.547, z: -0.0000014748573}
+          Size: {x: 4.96, y: 1.026, z: 0.16}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: -24.841997, y: 2.547, z: -0.0000014806985}
+          Size: {x: 4.72, y: 0.861, z: 0.0001}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 18
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.841, y: 2.135, z: 12.299998}
+          Size: {x: 13.9, y: 0.078, z: 0.682}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 0.0000014662743, y: 0, z: -24.599998}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -25.153, y: 2.092, z: 12.299998}
+          Size: {x: 13.8, y: 0.021, z: 0.029}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 2
+          ColumnStep: {x: 0.0000014662743, y: 0, z: -24.599998}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.87, y: 2.829, z: 13.189998}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.781, y: 2.08, z: 13.189998}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.49, z: 5.0899982}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.412, z: 4.636998}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.327, z: 4.203998}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.446, z: 3.8219984}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.09, z: 5.382998}
+          Size: {x: 0.133, y: 0.156, z: 0.133}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.17, z: 5.382998}
+          Size: {x: 0.116, y: 0.008, z: 0.116}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.017, z: 5.382998}
+          Size: {x: 0.243, y: 0.024, z: 0.243}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.459997, y: 1.121, z: 4.854998}
+          Size: {x: 0.073, y: 0.201, z: 0.073}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.459997, y: 1.04, z: 4.854998}
+          Size: {x: 0.11, y: 0.062, z: 0.11}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.805, z: 5.0899982}
+          Size: {x: 1.04, y: 0.133, z: 0.609}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.743, z: 6.0099983}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.743, z: 4.169998}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.869999, y: 2.829, z: -13.190001}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.780998, y: 2.08, z: -13.190001}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.49, z: -5.090001}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.412, z: -5.543001}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.327, z: -5.976001}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.792997, y: 2.446, z: -6.3580008}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.09, z: -4.7970014}
+          Size: {x: 0.133, y: 0.156, z: 0.133}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.17, z: -4.7970014}
+          Size: {x: 0.116, y: 0.008, z: 0.116}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.479998, y: 1.017, z: -4.7970014}
+          Size: {x: 0.243, y: 0.024, z: 0.243}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.459997, y: 1.121, z: -5.3250012}
+          Size: {x: 0.073, y: 0.201, z: 0.073}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: -29.459997, y: 1.04, z: -5.3250012}
+          Size: {x: 0.11, y: 0.062, z: 0.11}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.295998, y: 0.805, z: -5.0900016}
+          Size: {x: 1.04, y: 0.133, z: 0.609}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.743, z: -4.1700015}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -29.279999, y: 0.743, z: -6.0100017}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0.000002163189, y: 2.547, z: 24.744}
+          Size: {x: 4.96, y: 1.026, z: 0.16}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0.0000021717565, y: 2.547, z: 24.842}
+          Size: {x: 4.72, y: 0.861, z: 0.0001}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 17
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 12.300002, y: 2.135, z: 24.840998}
+          Size: {x: 13.9, y: 0.078, z: 0.682}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: -24.6, y: 0, z: 0.0000021506003}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 12.300002, y: 2.092, z: 25.152998}
+          Size: {x: 13.8, y: 0.021, z: 0.029}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 2
+          ColumnStep: {x: -24.6, y: 0, z: 0.0000021506003}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 13.1900015, y: 2.829, z: 24.869999}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 13.1900015, y: 2.08, z: 24.780998}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 5.0900025, y: 2.49, z: 24.793}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 4.6370025, y: 2.412, z: 24.793}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 4.2040024, y: 2.327, z: 24.793}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 3.8220022, y: 2.446, z: 24.793}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 3.665, y: 0, z: -0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -13.189998, y: 2.829, z: 24.870003}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -13.189998, y: 2.08, z: 24.781002}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.089998, y: 2.49, z: 24.793}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.542998, y: 2.412, z: 24.793}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -5.9759974, y: 2.327, z: 24.793}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -6.3579974, y: 2.446, z: 24.793}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -3.665, y: 0, z: 0.00000032040447}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.743998, y: 2.547, z: -0.0000014748573}
+          Size: {x: 4.96, y: 1.026, z: 0.16}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 24.841997, y: 2.547, z: -0.0000014806985}
+          Size: {x: 4.72, y: 0.861, z: 0.0001}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 18
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.840998, y: 2.135, z: -12.300001}
+          Size: {x: 13.9, y: 0.078, z: 0.682}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 26
+          Columns: 2
+          ColumnStep: {x: 0.0000014662743, y: 0, z: 24.599998}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 25.152998, y: 2.092, z: -12.300001}
+          Size: {x: 13.8, y: 0.021, z: 0.029}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 2
+          ColumnStep: {x: 0.0000014662743, y: 0, z: 24.599998}
+          Rows: 3
+          RowStep: {x: 0, y: 0.473, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.869999, y: 2.829, z: -13.190001}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.780998, y: 2.08, z: -13.190001}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.49, z: -5.090001}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.412, z: -4.6370015}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.327, z: -4.2040014}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.446, z: -3.8220012}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.09, z: -5.3830013}
+          Size: {x: 0.133, y: 0.156, z: 0.133}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.17, z: -5.3830013}
+          Size: {x: 0.116, y: 0.008, z: 0.116}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.017, z: -5.3830013}
+          Size: {x: 0.243, y: 0.024, z: 0.243}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.459997, y: 1.121, z: -4.8550014}
+          Size: {x: 0.073, y: 0.201, z: 0.073}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.459997, y: 1.04, z: -4.8550014}
+          Size: {x: 0.11, y: 0.062, z: 0.11}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.805, z: -5.0900016}
+          Size: {x: 1.04, y: 0.133, z: 0.609}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.743, z: -6.0100017}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.743, z: -4.1700015}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: -0.00000021845102, y: 0, z: -3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.87, y: 2.829, z: 13.189998}
+          Size: {x: 17.63, y: 0.109, z: 0.366}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.781, y: 2.08, z: 13.189998}
+          Size: {x: 17.63, y: 0.118, z: 0.311}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 12
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.49, z: 5.0899982}
+          Size: {x: 0.49, y: 0.67, z: 0.317}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.412, z: 5.5429983}
+          Size: {x: 0.275, y: 0.544, z: 0.266}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.327, z: 5.975998}
+          Size: {x: 0.482, y: 0.374, z: 0.35}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.792997, y: 2.446, z: 6.357998}
+          Size: {x: 0.18, y: 0.613, z: 0.332}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 5
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.09, z: 4.796998}
+          Size: {x: 0.133, y: 0.156, z: 0.133}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.17, z: 4.796998}
+          Size: {x: 0.116, y: 0.008, z: 0.116}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.479998, y: 1.017, z: 4.796998}
+          Size: {x: 0.243, y: 0.024, z: 0.243}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.459997, y: 1.121, z: 5.324998}
+          Size: {x: 0.073, y: 0.201, z: 0.073}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 3
+          Center: {x: 29.459997, y: 1.04, z: 5.324998}
+          Size: {x: 0.11, y: 0.062, z: 0.11}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.295998, y: 0.805, z: 5.0899982}
+          Size: {x: 1.04, y: 0.133, z: 0.609}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.743, z: 4.169998}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 29.279999, y: 0.743, z: 6.0099983}
+          Size: {x: 0.468, y: 0.116, z: 0.51}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 6
+          ColumnStep: {x: 0.00000021845102, y: 0, z: 3.6649997}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        Scale: 1
+        Seed: 1
+        Segments: 8
+    - rid: 778510610304336209
+      type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 10
+        NodePosition: {x: 0, y: 1920}
+        NodeCollapsed: 0
+        NodeWidth: 262
+        NodeTitle: Offices behind the lower curtain wall
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Shapes:
+        - Shape: 0
+          Center: {x: 0, y: 6.83, z: 0}
+          Size: {x: 61.2, y: 0.329, z: 57.6}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 3
+          ColumnStep: {x: 0, y: 3.6, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 0, y: 10.04, z: 0}
+          Size: {x: 61.2, y: 0.275, z: 57.6}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 8
+          Columns: 3
+          ColumnStep: {x: 0, y: 3.6, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0, y: 12.06, z: -28.785}
+          Size: {x: 61.2, y: 10.8, z: 0.0001}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 28
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -26.1, y: 12.06, z: -25.74}
+          Size: {x: 0.135, y: 10.8, z: 5.69}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 9
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.8375, y: 7.393, z: -26.509998}
+          Size: {x: 0.29, y: 0.797, z: 0.56}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.8375, y: 7.808, z: -26.509998}
+          Size: {x: 3.026, y: 0.11, z: 0.985}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 23
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.8375, y: 8.194, z: -26.264}
+          Size: {x: 1.035, y: 0.692, z: 0.085}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 25
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -23.8305, y: 8.032, z: -26.625}
+          Size: {x: 0.467, y: 0.394, z: 0.511}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 9
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.6015, y: 7.542, z: -25.675999}
+          Size: {x: 0.6, y: 1.114, z: 0.394}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.8375, y: 9.674, z: -25.325998}
+          Size: {x: 2.812, y: 0.061, z: 0.396}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 24
+          Columns: 8
+          ColumnStep: {x: 6.525, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -22.362501, y: 9.288, z: -28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -9.7875, y: 8.441, z: -22.984}
+          Size: {x: 6.32, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -9.3125, y: 9.288, z: -28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 3.7375, y: 9.288, z: -28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 9.7875, y: 8.441, z: -22.984}
+          Size: {x: 6.32, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 16.7875, y: 9.288, z: -28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 0, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: -30.585, y: 12.06, z: -0.0000018230081}
+          Size: {x: 57.6, y: 10.8, z: 0.0001}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 28
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.54, y: 12.06, z: 24.299995}
+          Size: {x: 0.135, y: 10.8, z: 5.69}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 8
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -28.31, y: 7.393, z: 20.828568}
+          Size: {x: 0.29, y: 0.797, z: 0.56}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -28.31, y: 7.808, z: 20.828568}
+          Size: {x: 3.026, y: 0.11, z: 0.985}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 23
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -28.064001, y: 8.194, z: 20.828568}
+          Size: {x: 1.035, y: 0.692, z: 0.085}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 25
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -28.425001, y: 8.032, z: 21.821568}
+          Size: {x: 0.467, y: 0.394, z: 0.511}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 9
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.476, y: 7.542, z: 20.592567}
+          Size: {x: 0.6, y: 1.114, z: 0.394}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -27.126, y: 9.674, z: 20.82857}
+          Size: {x: 2.812, y: 0.061, z: 0.396}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 24
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: -6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.374, y: 9.288, z: 20.353567}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.784, y: 8.441, z: 13.885712}
+          Size: {x: 6.737857, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.373999, y: 9.288, z: 6.4678545}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -24.783998, y: 8.441, z: -6.9428577}
+          Size: {x: 6.737857, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.373999, y: 9.288, z: -7.417858}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -30.373997, y: 9.288, z: -21.303572}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 90, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 0.0000025164645, y: 12.06, z: 28.785}
+          Size: {x: 61.2, y: 10.8, z: 0.0001}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 28
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 26.100002, y: 12.06, z: 25.739998}
+          Size: {x: 0.135, y: 10.8, z: 5.69}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 9
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.837502, y: 7.393, z: 26.509996}
+          Size: {x: 0.29, y: 0.797, z: 0.56}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.837502, y: 7.808, z: 26.509996}
+          Size: {x: 3.026, y: 0.11, z: 0.985}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 23
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.837502, y: 8.194, z: 26.263998}
+          Size: {x: 1.035, y: 0.692, z: 0.085}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 25
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 23.830502, y: 8.032, z: 26.624998}
+          Size: {x: 0.467, y: 0.394, z: 0.511}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 9
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.601501, y: 7.542, z: 25.675997}
+          Size: {x: 0.6, y: 1.114, z: 0.394}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.837502, y: 9.674, z: 25.325996}
+          Size: {x: 2.812, y: 0.061, z: 0.396}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 24
+          Columns: 8
+          ColumnStep: {x: -6.525, y: 0, z: 0.0000005704336}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.837502, y: 8.441, z: 22.983997}
+          Size: {x: 6.32, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 22.362503, y: 9.288, z: 28.573997}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 9.312503, y: 9.288, z: 28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 3.262502, y: 8.441, z: 22.984}
+          Size: {x: 6.32, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -3.7374976, y: 9.288, z: 28.574}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -16.312498, y: 8.441, z: 22.984001}
+          Size: {x: 6.32, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: -16.787498, y: 9.288, z: 28.574001}
+          Size: {x: 5.5750003, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 180, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 8
+          Center: {x: 30.585, y: 12.06, z: -0.0000018230081}
+          Size: {x: 57.6, y: 10.8, z: 0.0001}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 28
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.539997, y: 12.06, z: -24.3}
+          Size: {x: 0.135, y: 10.8, z: 5.69}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 8
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 28.309996, y: 7.393, z: -20.828571}
+          Size: {x: 0.29, y: 0.797, z: 0.56}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 28.309996, y: 7.808, z: -20.828571}
+          Size: {x: 3.026, y: 0.11, z: 0.985}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 23
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 28.063997, y: 8.194, z: -20.828571}
+          Size: {x: 1.035, y: 0.692, z: 0.085}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 25
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 28.424997, y: 8.032, z: -21.821571}
+          Size: {x: 0.467, y: 0.394, z: 0.511}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 9
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.475996, y: 7.542, z: -20.592571}
+          Size: {x: 0.6, y: 1.114, z: 0.394}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 27.125998, y: 9.674, z: -20.828571}
+          Size: {x: 2.812, y: 0.061, z: 0.396}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 24
+          Columns: 7
+          ColumnStep: {x: 0.0000004138265, y: 0, z: 6.9428563}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.373997, y: 9.288, z: -20.35357}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.783998, y: 8.441, z: -6.9428577}
+          Size: {x: 6.737857, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.373999, y: 9.288, z: -6.4678583}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.373999, y: 9.288, z: 7.4178543}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 24.784, y: 8.441, z: 13.885712}
+          Size: {x: 6.737857, y: 2.974, z: 0.09}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 27
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 30.374, y: 9.288, z: 21.303568}
+          Size: {x: 5.992857, y: 0.975, z: 0.04}
+          Rotation: {x: 0, y: 270, z: 0}
+          Surface: 13
+          Columns: 1
+          ColumnStep: {x: 0, y: 0, z: 0}
+          Rows: 3
+          RowStep: {x: 0, y: 3.6, z: 0}
+          Variation: 0
+        Scale: 1
+        Seed: 1
+        Segments: 6

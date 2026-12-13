@@ -18,6 +18,7 @@ MonoBehaviour:
     - rid: 778510599461536004
     - rid: 778510599461536005
     - rid: 778510599461536006
+    - rid: 778510610304336244
     Edges:
     - FromNodeId: 2
       FromPort: Geometry
@@ -31,9 +32,20 @@ MonoBehaviour:
       FromPort: Results
       ToNodeId: 4
       ToPort: Value
-    NextNodeId: 5
+    - FromNodeId: 5
+      FromPort: Geometry
+      ToNodeId: 1
+      ToPort: Sources
+    NextNodeId: 6
     Variables: []
-  ContentVersion: 6
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+  ContentVersion: 7
   references:
     version: 2
     RefIds:
@@ -66,7 +78,7 @@ MonoBehaviour:
         Shapes:
         - Shape: 0
           Center: {x: 0, y: 6.08, z: 0}
-          Size: {x: 17.6, y: 1.41, z: 96}
+          Size: {x: 26.82, y: 1.41, z: 96}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 6
           Columns: 0
@@ -76,7 +88,7 @@ MonoBehaviour:
           Variation: 0
         - Shape: 0
           Center: {x: 0, y: 6.89, z: 0}
-          Size: {x: 17.4, y: 0.22, z: 96}
+          Size: {x: 26.619999, y: 0.22, z: 96}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 7
           Columns: 0
@@ -95,32 +107,32 @@ MonoBehaviour:
           RowStep: {x: 0, y: 0, z: 0}
           Variation: 0
         - Shape: 0
-          Center: {x: -8.54, y: 7.37, z: 0}
+          Center: {x: -13.15, y: 7.37, z: 0}
           Size: {x: 0.53, y: 0.94, z: 96}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 6
           Columns: 2
-          ColumnStep: {x: 17.08, y: 0, z: 0}
+          ColumnStep: {x: 26.3, y: 0, z: 0}
           Rows: 0
           RowStep: {x: 0, y: 0, z: 0}
           Variation: 0
         - Shape: 0
-          Center: {x: -8.55, y: 7.94, z: 0}
+          Center: {x: -13.16, y: 7.94, z: 0}
           Size: {x: 0.19, y: 0.17, z: 96}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 8
           Columns: 2
-          ColumnStep: {x: 17.1, y: 0, z: 0}
+          ColumnStep: {x: 26.32, y: 0, z: 0}
           Rows: 0
           RowStep: {x: 0, y: 0, z: 0}
           Variation: 0
         - Shape: 0
-          Center: {x: -7.82, y: 7.006, z: 0}
+          Center: {x: -12.43, y: 7.006, z: 0}
           Size: {x: 0.182, y: 0.012, z: 96}
           Rotation: {x: -0, y: 0, z: 0}
           Surface: 9
           Columns: 2
-          ColumnStep: {x: 15.64, y: 0, z: 0}
+          ColumnStep: {x: 24.86, y: 0, z: 0}
           Rows: 0
           RowStep: {x: 0, y: 0, z: 0}
           Variation: 0
@@ -494,3 +506,40 @@ MonoBehaviour:
       type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
       data:
         InstanceDatas: []
+    - rid: 778510610304336244
+      type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 5
+        NodePosition: {x: 0, y: 430}
+        NodeCollapsed: 0
+        NodeWidth: 262
+        NodeTitle: Outside lanes and turning apron
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Shapes:
+        - Shape: 0
+          Center: {x: -8.106, y: 7.022, z: -44}
+          Size: {x: 0.142, y: 0.013, z: 3.69}
+          Rotation: {x: -0, y: 0, z: 0}
+          Surface: 9
+          Columns: 12
+          ColumnStep: {x: 0, y: 0, z: 8}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        - Shape: 0
+          Center: {x: 8.106, y: 7.022, z: -44}
+          Size: {x: 0.142, y: 0.013, z: 3.69}
+          Rotation: {x: -0, y: 0, z: 0}
+          Surface: 9
+          Columns: 12
+          ColumnStep: {x: 0, y: 0, z: 8}
+          Rows: 0
+          RowStep: {x: 0, y: 0, z: 0}
+          Variation: 0
+        Scale: 1
+        Seed: 1
+        Segments: 8

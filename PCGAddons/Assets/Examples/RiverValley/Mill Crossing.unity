@@ -155,6 +155,7 @@ MonoBehaviour:
   Parent: {fileID: 1055833715}
   Groups: []
   Items: []
+  GeneratedMeshes: []
 --- !u!114 &1055833714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,6 +416,10 @@ MonoBehaviour:
       ToPort: Instances
     NextNodeId: 36
     Variables: []
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
   Variables: []
   InstanceMakerComponents:
   - {fileID: 1055833713}
@@ -456,6 +461,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 4
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805796
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -482,6 +489,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 0
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805798
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -508,6 +517,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 1
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805800
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -534,6 +545,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 2
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805802
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -560,6 +573,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 3
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805804
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -586,6 +601,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 7
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805806
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -612,6 +629,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 8
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805808
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -638,6 +657,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 9
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805810
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -664,6 +685,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 10
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805812
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -690,6 +713,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 11
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805814
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -716,6 +741,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 12
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805816
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -742,6 +769,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 13
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805818
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -768,6 +797,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 14
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805820
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -794,6 +825,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 15
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805822
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -820,6 +853,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 16
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805824
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -846,6 +881,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 17
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510598452805826
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
@@ -872,6 +909,8 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 18
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
 --- !u!4 &1055833715
 Transform:
   m_ObjectHideFlags: 0

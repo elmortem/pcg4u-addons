@@ -1,0 +1,8 @@
+{
+	"name": "PCG.Meridian.Network.Tests",
+	"rootNamespace": "PCG.Geometry.Examples.Tests",
+	"references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "PCG", "PCG.Editors", "PCG.Meridian", "PCG.Meridian.Editor", "PCG.Meridian.Network", "PCG.Meridian.Network.Editor", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Polygons", "PCG.Splines", "PCG.Splines.Editor", "UniTask", "Unity.Mathematics", "Unity.Splines"],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

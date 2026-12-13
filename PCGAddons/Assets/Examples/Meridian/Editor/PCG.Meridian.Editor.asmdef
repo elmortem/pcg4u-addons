@@ -1,6 +1,6 @@
 {
 	"name": "PCG.Meridian.Editor",
 	"rootNamespace": "PCG.Geometry.Examples",
-	"references": ["PCG", "PCG.Meridian", "PCG.Splines", "PCG.Splines.Editor", "Unity.Splines", "Unity.Mathematics", "UniTask"],
+	"references": ["PCG", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Meridian", "PCG.Splines", "PCG.Splines.Editor", "Unity.Splines", "Unity.Mathematics", "UniTask"],
 	"includePlatforms": ["Editor"]
 }

@@ -10,6 +10,8 @@ namespace PCG.Geometry.Examples
 	public sealed class DistrictGridNodeExecutor : PcgAsyncPreviewNodeExecutor<DistrictGridNode>, IPointsCount
 	{
 		public PcgOutput<PcgPointCloud> Results;
+		public PcgOutput<global::PCG.Splines.PcgSplineSet> Lanes;
+		public PcgOutput<float> TrafficScale;
 		public override bool IsEmpty => Results.Value == null;
 		public int PointsCount => IsEmpty ? 0 : Results.Value.Count;
 
@@ -31,12 +33,15 @@ namespace PCG.Geometry.Examples
 			int radius = Data.HubRadius;
 			var center = Data.Downtown;
 			float falloff = Data.Falloff;
+			var paths = new DistrictPaths(pitch);
 			using var lease = Results.RentLease(0);
 			await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 			{
-				DistrictGrid.Build(polygon, seed, origin, pitch, radius, center, falloff, rules, lease.Value, ct);
+				DistrictGrid.Build(polygon, seed, origin, pitch, radius, center, falloff, rules, lease.Value, ct, paths);
 			}, ct);
 			ct.ThrowIfCancellationRequested();
+			Lanes.Value = paths.Finish(lease.Value);
+			TrafficScale.Value = Data.Traffic;
 			lease.Publish();
 		}
 

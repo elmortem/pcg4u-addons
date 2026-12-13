@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -700,6 +700,19 @@ MonoBehaviour:
     - rid: 778510599461536101
     - rid: 778510599461536102
     - rid: 778510599461536103
+    - rid: 778510610304335877
+    - rid: 778510610304335878
+    - rid: 778510610304335879
+    - rid: 778510610304335880
+    - rid: 778510610304335881
+    - rid: 778510610304335882
+    - rid: 778510610304335883
+    - rid: 778510610304336238
+    - rid: 778510610304336239
+    - rid: 778510610304336240
+    - rid: 778510610304336241
+    - rid: 778510610304336242
+    - rid: 778510610304336243
     Edges:
     - FromNodeId: 2
       FromPort: Results
@@ -709,10 +722,6 @@ MonoBehaviour:
       FromPort: o5
       ToNodeId: 5
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 5
-      ToPort: Sites
     - FromNodeId: 5
       FromPort: Results
       ToNodeId: 1
@@ -721,10 +730,6 @@ MonoBehaviour:
       FromPort: o7
       ToNodeId: 7
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 7
-      ToPort: Sites
     - FromNodeId: 7
       FromPort: Results
       ToNodeId: 1
@@ -733,10 +738,6 @@ MonoBehaviour:
       FromPort: o13
       ToNodeId: 9
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 9
-      ToPort: Sites
     - FromNodeId: 9
       FromPort: Results
       ToNodeId: 1
@@ -745,10 +746,6 @@ MonoBehaviour:
       FromPort: o4
       ToNodeId: 11
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 11
-      ToPort: Sites
     - FromNodeId: 11
       FromPort: Results
       ToNodeId: 1
@@ -757,10 +754,6 @@ MonoBehaviour:
       FromPort: o4
       ToNodeId: 13
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 13
-      ToPort: Sites
     - FromNodeId: 13
       FromPort: Results
       ToNodeId: 1
@@ -769,10 +762,6 @@ MonoBehaviour:
       FromPort: o4
       ToNodeId: 15
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 15
-      ToPort: Sites
     - FromNodeId: 15
       FromPort: Results
       ToNodeId: 1
@@ -781,10 +770,6 @@ MonoBehaviour:
       FromPort: o4
       ToNodeId: 17
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 17
-      ToPort: Sites
     - FromNodeId: 17
       FromPort: Results
       ToNodeId: 1
@@ -793,10 +778,6 @@ MonoBehaviour:
       FromPort: o7
       ToNodeId: 19
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 19
-      ToPort: Sites
     - FromNodeId: 19
       FromPort: Results
       ToNodeId: 1
@@ -805,10 +786,6 @@ MonoBehaviour:
       FromPort: o5
       ToNodeId: 21
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 21
-      ToPort: Sites
     - FromNodeId: 21
       FromPort: Results
       ToNodeId: 1
@@ -817,10 +794,6 @@ MonoBehaviour:
       FromPort: o13
       ToNodeId: 23
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 23
-      ToPort: Sites
     - FromNodeId: 23
       FromPort: Results
       ToNodeId: 1
@@ -829,10 +802,6 @@ MonoBehaviour:
       FromPort: o13
       ToNodeId: 25
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 25
-      ToPort: Sites
     - FromNodeId: 25
       FromPort: Results
       ToNodeId: 1
@@ -841,10 +810,6 @@ MonoBehaviour:
       FromPort: o13
       ToNodeId: 27
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 27
-      ToPort: Sites
     - FromNodeId: 27
       FromPort: Results
       ToNodeId: 1
@@ -853,10 +818,6 @@ MonoBehaviour:
       FromPort: o13
       ToNodeId: 29
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 29
-      ToPort: Sites
     - FromNodeId: 29
       FromPort: Results
       ToNodeId: 1
@@ -865,10 +826,6 @@ MonoBehaviour:
       FromPort: o9
       ToNodeId: 31
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 31
-      ToPort: Sites
     - FromNodeId: 31
       FromPort: Results
       ToNodeId: 1
@@ -877,10 +834,6 @@ MonoBehaviour:
       FromPort: o8
       ToNodeId: 33
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 33
-      ToPort: Sites
     - FromNodeId: 33
       FromPort: Results
       ToNodeId: 1
@@ -889,10 +842,6 @@ MonoBehaviour:
       FromPort: o11
       ToNodeId: 35
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 35
-      ToPort: Sites
     - FromNodeId: 35
       FromPort: Results
       ToNodeId: 1
@@ -901,10 +850,6 @@ MonoBehaviour:
       FromPort: o6
       ToNodeId: 37
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 37
-      ToPort: Sites
     - FromNodeId: 37
       FromPort: Results
       ToNodeId: 1
@@ -913,10 +858,6 @@ MonoBehaviour:
       FromPort: o7
       ToNodeId: 39
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 39
-      ToPort: Sites
     - FromNodeId: 39
       FromPort: Results
       ToNodeId: 1
@@ -925,10 +866,6 @@ MonoBehaviour:
       FromPort: o8
       ToNodeId: 41
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 41
-      ToPort: Sites
     - FromNodeId: 41
       FromPort: Results
       ToNodeId: 1
@@ -937,10 +874,6 @@ MonoBehaviour:
       FromPort: o8
       ToNodeId: 43
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 43
-      ToPort: Sites
     - FromNodeId: 43
       FromPort: Results
       ToNodeId: 1
@@ -949,10 +882,6 @@ MonoBehaviour:
       FromPort: o6
       ToNodeId: 45
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 45
-      ToPort: Sites
     - FromNodeId: 45
       FromPort: Results
       ToNodeId: 1
@@ -961,10 +890,6 @@ MonoBehaviour:
       FromPort: o8
       ToNodeId: 47
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 47
-      ToPort: Sites
     - FromNodeId: 47
       FromPort: Results
       ToNodeId: 1
@@ -973,10 +898,6 @@ MonoBehaviour:
       FromPort: o7
       ToNodeId: 49
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 49
-      ToPort: Sites
     - FromNodeId: 49
       FromPort: Results
       ToNodeId: 1
@@ -985,10 +906,6 @@ MonoBehaviour:
       FromPort: o7
       ToNodeId: 51
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 51
-      ToPort: Sites
     - FromNodeId: 51
       FromPort: Results
       ToNodeId: 1
@@ -997,16 +914,238 @@ MonoBehaviour:
       FromPort: o8
       ToNodeId: 53
       ToPort: Model
-    - FromNodeId: 3
-      FromPort: Results
-      ToNodeId: 53
-      ToPort: Sites
     - FromNodeId: 53
       FromPort: Results
       ToNodeId: 1
       ToPort: Instances
-    NextNodeId: 54
+    - FromNodeId: 54
+      FromPort: Results
+      ToNodeId: 56
+      ToPort: Boundary
+    - FromNodeId: 55
+      FromPort: Results
+      ToNodeId: 56
+      ToPort: Centerlines
+    - FromNodeId: 3
+      FromPort: Results
+      ToNodeId: 56
+      ToPort: Existing
+    - FromNodeId: 3
+      FromPort: Lanes
+      ToNodeId: 56
+      ToPort: ExistingLanes
+    - FromNodeId: 3
+      FromPort: TrafficScale
+      ToNodeId: 56
+      ToPort: Traffic
+    - FromNodeId: 56
+      FromPort: Geometry
+      ToNodeId: 57
+      ToPort: Geometry
+    - FromNodeId: 57
+      FromPort: Results
+      ToNodeId: 58
+      ToPort: Model
+    - FromNodeId: 58
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 59
+      FromPort: o1000
+      ToNodeId: 60
+      ToPort: Model
+    - FromNodeId: 60
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 5
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 7
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 9
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 11
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 13
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 15
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 17
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 19
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 21
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 23
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 23
+      ToPort: Lanes
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 25
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 25
+      ToPort: Lanes
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 27
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 27
+      ToPort: Lanes
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 29
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 29
+      ToPort: Lanes
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 31
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 33
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 35
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 37
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 39
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 41
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 43
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 45
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 47
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 49
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 51
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 53
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 58
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 60
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 60
+      ToPort: Lanes
+    - FromNodeId: 61
+      FromPort: o1000
+      ToNodeId: 62
+      ToPort: Model
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 62
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 62
+      ToPort: Lanes
+    - FromNodeId: 62
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 63
+      FromPort: o1000
+      ToNodeId: 64
+      ToPort: Model
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 64
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 64
+      ToPort: Lanes
+    - FromNodeId: 64
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    - FromNodeId: 65
+      FromPort: o1000
+      ToNodeId: 66
+      ToPort: Model
+    - FromNodeId: 56
+      FromPort: Results
+      ToNodeId: 66
+      ToPort: Sites
+    - FromNodeId: 56
+      FromPort: Lanes
+      ToNodeId: 66
+      ToPort: Lanes
+    - FromNodeId: 66
+      FromPort: Results
+      ToNodeId: 1
+      ToPort: Instances
+    NextNodeId: 67
     Variables: []
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+    - Library: com.elmortem.pcg.splines
+      Format: 1
+      Version: 0.1.0
   Variables: []
   InstanceMakerComponents:
   - {fileID: 1697402666}
@@ -1018,7 +1157,7 @@ MonoBehaviour:
       type: {class: ResultNode, ns: PCG, asm: PCG}
       data:
         NodeId: 1
-        NodePosition: {x: 1695, y: 87}
+        NodePosition: {x: 2180, y: 87}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Result
@@ -1241,6 +1380,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1257,6 +1402,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 1
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1273,6 +1424,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1289,6 +1446,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1305,6 +1468,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1321,6 +1490,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1337,6 +1512,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1353,6 +1534,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1369,6 +1556,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1385,6 +1578,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1401,6 +1600,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1417,6 +1622,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.68, y: 1.12}
@@ -1433,6 +1644,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.64, y: 1.03}
@@ -1449,6 +1666,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.82, y: 1.38}
@@ -1465,6 +1688,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.76, y: 1.09}
@@ -1481,6 +1710,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.82, y: 1.38}
@@ -1497,6 +1732,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.76, y: 1.09}
@@ -1513,6 +1754,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 0
+          Corner: 0
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
           QuarterTurn: 1
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0.57, y: 0.71}
@@ -1529,6 +1776,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 30
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 1
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 9, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1545,6 +1798,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 30
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 1
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 12, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1561,6 +1820,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 30
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 1
+          Landing: 0
           QuarterTurn: 0
           Jitter: {x: 9, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1577,6 +1842,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 22.8}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1593,6 +1864,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 22.8}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1609,6 +1886,12 @@ MonoBehaviour:
           Step: {x: 22.8, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1625,6 +1908,12 @@ MonoBehaviour:
           Step: {x: 22.8, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1641,6 +1930,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 22.8}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1657,6 +1952,12 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 22.8}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1673,6 +1974,12 @@ MonoBehaviour:
           Step: {x: 22.8, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1689,6 +1996,12 @@ MonoBehaviour:
           Step: {x: 22.8, y: 0, z: 0}
           Slope: 0
           Traffic: 1
+          Corner: 0
+          Path: []
+          Straight: 1
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1705,6 +2018,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 2.033934
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: 135.5, y: 14.025, z: 10.5}
+          - {x: 132.43234, y: 14.019926, z: 10.537647}
+          - {x: 129.36655, y: 14.004919, z: 10.650568}
+          - {x: 126.30443, y: 13.980299, z: 10.838693}
+          - {x: 123.247856, y: 13.946386, z: 11.10191}
+          - {x: 120.19866, y: 13.9035015, z: 11.440058}
+          - {x: 117.15869, y: 13.851965, z: 11.852936}
+          - {x: 114.12976, y: 13.792097, z: 12.340295}
+          - {x: 111.11371, y: 13.724218, z: 12.90184}
+          - {x: 108.11234, y: 13.648649, z: 13.537233}
+          - {x: 105.12748, y: 13.56571, z: 14.246094}
+          - {x: 102.160904, y: 13.475721, z: 15.027992}
+          - {x: 99.21442, y: 13.379004, z: 15.882458}
+          - {x: 96.28978, y: 13.275877, z: 16.808977}
+          - {x: 93.38877, y: 13.166662, z: 17.806992}
+          - {x: 90.51312, y: 13.05168, z: 18.8759}
+          - {x: 87.66457, y: 12.93125, z: 20.015059}
+          - {x: 84.84483, y: 12.805693, z: 21.22378}
+          - {x: 82.05561, y: 12.675329, z: 22.501339}
+          - {x: 79.298584, y: 12.54048, z: 23.846962}
+          - {x: 76.57541, y: 12.401464, z: 25.259842}
+          - {x: 73.887726, y: 12.258604, z: 26.739126}
+          - {x: 71.23716, y: 12.112219, z: 28.283924}
+          - {x: 68.6253, y: 11.962629, z: 29.893305}
+          - {x: 66.05372, y: 11.810156, z: 31.566298}
+          - {x: 63.523975, y: 11.655119, z: 33.3019}
+          - {x: 61.037586, y: 11.497839, z: 35.09906}
+          - {x: 58.59605, y: 11.338636, z: 36.956696}
+          - {x: 56.20084, y: 11.177832, z: 38.87369}
+          - {x: 53.853394, y: 11.015745, z: 40.848896}
+          - {x: 51.55513, y: 10.852697, z: 42.88111}
+          - {x: 49.30743, y: 10.689009, z: 44.969116}
+          - {x: 47.111652, y: 10.525, z: 47.111652}
+          - {x: 44.969116, y: 10.360991, z: 49.30743}
+          - {x: 42.88111, y: 10.197302, z: 51.55513}
+          - {x: 40.848896, y: 10.034254, z: 53.853394}
+          - {x: 38.87369, y: 9.872168, z: 56.20084}
+          - {x: 36.956696, y: 9.711363, z: 58.59605}
+          - {x: 35.09906, y: 9.55216, z: 61.037586}
+          - {x: 33.3019, y: 9.39488, z: 63.523975}
+          - {x: 31.566298, y: 9.239843, z: 66.05372}
+          - {x: 29.893305, y: 9.08737, z: 68.6253}
+          - {x: 28.283924, y: 8.93778, z: 71.23716}
+          - {x: 26.739126, y: 8.791395, z: 73.887726}
+          - {x: 25.259842, y: 8.648535, z: 76.57541}
+          - {x: 23.846962, y: 8.50952, z: 79.298584}
+          - {x: 22.501339, y: 8.37467, z: 82.05561}
+          - {x: 21.22378, y: 8.244307, z: 84.84483}
+          - {x: 20.015059, y: 8.11875, z: 87.66457}
+          - {x: 18.8759, y: 7.99832, z: 90.51312}
+          - {x: 17.806992, y: 7.8833375, z: 93.38877}
+          - {x: 16.808977, y: 7.7741227, z: 96.28978}
+          - {x: 15.882458, y: 7.670996, z: 99.21442}
+          - {x: 15.027992, y: 7.5742784, z: 102.160904}
+          - {x: 14.246094, y: 7.4842896, z: 105.12748}
+          - {x: 13.537233, y: 7.4013505, z: 108.11234}
+          - {x: 12.90184, y: 7.3257813, z: 111.11371}
+          - {x: 12.340295, y: 7.2579026, z: 114.12976}
+          - {x: 11.852936, y: 7.198035, z: 117.15869}
+          - {x: 11.440058, y: 7.146498, z: 120.19866}
+          - {x: 11.10191, y: 7.1036134, z: 123.247856}
+          - {x: 10.838693, y: 7.0697007, z: 126.30443}
+          - {x: 10.650568, y: 7.0450807, z: 129.36655}
+          - {x: 10.537647, y: 7.0300736, z: 132.43234}
+          - {x: 10.5, y: 7.025, z: 135.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1721,6 +2105,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: -2.033934
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: -10.5, y: 7.0249996, z: 135.5}
+          - {x: -10.537647, y: 7.030073, z: 132.43234}
+          - {x: -10.650568, y: 7.04508, z: 129.36655}
+          - {x: -10.838693, y: 7.0697002, z: 126.30443}
+          - {x: -11.10191, y: 7.103613, z: 123.247856}
+          - {x: -11.440058, y: 7.1464977, z: 120.19866}
+          - {x: -11.852936, y: 7.1980343, z: 117.15869}
+          - {x: -12.340295, y: 7.257902, z: 114.12976}
+          - {x: -12.90184, y: 7.325781, z: 111.11371}
+          - {x: -13.537233, y: 7.40135, z: 108.11234}
+          - {x: -14.246094, y: 7.484289, z: 105.12748}
+          - {x: -15.027992, y: 7.574278, z: 102.160904}
+          - {x: -15.882458, y: 7.6709957, z: 99.21442}
+          - {x: -16.808977, y: 7.774122, z: 96.28978}
+          - {x: -17.806992, y: 7.883337, z: 93.38877}
+          - {x: -18.8759, y: 7.9983196, z: 90.51312}
+          - {x: -20.015059, y: 8.11875, z: 87.66457}
+          - {x: -21.22378, y: 8.244307, z: 84.84483}
+          - {x: -22.501339, y: 8.37467, z: 82.05561}
+          - {x: -23.846962, y: 8.50952, z: 79.298584}
+          - {x: -25.259842, y: 8.648535, z: 76.57541}
+          - {x: -26.739126, y: 8.791395, z: 73.887726}
+          - {x: -28.283924, y: 8.93778, z: 71.23716}
+          - {x: -29.893305, y: 9.08737, z: 68.6253}
+          - {x: -31.566298, y: 9.239843, z: 66.05372}
+          - {x: -33.3019, y: 9.39488, z: 63.523975}
+          - {x: -35.09906, y: 9.55216, z: 61.037586}
+          - {x: -36.956696, y: 9.711363, z: 58.59605}
+          - {x: -38.87369, y: 9.872168, z: 56.20084}
+          - {x: -40.848896, y: 10.034254, z: 53.853394}
+          - {x: -42.88111, y: 10.197302, z: 51.55513}
+          - {x: -44.969116, y: 10.360991, z: 49.30743}
+          - {x: -47.111652, y: 10.525, z: 47.111652}
+          - {x: -49.30743, y: 10.689009, z: 44.969116}
+          - {x: -51.55513, y: 10.852697, z: 42.88111}
+          - {x: -53.853394, y: 11.015745, z: 40.848896}
+          - {x: -56.20084, y: 11.177832, z: 38.87369}
+          - {x: -58.59605, y: 11.338636, z: 36.956696}
+          - {x: -61.037586, y: 11.497839, z: 35.09906}
+          - {x: -63.523975, y: 11.655119, z: 33.3019}
+          - {x: -66.05372, y: 11.810156, z: 31.566298}
+          - {x: -68.6253, y: 11.962629, z: 29.893305}
+          - {x: -71.23716, y: 12.112219, z: 28.283924}
+          - {x: -73.887726, y: 12.258604, z: 26.739126}
+          - {x: -76.57541, y: 12.401464, z: 25.259842}
+          - {x: -79.298584, y: 12.54048, z: 23.846962}
+          - {x: -82.05561, y: 12.675329, z: 22.501339}
+          - {x: -84.84483, y: 12.805693, z: 21.22378}
+          - {x: -87.66457, y: 12.93125, z: 20.015059}
+          - {x: -90.51312, y: 13.05168, z: 18.8759}
+          - {x: -93.38877, y: 13.166662, z: 17.806992}
+          - {x: -96.28978, y: 13.275877, z: 16.808977}
+          - {x: -99.21442, y: 13.379004, z: 15.882458}
+          - {x: -102.160904, y: 13.475721, z: 15.027992}
+          - {x: -105.12748, y: 13.56571, z: 14.246094}
+          - {x: -108.11234, y: 13.648649, z: 13.537233}
+          - {x: -111.11371, y: 13.724218, z: 12.90184}
+          - {x: -114.12976, y: 13.792097, z: 12.340295}
+          - {x: -117.15869, y: 13.851965, z: 11.852936}
+          - {x: -120.19866, y: 13.9035015, z: 11.440058}
+          - {x: -123.247856, y: 13.946386, z: 11.10191}
+          - {x: -126.30443, y: 13.980299, z: 10.838693}
+          - {x: -129.36655, y: 14.004919, z: 10.650568}
+          - {x: -132.43234, y: 14.019926, z: 10.537647}
+          - {x: -135.5, y: 14.025, z: 10.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1737,6 +2192,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 2.824704
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: 135.5, y: 14.025, z: 10.5}
+          - {x: 132.43234, y: 14.019926, z: 10.537647}
+          - {x: 129.36655, y: 14.004919, z: 10.650568}
+          - {x: 126.30443, y: 13.980299, z: 10.838693}
+          - {x: 123.247856, y: 13.946386, z: 11.10191}
+          - {x: 120.19866, y: 13.9035015, z: 11.440058}
+          - {x: 117.15869, y: 13.851965, z: 11.852936}
+          - {x: 114.12976, y: 13.792097, z: 12.340295}
+          - {x: 111.11371, y: 13.724218, z: 12.90184}
+          - {x: 108.11234, y: 13.648649, z: 13.537233}
+          - {x: 105.12748, y: 13.56571, z: 14.246094}
+          - {x: 102.160904, y: 13.475721, z: 15.027992}
+          - {x: 99.21442, y: 13.379004, z: 15.882458}
+          - {x: 96.28978, y: 13.275877, z: 16.808977}
+          - {x: 93.38877, y: 13.166662, z: 17.806992}
+          - {x: 90.51312, y: 13.05168, z: 18.8759}
+          - {x: 87.66457, y: 12.93125, z: 20.015059}
+          - {x: 84.84483, y: 12.805693, z: 21.22378}
+          - {x: 82.05561, y: 12.675329, z: 22.501339}
+          - {x: 79.298584, y: 12.54048, z: 23.846962}
+          - {x: 76.57541, y: 12.401464, z: 25.259842}
+          - {x: 73.887726, y: 12.258604, z: 26.739126}
+          - {x: 71.23716, y: 12.112219, z: 28.283924}
+          - {x: 68.6253, y: 11.962629, z: 29.893305}
+          - {x: 66.05372, y: 11.810156, z: 31.566298}
+          - {x: 63.523975, y: 11.655119, z: 33.3019}
+          - {x: 61.037586, y: 11.497839, z: 35.09906}
+          - {x: 58.59605, y: 11.338636, z: 36.956696}
+          - {x: 56.20084, y: 11.177832, z: 38.87369}
+          - {x: 53.853394, y: 11.015745, z: 40.848896}
+          - {x: 51.55513, y: 10.852697, z: 42.88111}
+          - {x: 49.30743, y: 10.689009, z: 44.969116}
+          - {x: 47.111652, y: 10.525, z: 47.111652}
+          - {x: 44.969116, y: 10.360991, z: 49.30743}
+          - {x: 42.88111, y: 10.197302, z: 51.55513}
+          - {x: 40.848896, y: 10.034254, z: 53.853394}
+          - {x: 38.87369, y: 9.872168, z: 56.20084}
+          - {x: 36.956696, y: 9.711363, z: 58.59605}
+          - {x: 35.09906, y: 9.55216, z: 61.037586}
+          - {x: 33.3019, y: 9.39488, z: 63.523975}
+          - {x: 31.566298, y: 9.239843, z: 66.05372}
+          - {x: 29.893305, y: 9.08737, z: 68.6253}
+          - {x: 28.283924, y: 8.93778, z: 71.23716}
+          - {x: 26.739126, y: 8.791395, z: 73.887726}
+          - {x: 25.259842, y: 8.648535, z: 76.57541}
+          - {x: 23.846962, y: 8.50952, z: 79.298584}
+          - {x: 22.501339, y: 8.37467, z: 82.05561}
+          - {x: 21.22378, y: 8.244307, z: 84.84483}
+          - {x: 20.015059, y: 8.11875, z: 87.66457}
+          - {x: 18.8759, y: 7.99832, z: 90.51312}
+          - {x: 17.806992, y: 7.8833375, z: 93.38877}
+          - {x: 16.808977, y: 7.7741227, z: 96.28978}
+          - {x: 15.882458, y: 7.670996, z: 99.21442}
+          - {x: 15.027992, y: 7.5742784, z: 102.160904}
+          - {x: 14.246094, y: 7.4842896, z: 105.12748}
+          - {x: 13.537233, y: 7.4013505, z: 108.11234}
+          - {x: 12.90184, y: 7.3257813, z: 111.11371}
+          - {x: 12.340295, y: 7.2579026, z: 114.12976}
+          - {x: 11.852936, y: 7.198035, z: 117.15869}
+          - {x: 11.440058, y: 7.146498, z: 120.19866}
+          - {x: 11.10191, y: 7.1036134, z: 123.247856}
+          - {x: 10.838693, y: 7.0697007, z: 126.30443}
+          - {x: 10.650568, y: 7.0450807, z: 129.36655}
+          - {x: 10.537647, y: 7.0300736, z: 132.43234}
+          - {x: 10.5, y: 7.025, z: 135.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1753,6 +2279,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: -2.824704
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: -10.5, y: 7.0249996, z: 135.5}
+          - {x: -10.537647, y: 7.030073, z: 132.43234}
+          - {x: -10.650568, y: 7.04508, z: 129.36655}
+          - {x: -10.838693, y: 7.0697002, z: 126.30443}
+          - {x: -11.10191, y: 7.103613, z: 123.247856}
+          - {x: -11.440058, y: 7.1464977, z: 120.19866}
+          - {x: -11.852936, y: 7.1980343, z: 117.15869}
+          - {x: -12.340295, y: 7.257902, z: 114.12976}
+          - {x: -12.90184, y: 7.325781, z: 111.11371}
+          - {x: -13.537233, y: 7.40135, z: 108.11234}
+          - {x: -14.246094, y: 7.484289, z: 105.12748}
+          - {x: -15.027992, y: 7.574278, z: 102.160904}
+          - {x: -15.882458, y: 7.6709957, z: 99.21442}
+          - {x: -16.808977, y: 7.774122, z: 96.28978}
+          - {x: -17.806992, y: 7.883337, z: 93.38877}
+          - {x: -18.8759, y: 7.9983196, z: 90.51312}
+          - {x: -20.015059, y: 8.11875, z: 87.66457}
+          - {x: -21.22378, y: 8.244307, z: 84.84483}
+          - {x: -22.501339, y: 8.37467, z: 82.05561}
+          - {x: -23.846962, y: 8.50952, z: 79.298584}
+          - {x: -25.259842, y: 8.648535, z: 76.57541}
+          - {x: -26.739126, y: 8.791395, z: 73.887726}
+          - {x: -28.283924, y: 8.93778, z: 71.23716}
+          - {x: -29.893305, y: 9.08737, z: 68.6253}
+          - {x: -31.566298, y: 9.239843, z: 66.05372}
+          - {x: -33.3019, y: 9.39488, z: 63.523975}
+          - {x: -35.09906, y: 9.55216, z: 61.037586}
+          - {x: -36.956696, y: 9.711363, z: 58.59605}
+          - {x: -38.87369, y: 9.872168, z: 56.20084}
+          - {x: -40.848896, y: 10.034254, z: 53.853394}
+          - {x: -42.88111, y: 10.197302, z: 51.55513}
+          - {x: -44.969116, y: 10.360991, z: 49.30743}
+          - {x: -47.111652, y: 10.525, z: 47.111652}
+          - {x: -49.30743, y: 10.689009, z: 44.969116}
+          - {x: -51.55513, y: 10.852697, z: 42.88111}
+          - {x: -53.853394, y: 11.015745, z: 40.848896}
+          - {x: -56.20084, y: 11.177832, z: 38.87369}
+          - {x: -58.59605, y: 11.338636, z: 36.956696}
+          - {x: -61.037586, y: 11.497839, z: 35.09906}
+          - {x: -63.523975, y: 11.655119, z: 33.3019}
+          - {x: -66.05372, y: 11.810156, z: 31.566298}
+          - {x: -68.6253, y: 11.962629, z: 29.893305}
+          - {x: -71.23716, y: 12.112219, z: 28.283924}
+          - {x: -73.887726, y: 12.258604, z: 26.739126}
+          - {x: -76.57541, y: 12.401464, z: 25.259842}
+          - {x: -79.298584, y: 12.54048, z: 23.846962}
+          - {x: -82.05561, y: 12.675329, z: 22.501339}
+          - {x: -84.84483, y: 12.805693, z: 21.22378}
+          - {x: -87.66457, y: 12.93125, z: 20.015059}
+          - {x: -90.51312, y: 13.05168, z: 18.8759}
+          - {x: -93.38877, y: 13.166662, z: 17.806992}
+          - {x: -96.28978, y: 13.275877, z: 16.808977}
+          - {x: -99.21442, y: 13.379004, z: 15.882458}
+          - {x: -102.160904, y: 13.475721, z: 15.027992}
+          - {x: -105.12748, y: 13.56571, z: 14.246094}
+          - {x: -108.11234, y: 13.648649, z: 13.537233}
+          - {x: -111.11371, y: 13.724218, z: 12.90184}
+          - {x: -114.12976, y: 13.792097, z: 12.340295}
+          - {x: -117.15869, y: 13.851965, z: 11.852936}
+          - {x: -120.19866, y: 13.9035015, z: 11.440058}
+          - {x: -123.247856, y: 13.946386, z: 11.10191}
+          - {x: -126.30443, y: 13.980299, z: 10.838693}
+          - {x: -129.36655, y: 14.004919, z: 10.650568}
+          - {x: -132.43234, y: 14.019926, z: 10.537647}
+          - {x: -135.5, y: 14.025, z: 10.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1769,6 +2366,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 3.004926
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: 135.5, y: 14.025, z: 10.5}
+          - {x: 132.43234, y: 14.019926, z: 10.537647}
+          - {x: 129.36655, y: 14.004919, z: 10.650568}
+          - {x: 126.30443, y: 13.980299, z: 10.838693}
+          - {x: 123.247856, y: 13.946386, z: 11.10191}
+          - {x: 120.19866, y: 13.9035015, z: 11.440058}
+          - {x: 117.15869, y: 13.851965, z: 11.852936}
+          - {x: 114.12976, y: 13.792097, z: 12.340295}
+          - {x: 111.11371, y: 13.724218, z: 12.90184}
+          - {x: 108.11234, y: 13.648649, z: 13.537233}
+          - {x: 105.12748, y: 13.56571, z: 14.246094}
+          - {x: 102.160904, y: 13.475721, z: 15.027992}
+          - {x: 99.21442, y: 13.379004, z: 15.882458}
+          - {x: 96.28978, y: 13.275877, z: 16.808977}
+          - {x: 93.38877, y: 13.166662, z: 17.806992}
+          - {x: 90.51312, y: 13.05168, z: 18.8759}
+          - {x: 87.66457, y: 12.93125, z: 20.015059}
+          - {x: 84.84483, y: 12.805693, z: 21.22378}
+          - {x: 82.05561, y: 12.675329, z: 22.501339}
+          - {x: 79.298584, y: 12.54048, z: 23.846962}
+          - {x: 76.57541, y: 12.401464, z: 25.259842}
+          - {x: 73.887726, y: 12.258604, z: 26.739126}
+          - {x: 71.23716, y: 12.112219, z: 28.283924}
+          - {x: 68.6253, y: 11.962629, z: 29.893305}
+          - {x: 66.05372, y: 11.810156, z: 31.566298}
+          - {x: 63.523975, y: 11.655119, z: 33.3019}
+          - {x: 61.037586, y: 11.497839, z: 35.09906}
+          - {x: 58.59605, y: 11.338636, z: 36.956696}
+          - {x: 56.20084, y: 11.177832, z: 38.87369}
+          - {x: 53.853394, y: 11.015745, z: 40.848896}
+          - {x: 51.55513, y: 10.852697, z: 42.88111}
+          - {x: 49.30743, y: 10.689009, z: 44.969116}
+          - {x: 47.111652, y: 10.525, z: 47.111652}
+          - {x: 44.969116, y: 10.360991, z: 49.30743}
+          - {x: 42.88111, y: 10.197302, z: 51.55513}
+          - {x: 40.848896, y: 10.034254, z: 53.853394}
+          - {x: 38.87369, y: 9.872168, z: 56.20084}
+          - {x: 36.956696, y: 9.711363, z: 58.59605}
+          - {x: 35.09906, y: 9.55216, z: 61.037586}
+          - {x: 33.3019, y: 9.39488, z: 63.523975}
+          - {x: 31.566298, y: 9.239843, z: 66.05372}
+          - {x: 29.893305, y: 9.08737, z: 68.6253}
+          - {x: 28.283924, y: 8.93778, z: 71.23716}
+          - {x: 26.739126, y: 8.791395, z: 73.887726}
+          - {x: 25.259842, y: 8.648535, z: 76.57541}
+          - {x: 23.846962, y: 8.50952, z: 79.298584}
+          - {x: 22.501339, y: 8.37467, z: 82.05561}
+          - {x: 21.22378, y: 8.244307, z: 84.84483}
+          - {x: 20.015059, y: 8.11875, z: 87.66457}
+          - {x: 18.8759, y: 7.99832, z: 90.51312}
+          - {x: 17.806992, y: 7.8833375, z: 93.38877}
+          - {x: 16.808977, y: 7.7741227, z: 96.28978}
+          - {x: 15.882458, y: 7.670996, z: 99.21442}
+          - {x: 15.027992, y: 7.5742784, z: 102.160904}
+          - {x: 14.246094, y: 7.4842896, z: 105.12748}
+          - {x: 13.537233, y: 7.4013505, z: 108.11234}
+          - {x: 12.90184, y: 7.3257813, z: 111.11371}
+          - {x: 12.340295, y: 7.2579026, z: 114.12976}
+          - {x: 11.852936, y: 7.198035, z: 117.15869}
+          - {x: 11.440058, y: 7.146498, z: 120.19866}
+          - {x: 11.10191, y: 7.1036134, z: 123.247856}
+          - {x: 10.838693, y: 7.0697007, z: 126.30443}
+          - {x: 10.650568, y: 7.0450807, z: 129.36655}
+          - {x: 10.537647, y: 7.0300736, z: 132.43234}
+          - {x: 10.5, y: 7.025, z: 135.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1785,6 +2453,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: -3.004926
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: -10.5, y: 7.0249996, z: 135.5}
+          - {x: -10.537647, y: 7.030073, z: 132.43234}
+          - {x: -10.650568, y: 7.04508, z: 129.36655}
+          - {x: -10.838693, y: 7.0697002, z: 126.30443}
+          - {x: -11.10191, y: 7.103613, z: 123.247856}
+          - {x: -11.440058, y: 7.1464977, z: 120.19866}
+          - {x: -11.852936, y: 7.1980343, z: 117.15869}
+          - {x: -12.340295, y: 7.257902, z: 114.12976}
+          - {x: -12.90184, y: 7.325781, z: 111.11371}
+          - {x: -13.537233, y: 7.40135, z: 108.11234}
+          - {x: -14.246094, y: 7.484289, z: 105.12748}
+          - {x: -15.027992, y: 7.574278, z: 102.160904}
+          - {x: -15.882458, y: 7.6709957, z: 99.21442}
+          - {x: -16.808977, y: 7.774122, z: 96.28978}
+          - {x: -17.806992, y: 7.883337, z: 93.38877}
+          - {x: -18.8759, y: 7.9983196, z: 90.51312}
+          - {x: -20.015059, y: 8.11875, z: 87.66457}
+          - {x: -21.22378, y: 8.244307, z: 84.84483}
+          - {x: -22.501339, y: 8.37467, z: 82.05561}
+          - {x: -23.846962, y: 8.50952, z: 79.298584}
+          - {x: -25.259842, y: 8.648535, z: 76.57541}
+          - {x: -26.739126, y: 8.791395, z: 73.887726}
+          - {x: -28.283924, y: 8.93778, z: 71.23716}
+          - {x: -29.893305, y: 9.08737, z: 68.6253}
+          - {x: -31.566298, y: 9.239843, z: 66.05372}
+          - {x: -33.3019, y: 9.39488, z: 63.523975}
+          - {x: -35.09906, y: 9.55216, z: 61.037586}
+          - {x: -36.956696, y: 9.711363, z: 58.59605}
+          - {x: -38.87369, y: 9.872168, z: 56.20084}
+          - {x: -40.848896, y: 10.034254, z: 53.853394}
+          - {x: -42.88111, y: 10.197302, z: 51.55513}
+          - {x: -44.969116, y: 10.360991, z: 49.30743}
+          - {x: -47.111652, y: 10.525, z: 47.111652}
+          - {x: -49.30743, y: 10.689009, z: 44.969116}
+          - {x: -51.55513, y: 10.852697, z: 42.88111}
+          - {x: -53.853394, y: 11.015745, z: 40.848896}
+          - {x: -56.20084, y: 11.177832, z: 38.87369}
+          - {x: -58.59605, y: 11.338636, z: 36.956696}
+          - {x: -61.037586, y: 11.497839, z: 35.09906}
+          - {x: -63.523975, y: 11.655119, z: 33.3019}
+          - {x: -66.05372, y: 11.810156, z: 31.566298}
+          - {x: -68.6253, y: 11.962629, z: 29.893305}
+          - {x: -71.23716, y: 12.112219, z: 28.283924}
+          - {x: -73.887726, y: 12.258604, z: 26.739126}
+          - {x: -76.57541, y: 12.401464, z: 25.259842}
+          - {x: -79.298584, y: 12.54048, z: 23.846962}
+          - {x: -82.05561, y: 12.675329, z: 22.501339}
+          - {x: -84.84483, y: 12.805693, z: 21.22378}
+          - {x: -87.66457, y: 12.93125, z: 20.015059}
+          - {x: -90.51312, y: 13.05168, z: 18.8759}
+          - {x: -93.38877, y: 13.166662, z: 17.806992}
+          - {x: -96.28978, y: 13.275877, z: 16.808977}
+          - {x: -99.21442, y: 13.379004, z: 15.882458}
+          - {x: -102.160904, y: 13.475721, z: 15.027992}
+          - {x: -105.12748, y: 13.56571, z: 14.246094}
+          - {x: -108.11234, y: 13.648649, z: 13.537233}
+          - {x: -111.11371, y: 13.724218, z: 12.90184}
+          - {x: -114.12976, y: 13.792097, z: 12.340295}
+          - {x: -117.15869, y: 13.851965, z: 11.852936}
+          - {x: -120.19866, y: 13.9035015, z: 11.440058}
+          - {x: -123.247856, y: 13.946386, z: 11.10191}
+          - {x: -126.30443, y: 13.980299, z: 10.838693}
+          - {x: -129.36655, y: 14.004919, z: 10.650568}
+          - {x: -132.43234, y: 14.019926, z: 10.537647}
+          - {x: -135.5, y: 14.025, z: 10.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1801,6 +2540,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 2.29875
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: 135.5, y: 14.025, z: 10.5}
+          - {x: 132.43234, y: 14.019926, z: 10.537647}
+          - {x: 129.36655, y: 14.004919, z: 10.650568}
+          - {x: 126.30443, y: 13.980299, z: 10.838693}
+          - {x: 123.247856, y: 13.946386, z: 11.10191}
+          - {x: 120.19866, y: 13.9035015, z: 11.440058}
+          - {x: 117.15869, y: 13.851965, z: 11.852936}
+          - {x: 114.12976, y: 13.792097, z: 12.340295}
+          - {x: 111.11371, y: 13.724218, z: 12.90184}
+          - {x: 108.11234, y: 13.648649, z: 13.537233}
+          - {x: 105.12748, y: 13.56571, z: 14.246094}
+          - {x: 102.160904, y: 13.475721, z: 15.027992}
+          - {x: 99.21442, y: 13.379004, z: 15.882458}
+          - {x: 96.28978, y: 13.275877, z: 16.808977}
+          - {x: 93.38877, y: 13.166662, z: 17.806992}
+          - {x: 90.51312, y: 13.05168, z: 18.8759}
+          - {x: 87.66457, y: 12.93125, z: 20.015059}
+          - {x: 84.84483, y: 12.805693, z: 21.22378}
+          - {x: 82.05561, y: 12.675329, z: 22.501339}
+          - {x: 79.298584, y: 12.54048, z: 23.846962}
+          - {x: 76.57541, y: 12.401464, z: 25.259842}
+          - {x: 73.887726, y: 12.258604, z: 26.739126}
+          - {x: 71.23716, y: 12.112219, z: 28.283924}
+          - {x: 68.6253, y: 11.962629, z: 29.893305}
+          - {x: 66.05372, y: 11.810156, z: 31.566298}
+          - {x: 63.523975, y: 11.655119, z: 33.3019}
+          - {x: 61.037586, y: 11.497839, z: 35.09906}
+          - {x: 58.59605, y: 11.338636, z: 36.956696}
+          - {x: 56.20084, y: 11.177832, z: 38.87369}
+          - {x: 53.853394, y: 11.015745, z: 40.848896}
+          - {x: 51.55513, y: 10.852697, z: 42.88111}
+          - {x: 49.30743, y: 10.689009, z: 44.969116}
+          - {x: 47.111652, y: 10.525, z: 47.111652}
+          - {x: 44.969116, y: 10.360991, z: 49.30743}
+          - {x: 42.88111, y: 10.197302, z: 51.55513}
+          - {x: 40.848896, y: 10.034254, z: 53.853394}
+          - {x: 38.87369, y: 9.872168, z: 56.20084}
+          - {x: 36.956696, y: 9.711363, z: 58.59605}
+          - {x: 35.09906, y: 9.55216, z: 61.037586}
+          - {x: 33.3019, y: 9.39488, z: 63.523975}
+          - {x: 31.566298, y: 9.239843, z: 66.05372}
+          - {x: 29.893305, y: 9.08737, z: 68.6253}
+          - {x: 28.283924, y: 8.93778, z: 71.23716}
+          - {x: 26.739126, y: 8.791395, z: 73.887726}
+          - {x: 25.259842, y: 8.648535, z: 76.57541}
+          - {x: 23.846962, y: 8.50952, z: 79.298584}
+          - {x: 22.501339, y: 8.37467, z: 82.05561}
+          - {x: 21.22378, y: 8.244307, z: 84.84483}
+          - {x: 20.015059, y: 8.11875, z: 87.66457}
+          - {x: 18.8759, y: 7.99832, z: 90.51312}
+          - {x: 17.806992, y: 7.8833375, z: 93.38877}
+          - {x: 16.808977, y: 7.7741227, z: 96.28978}
+          - {x: 15.882458, y: 7.670996, z: 99.21442}
+          - {x: 15.027992, y: 7.5742784, z: 102.160904}
+          - {x: 14.246094, y: 7.4842896, z: 105.12748}
+          - {x: 13.537233, y: 7.4013505, z: 108.11234}
+          - {x: 12.90184, y: 7.3257813, z: 111.11371}
+          - {x: 12.340295, y: 7.2579026, z: 114.12976}
+          - {x: 11.852936, y: 7.198035, z: 117.15869}
+          - {x: 11.440058, y: 7.146498, z: 120.19866}
+          - {x: 11.10191, y: 7.1036134, z: 123.247856}
+          - {x: 10.838693, y: 7.0697007, z: 126.30443}
+          - {x: 10.650568, y: 7.0450807, z: 129.36655}
+          - {x: 10.537647, y: 7.0300736, z: 132.43234}
+          - {x: 10.5, y: 7.025, z: 135.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1817,6 +2627,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: -2.29875
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: -10.5, y: 7.0249996, z: 135.5}
+          - {x: -10.537647, y: 7.030073, z: 132.43234}
+          - {x: -10.650568, y: 7.04508, z: 129.36655}
+          - {x: -10.838693, y: 7.0697002, z: 126.30443}
+          - {x: -11.10191, y: 7.103613, z: 123.247856}
+          - {x: -11.440058, y: 7.1464977, z: 120.19866}
+          - {x: -11.852936, y: 7.1980343, z: 117.15869}
+          - {x: -12.340295, y: 7.257902, z: 114.12976}
+          - {x: -12.90184, y: 7.325781, z: 111.11371}
+          - {x: -13.537233, y: 7.40135, z: 108.11234}
+          - {x: -14.246094, y: 7.484289, z: 105.12748}
+          - {x: -15.027992, y: 7.574278, z: 102.160904}
+          - {x: -15.882458, y: 7.6709957, z: 99.21442}
+          - {x: -16.808977, y: 7.774122, z: 96.28978}
+          - {x: -17.806992, y: 7.883337, z: 93.38877}
+          - {x: -18.8759, y: 7.9983196, z: 90.51312}
+          - {x: -20.015059, y: 8.11875, z: 87.66457}
+          - {x: -21.22378, y: 8.244307, z: 84.84483}
+          - {x: -22.501339, y: 8.37467, z: 82.05561}
+          - {x: -23.846962, y: 8.50952, z: 79.298584}
+          - {x: -25.259842, y: 8.648535, z: 76.57541}
+          - {x: -26.739126, y: 8.791395, z: 73.887726}
+          - {x: -28.283924, y: 8.93778, z: 71.23716}
+          - {x: -29.893305, y: 9.08737, z: 68.6253}
+          - {x: -31.566298, y: 9.239843, z: 66.05372}
+          - {x: -33.3019, y: 9.39488, z: 63.523975}
+          - {x: -35.09906, y: 9.55216, z: 61.037586}
+          - {x: -36.956696, y: 9.711363, z: 58.59605}
+          - {x: -38.87369, y: 9.872168, z: 56.20084}
+          - {x: -40.848896, y: 10.034254, z: 53.853394}
+          - {x: -42.88111, y: 10.197302, z: 51.55513}
+          - {x: -44.969116, y: 10.360991, z: 49.30743}
+          - {x: -47.111652, y: 10.525, z: 47.111652}
+          - {x: -49.30743, y: 10.689009, z: 44.969116}
+          - {x: -51.55513, y: 10.852697, z: 42.88111}
+          - {x: -53.853394, y: 11.015745, z: 40.848896}
+          - {x: -56.20084, y: 11.177832, z: 38.87369}
+          - {x: -58.59605, y: 11.338636, z: 36.956696}
+          - {x: -61.037586, y: 11.497839, z: 35.09906}
+          - {x: -63.523975, y: 11.655119, z: 33.3019}
+          - {x: -66.05372, y: 11.810156, z: 31.566298}
+          - {x: -68.6253, y: 11.962629, z: 29.893305}
+          - {x: -71.23716, y: 12.112219, z: 28.283924}
+          - {x: -73.887726, y: 12.258604, z: 26.739126}
+          - {x: -76.57541, y: 12.401464, z: 25.259842}
+          - {x: -79.298584, y: 12.54048, z: 23.846962}
+          - {x: -82.05561, y: 12.675329, z: 22.501339}
+          - {x: -84.84483, y: 12.805693, z: 21.22378}
+          - {x: -87.66457, y: 12.93125, z: 20.015059}
+          - {x: -90.51312, y: 13.05168, z: 18.8759}
+          - {x: -93.38877, y: 13.166662, z: 17.806992}
+          - {x: -96.28978, y: 13.275877, z: 16.808977}
+          - {x: -99.21442, y: 13.379004, z: 15.882458}
+          - {x: -102.160904, y: 13.475721, z: 15.027992}
+          - {x: -105.12748, y: 13.56571, z: 14.246094}
+          - {x: -108.11234, y: 13.648649, z: 13.537233}
+          - {x: -111.11371, y: 13.724218, z: 12.90184}
+          - {x: -114.12976, y: 13.792097, z: 12.340295}
+          - {x: -117.15869, y: 13.851965, z: 11.852936}
+          - {x: -120.19866, y: 13.9035015, z: 11.440058}
+          - {x: -123.247856, y: 13.946386, z: 11.10191}
+          - {x: -126.30443, y: 13.980299, z: 10.838693}
+          - {x: -129.36655, y: 14.004919, z: 10.650568}
+          - {x: -132.43234, y: 14.019926, z: 10.537647}
+          - {x: -135.5, y: 14.025, z: 10.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1833,6 +2714,77 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: 1.647744
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: 135.5, y: 14.025, z: 10.5}
+          - {x: 132.43234, y: 14.019926, z: 10.537647}
+          - {x: 129.36655, y: 14.004919, z: 10.650568}
+          - {x: 126.30443, y: 13.980299, z: 10.838693}
+          - {x: 123.247856, y: 13.946386, z: 11.10191}
+          - {x: 120.19866, y: 13.9035015, z: 11.440058}
+          - {x: 117.15869, y: 13.851965, z: 11.852936}
+          - {x: 114.12976, y: 13.792097, z: 12.340295}
+          - {x: 111.11371, y: 13.724218, z: 12.90184}
+          - {x: 108.11234, y: 13.648649, z: 13.537233}
+          - {x: 105.12748, y: 13.56571, z: 14.246094}
+          - {x: 102.160904, y: 13.475721, z: 15.027992}
+          - {x: 99.21442, y: 13.379004, z: 15.882458}
+          - {x: 96.28978, y: 13.275877, z: 16.808977}
+          - {x: 93.38877, y: 13.166662, z: 17.806992}
+          - {x: 90.51312, y: 13.05168, z: 18.8759}
+          - {x: 87.66457, y: 12.93125, z: 20.015059}
+          - {x: 84.84483, y: 12.805693, z: 21.22378}
+          - {x: 82.05561, y: 12.675329, z: 22.501339}
+          - {x: 79.298584, y: 12.54048, z: 23.846962}
+          - {x: 76.57541, y: 12.401464, z: 25.259842}
+          - {x: 73.887726, y: 12.258604, z: 26.739126}
+          - {x: 71.23716, y: 12.112219, z: 28.283924}
+          - {x: 68.6253, y: 11.962629, z: 29.893305}
+          - {x: 66.05372, y: 11.810156, z: 31.566298}
+          - {x: 63.523975, y: 11.655119, z: 33.3019}
+          - {x: 61.037586, y: 11.497839, z: 35.09906}
+          - {x: 58.59605, y: 11.338636, z: 36.956696}
+          - {x: 56.20084, y: 11.177832, z: 38.87369}
+          - {x: 53.853394, y: 11.015745, z: 40.848896}
+          - {x: 51.55513, y: 10.852697, z: 42.88111}
+          - {x: 49.30743, y: 10.689009, z: 44.969116}
+          - {x: 47.111652, y: 10.525, z: 47.111652}
+          - {x: 44.969116, y: 10.360991, z: 49.30743}
+          - {x: 42.88111, y: 10.197302, z: 51.55513}
+          - {x: 40.848896, y: 10.034254, z: 53.853394}
+          - {x: 38.87369, y: 9.872168, z: 56.20084}
+          - {x: 36.956696, y: 9.711363, z: 58.59605}
+          - {x: 35.09906, y: 9.55216, z: 61.037586}
+          - {x: 33.3019, y: 9.39488, z: 63.523975}
+          - {x: 31.566298, y: 9.239843, z: 66.05372}
+          - {x: 29.893305, y: 9.08737, z: 68.6253}
+          - {x: 28.283924, y: 8.93778, z: 71.23716}
+          - {x: 26.739126, y: 8.791395, z: 73.887726}
+          - {x: 25.259842, y: 8.648535, z: 76.57541}
+          - {x: 23.846962, y: 8.50952, z: 79.298584}
+          - {x: 22.501339, y: 8.37467, z: 82.05561}
+          - {x: 21.22378, y: 8.244307, z: 84.84483}
+          - {x: 20.015059, y: 8.11875, z: 87.66457}
+          - {x: 18.8759, y: 7.99832, z: 90.51312}
+          - {x: 17.806992, y: 7.8833375, z: 93.38877}
+          - {x: 16.808977, y: 7.7741227, z: 96.28978}
+          - {x: 15.882458, y: 7.670996, z: 99.21442}
+          - {x: 15.027992, y: 7.5742784, z: 102.160904}
+          - {x: 14.246094, y: 7.4842896, z: 105.12748}
+          - {x: 13.537233, y: 7.4013505, z: 108.11234}
+          - {x: 12.90184, y: 7.3257813, z: 111.11371}
+          - {x: 12.340295, y: 7.2579026, z: 114.12976}
+          - {x: 11.852936, y: 7.198035, z: 117.15869}
+          - {x: 11.440058, y: 7.146498, z: 120.19866}
+          - {x: 11.10191, y: 7.1036134, z: 123.247856}
+          - {x: 10.838693, y: 7.0697007, z: 126.30443}
+          - {x: 10.650568, y: 7.0450807, z: 129.36655}
+          - {x: 10.537647, y: 7.0300736, z: 132.43234}
+          - {x: 10.5, y: 7.025, z: 135.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
@@ -1849,17 +2801,110 @@ MonoBehaviour:
           Step: {x: 0, y: 0, z: 0}
           Slope: -1.647744
           Traffic: 1
+          Corner: 0
+          Path:
+          - {x: -10.5, y: 7.0249996, z: 135.5}
+          - {x: -10.537647, y: 7.030073, z: 132.43234}
+          - {x: -10.650568, y: 7.04508, z: 129.36655}
+          - {x: -10.838693, y: 7.0697002, z: 126.30443}
+          - {x: -11.10191, y: 7.103613, z: 123.247856}
+          - {x: -11.440058, y: 7.1464977, z: 120.19866}
+          - {x: -11.852936, y: 7.1980343, z: 117.15869}
+          - {x: -12.340295, y: 7.257902, z: 114.12976}
+          - {x: -12.90184, y: 7.325781, z: 111.11371}
+          - {x: -13.537233, y: 7.40135, z: 108.11234}
+          - {x: -14.246094, y: 7.484289, z: 105.12748}
+          - {x: -15.027992, y: 7.574278, z: 102.160904}
+          - {x: -15.882458, y: 7.6709957, z: 99.21442}
+          - {x: -16.808977, y: 7.774122, z: 96.28978}
+          - {x: -17.806992, y: 7.883337, z: 93.38877}
+          - {x: -18.8759, y: 7.9983196, z: 90.51312}
+          - {x: -20.015059, y: 8.11875, z: 87.66457}
+          - {x: -21.22378, y: 8.244307, z: 84.84483}
+          - {x: -22.501339, y: 8.37467, z: 82.05561}
+          - {x: -23.846962, y: 8.50952, z: 79.298584}
+          - {x: -25.259842, y: 8.648535, z: 76.57541}
+          - {x: -26.739126, y: 8.791395, z: 73.887726}
+          - {x: -28.283924, y: 8.93778, z: 71.23716}
+          - {x: -29.893305, y: 9.08737, z: 68.6253}
+          - {x: -31.566298, y: 9.239843, z: 66.05372}
+          - {x: -33.3019, y: 9.39488, z: 63.523975}
+          - {x: -35.09906, y: 9.55216, z: 61.037586}
+          - {x: -36.956696, y: 9.711363, z: 58.59605}
+          - {x: -38.87369, y: 9.872168, z: 56.20084}
+          - {x: -40.848896, y: 10.034254, z: 53.853394}
+          - {x: -42.88111, y: 10.197302, z: 51.55513}
+          - {x: -44.969116, y: 10.360991, z: 49.30743}
+          - {x: -47.111652, y: 10.525, z: 47.111652}
+          - {x: -49.30743, y: 10.689009, z: 44.969116}
+          - {x: -51.55513, y: 10.852697, z: 42.88111}
+          - {x: -53.853394, y: 11.015745, z: 40.848896}
+          - {x: -56.20084, y: 11.177832, z: 38.87369}
+          - {x: -58.59605, y: 11.338636, z: 36.956696}
+          - {x: -61.037586, y: 11.497839, z: 35.09906}
+          - {x: -63.523975, y: 11.655119, z: 33.3019}
+          - {x: -66.05372, y: 11.810156, z: 31.566298}
+          - {x: -68.6253, y: 11.962629, z: 29.893305}
+          - {x: -71.23716, y: 12.112219, z: 28.283924}
+          - {x: -73.887726, y: 12.258604, z: 26.739126}
+          - {x: -76.57541, y: 12.401464, z: 25.259842}
+          - {x: -79.298584, y: 12.54048, z: 23.846962}
+          - {x: -82.05561, y: 12.675329, z: 22.501339}
+          - {x: -84.84483, y: 12.805693, z: 21.22378}
+          - {x: -87.66457, y: 12.93125, z: 20.015059}
+          - {x: -90.51312, y: 13.05168, z: 18.8759}
+          - {x: -93.38877, y: 13.166662, z: 17.806992}
+          - {x: -96.28978, y: 13.275877, z: 16.808977}
+          - {x: -99.21442, y: 13.379004, z: 15.882458}
+          - {x: -102.160904, y: 13.475721, z: 15.027992}
+          - {x: -105.12748, y: 13.56571, z: 14.246094}
+          - {x: -108.11234, y: 13.648649, z: 13.537233}
+          - {x: -111.11371, y: 13.724218, z: 12.90184}
+          - {x: -114.12976, y: 13.792097, z: 12.340295}
+          - {x: -117.15869, y: 13.851965, z: 11.852936}
+          - {x: -120.19866, y: 13.9035015, z: 11.440058}
+          - {x: -123.247856, y: 13.946386, z: 11.10191}
+          - {x: -126.30443, y: 13.980299, z: 10.838693}
+          - {x: -129.36655, y: 14.004919, z: 10.650568}
+          - {x: -132.43234, y: 14.019926, z: 10.537647}
+          - {x: -135.5, y: 14.025, z: 10.5}
+          Straight: 0
+          UseApproaches: 1
+          SkipAtExit: 0
+          Landing: 0.222
           QuarterTurn: 0
           Jitter: {x: 0, y: 0}
           SizeRange: {x: 0, y: 0}
           HeightRange: {x: 0, y: 0}
           EdgeHeight: 1
           Probability: 0.78
+        - Zone: 2
+          Models: c9000000ca000000cb000000cc000000
+          OuterModels: c9000000ca000000cb000000cc000000
+          Offset: {x: -12, y: 0.152, z: -36.32}
+          Yaw: -90
+          Copies: 4
+          Repeats: 2
+          Step: {x: 24, y: 0, z: 0}
+          Slope: 0
+          Traffic: 0
+          Corner: 31.64
+          Path: []
+          Straight: 0
+          UseApproaches: 0
+          SkipAtExit: 0
+          Landing: 0
+          QuarterTurn: 0
+          Jitter: {x: 8, y: 0}
+          SizeRange: {x: 0.926, y: 1.1}
+          HeightRange: {x: 0, y: 0}
+          EdgeHeight: 0
+          Probability: 0.64
     - rid: 778510599461536054
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 4
-        NodePosition: {x: 657, y: -2361}
+        NodePosition: {x: 1142, y: -3672}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Basin
@@ -1869,7 +2914,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 5
-        NodePosition: {x: 1171, y: -2361}
+        NodePosition: {x: 1656, y: -3672}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Basin  /  0
@@ -1881,11 +2926,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 0
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536056
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 6
-        NodePosition: {x: 657, y: -2157}
+        NodePosition: {x: 1142, y: -3366}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Boulevard
@@ -1895,7 +2942,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 7
-        NodePosition: {x: 1171, y: -2157}
+        NodePosition: {x: 1656, y: -3366}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Boulevard  /  1
@@ -1907,11 +2954,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 1
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536058
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 8
-        NodePosition: {x: 657, y: -1953}
+        NodePosition: {x: 1142, y: -3060}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Interchange
@@ -1921,7 +2970,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 9
-        NodePosition: {x: 1171, y: -1953}
+        NodePosition: {x: 1656, y: -3060}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Interchange  /  2
@@ -1933,11 +2982,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 2
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536060
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 10
-        NodePosition: {x: 657, y: -1749}
+        NodePosition: {x: 1142, y: -2754}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: North Viaduct
@@ -1947,7 +2998,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 11
-        NodePosition: {x: 1171, y: -1749}
+        NodePosition: {x: 1656, y: -2754}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: North Viaduct  /  3
@@ -1959,11 +3010,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 3
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536062
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 12
-        NodePosition: {x: 657, y: -1545}
+        NodePosition: {x: 1142, y: -2448}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: East Viaduct
@@ -1973,7 +3026,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 13
-        NodePosition: {x: 1171, y: -1545}
+        NodePosition: {x: 1656, y: -2448}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: East Viaduct  /  4
@@ -1985,11 +3038,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 4
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536064
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 14
-        NodePosition: {x: 657, y: -1341}
+        NodePosition: {x: 1142, y: -2142}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: North Approach
@@ -1999,7 +3054,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 15
-        NodePosition: {x: 1171, y: -1341}
+        NodePosition: {x: 1656, y: -2142}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: North Approach  /  5
@@ -2011,11 +3066,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 5
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536066
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 16
-        NodePosition: {x: 657, y: -1137}
+        NodePosition: {x: 1142, y: -1836}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: East Approach
@@ -2025,7 +3082,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 17
-        NodePosition: {x: 1171, y: -1137}
+        NodePosition: {x: 1656, y: -1836}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: East Approach  /  6
@@ -2037,11 +3094,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 6
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536068
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 18
-        NodePosition: {x: 657, y: -933}
+        NodePosition: {x: 1142, y: -1530}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Common
@@ -2051,7 +3110,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 19
-        NodePosition: {x: 1171, y: -933}
+        NodePosition: {x: 1656, y: -1530}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Common  /  7
@@ -2063,11 +3122,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 7
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536070
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 20
-        NodePosition: {x: 657, y: -729}
+        NodePosition: {x: 1142, y: -1224}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Plane Tree
@@ -2077,7 +3138,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 21
-        NodePosition: {x: 1171, y: -729}
+        NodePosition: {x: 1656, y: -1224}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Plane Tree  /  8
@@ -2089,11 +3150,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 8
         SmoothSeams: 1
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536072
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 22
-        NodePosition: {x: 657, y: -525}
+        NodePosition: {x: 1142, y: -918}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Pearl Car
@@ -2103,7 +3166,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 23
-        NodePosition: {x: 1171, y: -525}
+        NodePosition: {x: 1656, y: -918}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Pearl Car  /  9
@@ -2115,11 +3178,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 9
         SmoothSeams: 1
+        TravelSpeed: 9
+        Stride: 0
     - rid: 778510599461536074
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 24
-        NodePosition: {x: 657, y: -321}
+        NodePosition: {x: 1142, y: -612}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Ink Car
@@ -2129,7 +3194,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 25
-        NodePosition: {x: 1171, y: -321}
+        NodePosition: {x: 1656, y: -612}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Ink Car  /  10
@@ -2141,11 +3206,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 10
         SmoothSeams: 1
+        TravelSpeed: 9
+        Stride: 0
     - rid: 778510599461536076
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 26
-        NodePosition: {x: 657, y: -117}
+        NodePosition: {x: 1142, y: -306}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Taxi Car
@@ -2155,7 +3222,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 27
-        NodePosition: {x: 1171, y: -117}
+        NodePosition: {x: 1656, y: -306}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Taxi Car  /  11
@@ -2167,11 +3234,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 11
         SmoothSeams: 1
+        TravelSpeed: 9
+        Stride: 0
     - rid: 778510599461536078
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 28
-        NodePosition: {x: 657, y: 87}
+        NodePosition: {x: 1142, y: 0}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Ruby Car
@@ -2181,7 +3250,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 29
-        NodePosition: {x: 1171, y: 87}
+        NodePosition: {x: 1656, y: 0}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Ruby Car  /  12
@@ -2193,11 +3262,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 12
         SmoothSeams: 1
+        TravelSpeed: 9
+        Stride: 0
     - rid: 778510599461536080
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 30
-        NodePosition: {x: 657, y: 291}
+        NodePosition: {x: 1142, y: 306}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Atlas
@@ -2207,7 +3278,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 31
-        NodePosition: {x: 1171, y: 291}
+        NodePosition: {x: 1656, y: 306}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Atlas  /  13
@@ -2219,11 +3290,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 13
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536082
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 32
-        NodePosition: {x: 657, y: 495}
+        NodePosition: {x: 1142, y: 612}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Exchange
@@ -2233,7 +3306,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 33
-        NodePosition: {x: 1171, y: 495}
+        NodePosition: {x: 1656, y: 612}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Exchange  /  14
@@ -2245,11 +3318,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 14
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536084
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 34
-        NodePosition: {x: 657, y: 699}
+        NodePosition: {x: 1142, y: 918}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Cascade
@@ -2259,7 +3334,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 35
-        NodePosition: {x: 1171, y: 699}
+        NodePosition: {x: 1656, y: 918}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Cascade  /  15
@@ -2271,11 +3346,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 15
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536086
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 36
-        NodePosition: {x: 657, y: 903}
+        NodePosition: {x: 1142, y: 1224}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Orion
@@ -2285,7 +3362,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 37
-        NodePosition: {x: 1171, y: 903}
+        NodePosition: {x: 1656, y: 1224}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Orion  /  16
@@ -2297,11 +3374,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 16
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536088
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 38
-        NodePosition: {x: 657, y: 1107}
+        NodePosition: {x: 1142, y: 1530}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Palisade
@@ -2311,7 +3390,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 39
-        NodePosition: {x: 1171, y: 1107}
+        NodePosition: {x: 1656, y: 1530}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Palisade  /  17
@@ -2323,11 +3402,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 17
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536090
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 40
-        NodePosition: {x: 657, y: 1311}
+        NodePosition: {x: 1142, y: 1836}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Helix
@@ -2337,7 +3418,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 41
-        NodePosition: {x: 1171, y: 1311}
+        NodePosition: {x: 1656, y: 1836}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Helix  /  18
@@ -2349,11 +3430,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 18
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536092
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 42
-        NodePosition: {x: 657, y: 1515}
+        NodePosition: {x: 1142, y: 2142}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Hamilton
@@ -2363,7 +3446,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 43
-        NodePosition: {x: 1171, y: 1515}
+        NodePosition: {x: 1656, y: 2142}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Hamilton  /  19
@@ -2375,11 +3458,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 19
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536094
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 44
-        NodePosition: {x: 657, y: 1719}
+        NodePosition: {x: 1142, y: 2448}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Union
@@ -2389,7 +3474,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 45
-        NodePosition: {x: 1171, y: 1719}
+        NodePosition: {x: 1656, y: 2448}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Union  /  20
@@ -2401,11 +3486,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 20
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536096
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 46
-        NodePosition: {x: 657, y: 1923}
+        NodePosition: {x: 1142, y: 2754}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Terraces
@@ -2415,7 +3502,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 47
-        NodePosition: {x: 1171, y: 1923}
+        NodePosition: {x: 1656, y: 2754}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Terraces  /  21
@@ -2427,11 +3514,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 21
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536098
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 48
-        NodePosition: {x: 657, y: 2127}
+        NodePosition: {x: 1142, y: 3060}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Montrose
@@ -2441,7 +3530,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 49
-        NodePosition: {x: 1171, y: 2127}
+        NodePosition: {x: 1656, y: 3060}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Montrose  /  22
@@ -2453,11 +3542,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 22
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536100
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 50
-        NodePosition: {x: 657, y: 2331}
+        NodePosition: {x: 1142, y: 3366}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Gallery
@@ -2467,7 +3558,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 51
-        NodePosition: {x: 1171, y: 2331}
+        NodePosition: {x: 1656, y: 3366}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Gallery  /  23
@@ -2479,11 +3570,13 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 23
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
     - rid: 778510599461536102
       type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 52
-        NodePosition: {x: 657, y: 2535}
+        NodePosition: {x: 1142, y: 3672}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Canopy
@@ -2493,7 +3586,7 @@ MonoBehaviour:
       type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 53
-        NodePosition: {x: 1171, y: 2535}
+        NodePosition: {x: 1656, y: 3672}
         NodeCollapsed: 0
         NodeWidth: 285
         NodeTitle: Canopy  /  24
@@ -2505,6 +3598,887 @@ MonoBehaviour:
         Enabled: 1
         ModelId: 24
         SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
+    - rid: 778510610304335877
+      type: {class: SplineNode, ns: PCG.Splines, asm: PCG.Splines}
+      data:
+        NodeId: 54
+        NodePosition: {x: 265, y: -442}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 03   North East boundary
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Splines:
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 337
+              y: 0
+              z: 241
+            TangentIn:
+              x: 0
+              y: 0
+              z: 0
+            TangentOut:
+              x: 0
+              y: 0
+              z: 0
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          - Position:
+              x: 623
+              y: 0
+              z: 241
+            TangentIn:
+              x: 0
+              y: 0
+              z: 0
+            TangentOut:
+              x: 0
+              y: 0
+              z: 0
+            Rotation:
+              value:
+                x: 0
+                y: 0.36032596
+                z: 0
+                w: 0.9328264
+          - Position:
+              x: 623
+              y: 0
+              z: 623
+            TangentIn:
+              x: 0
+              y: 0
+              z: 0
+            TangentOut:
+              x: 0
+              y: 0
+              z: 0
+            Rotation:
+              value:
+                x: 0
+                y: -0.36032596
+                z: -0
+                w: 0.93282646
+          - Position:
+              x: 337
+              y: 0
+              z: 623
+            TangentIn:
+              x: 0
+              y: 0
+              z: 0
+            TangentOut:
+              x: 0
+              y: 0
+              z: 0
+            Rotation:
+              value:
+                x: 0
+                y: -0.70710677
+                z: -0
+                w: 0.70710677
+          m_MetaData:
+          - Mode: 1
+            Tension: 0.33333334
+          - Mode: 1
+            Tension: 0.33333334
+          - Mode: 1
+            Tension: 0.33333334
+          - Mode: 1
+            Tension: 0.33333334
+          m_Closed: 1
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        Links:
+          m_KnotsLink: []
+    - rid: 778510610304335878
+      type: {class: SplineNode, ns: PCG.Splines, asm: PCG.Splines}
+      data:
+        NodeId: 55
+        NodePosition: {x: 265, y: -202}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 04   Street centerlines
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Splines:
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 288
+              y: 0
+              z: 336
+            TangentIn:
+              x: -0
+              y: -0
+              z: -8.5
+            TangentOut:
+              x: 0
+              y: 0
+              z: 8.5
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          - Position:
+              x: 373
+              y: 0
+              z: 336
+            TangentIn:
+              x: -0
+              y: -0
+              z: -29.660736
+            TangentOut:
+              x: 0
+              y: 0
+              z: 31.211384
+            Rotation:
+              value:
+                x: 0
+                y: 0.6692988
+                z: 0
+                w: 0.74299335
+          - Position:
+              x: 470
+              y: 0
+              z: 356
+            TangentIn:
+              x: -0
+              y: -0
+              z: -30.912775
+            TangentOut:
+              x: 0
+              y: 0
+              z: 29.641977
+            Rotation:
+              value:
+                x: 0
+                y: 0.71036816
+                z: 0
+                w: 0.7038303
+          - Position:
+              x: 555
+              y: 0
+              z: 336
+            TangentIn:
+              x: -0
+              y: -0
+              z: -31.875381
+            TangentOut:
+              x: 0
+              y: 0
+              z: 35.140724
+            Rotation:
+              value:
+                x: 0
+                y: 0.7448722
+                z: 0
+                w: 0.66720706
+          - Position:
+              x: 672
+              y: 0
+              z: 336
+            TangentIn:
+              x: -0
+              y: -0
+              z: -11.7
+            TangentOut:
+              x: 0
+              y: 0
+              z: 11.7
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 288
+              y: 0
+              z: 528
+            TangentIn:
+              x: -0
+              y: -0
+              z: -8.8
+            TangentOut:
+              x: 0
+              y: 0
+              z: 8.8
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          - Position:
+              x: 376
+              y: 0
+              z: 528
+            TangentIn:
+              x: -0
+              y: -0
+              z: -31.46321
+            TangentOut:
+              x: 0
+              y: 0
+              z: 34.219906
+            Rotation:
+              value:
+                x: 0
+                y: 0.76571655
+                z: 0
+                w: 0.64317816
+          - Position:
+              x: 483
+              y: 0
+              z: 491
+            TangentIn:
+              x: -0
+              y: -0
+              z: -30.641663
+            TangentOut:
+              x: 0
+              y: 0
+              z: 26.405136
+            Rotation:
+              value:
+                x: 0
+                y: 0.713018
+                z: 0
+                w: 0.7011458
+          - Position:
+              x: 551
+              y: 0
+              z: 516
+            TangentIn:
+              x: -0
+              y: -0
+              z: -28.471062
+            TangentOut:
+              x: 0
+              y: 0
+              z: 33.83461
+            Rotation:
+              value:
+                x: 0
+                y: 0.6273085
+                z: 0
+                w: 0.7787708
+          - Position:
+              x: 672
+              y: 0
+              z: 528
+            TangentIn:
+              x: -0
+              y: -0
+              z: -12.159359
+            TangentOut:
+              x: 0
+              y: 0
+              z: 12.159359
+            Rotation:
+              value:
+                x: 0
+                y: 0.6713086
+                z: 0
+                w: 0.7411779
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 432
+              y: 0
+              z: 192
+            TangentIn:
+              x: -0
+              y: -0
+              z: -10.8
+            TangentOut:
+              x: 0
+              y: 0
+              z: 10.8
+            Rotation:
+              value:
+                x: 0
+                y: 0
+                z: 0
+                w: 1
+          - Position:
+              x: 432
+              y: 0
+              z: 300
+            TangentIn:
+              x: -0
+              y: -0
+              z: -35.945915
+            TangentOut:
+              x: 0
+              y: 0
+              z: 36.06107
+            Rotation:
+              value:
+                x: 0
+                y: -0.048508305
+                z: -0
+                w: 0.9988228
+          - Position:
+              x: 411
+              y: 0
+              z: 407
+            TangentIn:
+              x: -0
+              y: -0
+              z: -36.39341
+            TangentOut:
+              x: 0
+              y: 0
+              z: 37.250416
+            Rotation:
+              value:
+                x: 0
+                y: 0.008843218
+                z: 0
+                w: 0.9999609
+          - Position:
+              x: 437
+              y: 0
+              z: 521
+            TangentIn:
+              x: -0
+              y: -0
+              z: -42.10136
+            TangentOut:
+              x: 0
+              y: 0
+              z: 45.855953
+            Rotation:
+              value:
+                x: 0
+                y: 0.045006946
+                z: 0
+                w: 0.9989867
+          - Position:
+              x: 432
+              y: 0
+              z: 672
+            TangentIn:
+              x: -0
+              y: -0
+              z: -15.108276
+            TangentOut:
+              x: 0
+              y: 0
+              z: 15.108276
+            Rotation:
+              value:
+                x: 0
+                y: -0.016549489
+                z: -0
+                w: 0.999863
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 528
+              y: 0
+              z: 192
+            TangentIn:
+              x: -0
+              y: -0
+              z: -10.1
+            TangentOut:
+              x: 0
+              y: 0
+              z: 10.1
+            Rotation:
+              value:
+                x: 0
+                y: 0
+                z: 0
+                w: 1
+          - Position:
+              x: 528
+              y: 0
+              z: 293
+            TangentIn:
+              x: -0
+              y: -0
+              z: -35.482384
+            TangentOut:
+              x: 0
+              y: 0
+              z: 37.470833
+            Rotation:
+              value:
+                x: 0
+                y: 0.032467153
+                z: 0
+                w: 0.99947286
+          - Position:
+              x: 543
+              y: 0
+              z: 411
+            TangentIn:
+              x: -0
+              y: -0
+              z: -37.169327
+            TangentOut:
+              x: 0
+              y: 0
+              z: 35.333557
+            Rotation:
+              value:
+                x: 0
+                y: -0.01800658
+                z: -0
+                w: 0.9998379
+          - Position:
+              x: 522
+              y: 0
+              z: 511
+            TangentIn:
+              x: -0
+              y: -0
+              z: -39.349644
+            TangentOut:
+              x: 0
+              y: 0
+              z: 45.79937
+            Rotation:
+              value:
+                x: 0
+                y: -0.037778474
+                z: -0
+                w: 0.9992861
+          - Position:
+              x: 528
+              y: 0
+              z: 672
+            TangentIn:
+              x: -0
+              y: -0
+              z: -16.111176
+            TangentOut:
+              x: 0
+              y: 0
+              z: 16.111176
+            Rotation:
+              value:
+                x: 0
+                y: 0.018623846
+                z: 0
+                w: 0.99982655
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        - m_EditModeType: 1
+          m_Knots:
+          - Position:
+              x: 288
+              y: 0
+              z: 432
+            TangentIn:
+              x: -0
+              y: -0
+              z: -7.6
+            TangentOut:
+              x: 0
+              y: 0
+              z: 7.6
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          - Position:
+              x: 364
+              y: 0
+              z: 432
+            TangentIn:
+              x: -0
+              y: -0
+              z: -26.559063
+            TangentOut:
+              x: 0
+              y: 0
+              z: 28.022629
+            Rotation:
+              value:
+                x: 0
+                y: 0.7469143
+                z: 0
+                w: 0.6649204
+          - Position:
+              x: 451
+              y: 0
+              z: 412
+            TangentIn:
+              x: -0
+              y: -0
+              z: -28.537266
+            TangentOut:
+              x: 0
+              y: 0
+              z: 28.116186
+            Rotation:
+              value:
+                x: 0
+                y: 0.7058687
+                z: 0
+                w: 0.70834273
+          - Position:
+              x: 534
+              y: 0
+              z: 432
+            TangentIn:
+              x: -0
+              y: -0
+              z: -33.1669
+            TangentOut:
+              x: 0
+              y: 0
+              z: 38.92422
+            Rotation:
+              value:
+                x: 0
+                y: 0.6676346
+                z: 0
+                w: 0.7444891
+          - Position:
+              x: 672
+              y: 0
+              z: 432
+            TangentIn:
+              x: -0
+              y: -0
+              z: -13.8
+            TangentOut:
+              x: 0
+              y: 0
+              z: 13.8
+            Rotation:
+              value:
+                x: 0
+                y: 0.70710677
+                z: 0
+                w: 0.70710677
+          m_MetaData:
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          - Mode: 0
+            Tension: 0.33333334
+          m_Closed: 0
+          m_IntData:
+            m_Data: []
+          m_FloatData:
+            m_Data: []
+          m_Float4Data:
+            m_Data: []
+          m_ObjectData:
+            m_Data: []
+        Links:
+          m_KnotsLink: []
+    - rid: 778510610304335879
+      type: {class: StreetNetworkNode, ns: PCG.Geometry.Examples, asm: PCG.Meridian.Network}
+      data:
+        NodeId: 56
+        NodePosition: {x: 686, y: -154}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: 05   Street network
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Seed: 2431
+        Traffic: 1
+        Width: 12
+        Sidewalk: 4.5
+        LotSize: 65
+        Setback: 1.5
+        Footprint: 72
+        BuildingScale: {x: 0.36, y: 1}
+        HeightScale: {x: 1.08, y: 1.45}
+        Buildings: 130000001400000015000000160000001700000018000000
+        Cars: 09000000090000000a0000000b0000000c000000
+        WalkerModel: 201
+        TreeModel: 8
+        StreetModel: 200
+        TileModel: 1
+        GroundModel: 0
+        Pitch: 96
+        GridOrigin: {x: 0, y: 0}
+        ProtectedRows: 2
+        CarSpacing: 19
+        WalkerSpacing: 14
+        TreeSpacing: 18
+        SampleStep: 3
+    - rid: 778510610304335880
+      type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
+      data:
+        NodeId: 57
+        NodePosition: {x: 1142, y: 3978}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: North East streets
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        DataOnly: 1
+        Name: North East Streets
+        Material: {fileID: 2100000, guid: 4ab1d587caa8787499fe451011a625d5, type: 2}
+        CapMaterial: {fileID: 0}
+        InteriorMaterial: {fileID: 0}
+        BevelMaterial: {fileID: 0}
+        PanelTopMaterial: {fileID: 0}
+        PanelEdgeMaterial: {fileID: 0}
+        ExtraMaterials:
+        - {fileID: 2100000, guid: 10258e7161285f944a4fec2b624d50dc, type: 2}
+        - {fileID: 2100000, guid: b8c502c382855254590b7c9945535f4b, type: 2}
+        - {fileID: 2100000, guid: 26553bd0eadae0e4cbf5c54921a051ac, type: 2}
+        - {fileID: 2100000, guid: cdbefd115d0f65942a4c4b3f11a0a06e, type: 2}
+        - {fileID: 2100000, guid: f177d50688af44649a21117d5a422c65, type: 2}
+        Collider: 0
+    - rid: 778510610304335881
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 58
+        NodePosition: {x: 1656, y: 3978}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: North East streets  /  200
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 200
+        SmoothSeams: 0
+        TravelSpeed: 0
+        Stride: 0
+    - rid: 778510610304335882
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 59
+        NodePosition: {x: 1142, y: 4284}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Commuter
+        SubGraph: {fileID: 11400000, guid: ea1d0b0767f365f458872d63d14c3445, type: 2}
+        VariableValues: []
+    - rid: 778510610304335883
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 60
+        NodePosition: {x: 1656, y: 4284}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Commuter  /  201
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 201
+        SmoothSeams: 1
+        TravelSpeed: 1.38
+        Stride: 0.9
+    - rid: 778510610304336238
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 61
+        NodePosition: {x: 1142, y: 4590}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Shopper
+        SubGraph: {fileID: 11400000, guid: 7bda6d1002ef29b46b4dd75a42d79c1b, type: 2}
+        VariableValues: []
+    - rid: 778510610304336239
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 62
+        NodePosition: {x: 1656, y: 4590}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Shopper  /  202
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 202
+        SmoothSeams: 1
+        TravelSpeed: 1.38
+        Stride: 0.728
+    - rid: 778510610304336240
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 63
+        NodePosition: {x: 1142, y: 4896}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Visitor
+        SubGraph: {fileID: 11400000, guid: 9c2428df39892e840a089988f9e305d1, type: 2}
+        VariableValues: []
+    - rid: 778510610304336241
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 64
+        NodePosition: {x: 1656, y: 4896}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Visitor  /  203
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 203
+        SmoothSeams: 1
+        TravelSpeed: 1.38
+        Stride: 0.792
+    - rid: 778510610304336242
+      type: {class: SubGraphNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 65
+        NodePosition: {x: 1142, y: 5202}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Resident
+        SubGraph: {fileID: 11400000, guid: 05a871f0784760844be77cd8409c541f, type: 2}
+        VariableValues: []
+    - rid: 778510610304336243
+      type: {class: PlaceGroupNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 66
+        NodePosition: {x: 1656, y: 5202}
+        NodeCollapsed: 0
+        NodeWidth: 280
+        NodeTitle: Resident  /  204
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Enabled: 1
+        ModelId: 204
+        SmoothSeams: 1
+        TravelSpeed: 1.38
+        Stride: 0.868
 --- !u!4 &1697402668
 Transform:
   m_ObjectHideFlags: 0

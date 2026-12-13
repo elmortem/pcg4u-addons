@@ -25,5 +25,9 @@ namespace PCG.Geometry.Examples
 		public List<DistrictRule> Rules = new();
 		[Output]
 		public PcgPointCloud Results => default;
+		[Output]
+		public PcgSplineSet Lanes => default;
+		[Output]
+		public float TrafficScale => default;
 	}
 }

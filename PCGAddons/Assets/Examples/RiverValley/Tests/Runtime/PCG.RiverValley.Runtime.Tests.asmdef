@@ -1,0 +1,9 @@
+{
+	"name": "PCG.RiverValley.Runtime.Tests",
+	"rootNamespace": "PCG.Geometry.Examples.Tests",
+	"references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "PCG.RiverValley"],
+	"overrideReferences": true,
+	"precompiledReferences": ["nunit.framework.dll"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

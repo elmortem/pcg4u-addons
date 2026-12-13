@@ -1,5 +1,13 @@
 # River Valley · Unity HDRP
 
+**[Как вырастить камыш, траву и ежевику с одним материалом](Wetland.md)**
+
+![Вход в дом с галереей](HouseGalleryNear-Detail.png)
+
+В сабграфах HouseGallery, HouseStone и WaterMill найдите узлы Flower boxes и Cooperage and forged hardware. В Valley откройте Placement by surface. Правила 8 и 9 резервируют участки радиусом 5,16 м. Правила случайной посадки с ненулевым Spacing учитывают эти участки. При добавлении дома поставьте его правило перед правилами деревьев.
+
+[Вид с улицы](HouseGallery-Detail.png) · [Вид от реки](lane-Detail.png)
+
 ## Открыть и изменить сцену
 
 1. В проекте PCGAddons выберите **Tools → PCG → Examples → Mill Crossing** или **Pine Inlet**. Команда открывает сцену и её граф. Для ручного открытия выберите [Mill Crossing.unity](../../../Assets/Examples/RiverValley/Mill%20Crossing.unity) или [Pine Inlet.unity](../../../Assets/Examples/RiverValley/Pine%20Inlet.unity). Выделите корневой объект PCG и нажмите **Open Graph**.
@@ -31,7 +39,7 @@
 
 ## Проверка
 
-В Unity 2022.3.62f2 на ядре 1.4.0 проверены обе сцены. Первый Generate на копиях сцен занял 20,6 и 10,9 с. Результат содержал 4001 и 1591 объект. Повторная генерация без правок сохранила количество объектов. После сохранения и повторной загрузки все меши и цвета вершин сохранились. После Clear осталось 0 созданных объектов. Время зависит от редактора и нагрузки. Тесты EditMode лежат в PCG.RiverValley.Tests.
+На копии Mill Crossing в Unity 2022.3.62f2 с PCG4U 2.0.0 первый Generate занял 25,84 с. Граф сохранил все 51 соединение и разместил 19 жилых домов. Граф создал 3970 объектов. После Clear осталось 0 объектов генератора. Время зависит от редактора и нагрузки. В Pine Inlet первый Generate занял 17,07 с и создал 1591 объект. После Clear осталось 0 объектов. Тесты EditMode входят в PCG.RiverValley.Tests.
 
 ## Рендеры из Unity
 

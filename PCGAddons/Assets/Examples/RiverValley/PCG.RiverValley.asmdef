@@ -1,5 +1,5 @@
 {
 	"name": "PCG.RiverValley",
 	"rootNamespace": "PCG.Geometry.Examples",
-	"references": ["PCG", "PCG.Geometry", "UniTask", "Unity.Mathematics"]
+	"references": ["PCG", "PCG.Geometry", "PCG.Splines", "Unity.Splines", "UniTask", "Unity.Mathematics"]
 }

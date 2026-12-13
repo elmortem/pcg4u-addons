@@ -27,6 +27,11 @@ namespace PCG.Geometry.Examples
 				var parts = GetInputValue(nameof(Data.Model), Data.Model);
 				if (points != null && parts != null && parts.Count > 0)
 				{
+					var lanes = GetInputValue(nameof(Data.Lanes), Data.Lanes);
+					var routes = points.Attributes.GetColumn<int>("route");
+					var distances = points.Attributes.GetColumn<float>("distance");
+					var periods = points.Attributes.GetColumn<float>("routePeriod");
+					var travel = new TravelSampler();
 					var transforms = new List<Matrix4x4>();
 					var slopes = points.Attributes.GetColumn<float>("pitchDegrees");
 					var heights = points.Attributes.GetColumn<float>("heightScale");
@@ -40,6 +45,10 @@ namespace PCG.Geometry.Examples
 						ct.ThrowIfCancellationRequested();
 						if (ids.Values[i] == Data.ModelId)
 						{
+							if (lanes != null && routes != null && distances != null && Data.TravelSpeed > 0)
+							{
+								travel.Append(lanes, routes.Values[i], distances.Values[i], periods == null ? 0 : periods.Values[i]);
+							}
 							var point = points[i];
 							var p = point.Position;
 							float height = heights == null ? 1 : heights.Values[i];
@@ -48,7 +57,9 @@ namespace PCG.Geometry.Examples
 					}
 					if (transforms.Count > 0)
 					{
-						result.Add(new GroupBatch { Parts = parts.Cast<MeshInstanceData>().ToArray(), Placements = transforms.ToArray(), SmoothSeams = Data.SmoothSeams });
+						var batch = new GroupBatch { Parts = parts.Cast<MeshInstanceData>().ToArray(), Placements = transforms.ToArray(), SmoothSeams = Data.SmoothSeams };
+						travel.Store(batch, Data.TravelSpeed, Data.Stride);
+						result.Add(batch);
 					}
 				}
 			}

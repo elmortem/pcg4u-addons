@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GraphData:
     Nodes:
-    - rid: 778510598452805774
-    - rid: 778510598452805854
-    - rid: 778510598452805776
-    - rid: 778510598452805777
-    - rid: 778510598452805778
-    - rid: 778510598452805779
-    - rid: 778510598452805792
+    - rid: 778510610304336728
+    - rid: 778510610304336729
+    - rid: 778510610304336730
+    - rid: 778510610304336731
+    - rid: 778510610304336732
+    - rid: 778510610304336733
+    - rid: 778510610304336734
     Edges:
     - FromNodeId: 2
       FromPort: Results
@@ -48,11 +48,18 @@ MonoBehaviour:
       ToPort: Geometry
     NextNodeId: 8
     Variables: []
-  ContentVersion: 8
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+    - Library: com.elmortem.pcg.geometry
+      Format: 1
+      Version: 0.1.0
+  ContentVersion: 10
   references:
     version: 2
     RefIds:
-    - rid: 778510598452805774
+    - rid: 778510610304336728
       type: {class: HeightPatchNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 1
@@ -863,7 +870,26 @@ MonoBehaviour:
           WarpLength: 2.2
           Relative: 1
           Surface: 35
-    - rid: 778510598452805776
+    - rid: 778510610304336729
+      type: {class: BlendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+      data:
+        NodeId: 2
+        NodePosition: {x: 757, y: 96}
+        NodeCollapsed: 0
+        NodeWidth: 265
+        NodeTitle: Blend ground
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Material: {fileID: 2100000, guid: 94b76f696d6ce9743a4ce4d7ba627e92, type: 2}
+        Name: Valley
+        Layer1: 23000000
+        Layer2: 27000000
+        Layer3: 2800000025000000
+        BlendPasses: 5
+    - rid: 778510610304336730
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 3
@@ -873,8 +899,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Model
         Value:
-          rid: 778510598452805780
-    - rid: 778510598452805777
+          rid: 778510610304336735
+    - rid: 778510610304336731
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 4
@@ -884,8 +910,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Geometry
         Value:
-          rid: 778510598452805781
-    - rid: 778510598452805778
+          rid: 778510610304336736
+    - rid: 778510610304336732
       type: {class: SurfaceScatterNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 5
@@ -997,7 +1023,7 @@ MonoBehaviour:
           YawRange: {x: 16, y: 16}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1008,7 +1034,7 @@ MonoBehaviour:
           YawRange: {x: 75, y: 75}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1019,7 +1045,7 @@ MonoBehaviour:
           YawRange: {x: 42, y: 42}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1030,7 +1056,7 @@ MonoBehaviour:
           YawRange: {x: -22, y: -22}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1041,7 +1067,7 @@ MonoBehaviour:
           YawRange: {x: -65, y: -65}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1052,7 +1078,7 @@ MonoBehaviour:
           YawRange: {x: -77, y: -77}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1063,7 +1089,7 @@ MonoBehaviour:
           YawRange: {x: -45, y: -45}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1074,7 +1100,7 @@ MonoBehaviour:
           YawRange: {x: 8, y: 8}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 10
           Attempts: 1
@@ -1096,7 +1122,7 @@ MonoBehaviour:
           YawRange: {x: 159, y: 159}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1107,7 +1133,7 @@ MonoBehaviour:
           YawRange: {x: -164, y: -164}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 10
           Attempts: 1
@@ -1129,7 +1155,7 @@ MonoBehaviour:
           YawRange: {x: 26, y: 26}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1140,7 +1166,7 @@ MonoBehaviour:
           YawRange: {x: 78, y: 78}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1151,7 +1177,7 @@ MonoBehaviour:
           YawRange: {x: -15, y: -15}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1162,7 +1188,7 @@ MonoBehaviour:
           YawRange: {x: -24, y: -24}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1173,7 +1199,7 @@ MonoBehaviour:
           YawRange: {x: 42, y: 42}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1184,7 +1210,7 @@ MonoBehaviour:
           YawRange: {x: -9, y: -9}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1195,7 +1221,7 @@ MonoBehaviour:
           YawRange: {x: 5, y: 5}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 8
           Attempts: 1
@@ -1206,7 +1232,7 @@ MonoBehaviour:
           YawRange: {x: -4, y: -4}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 9
           Attempts: 1
@@ -1217,7 +1243,7 @@ MonoBehaviour:
           YawRange: {x: 11, y: 11}
           HeightRange: {x: 0, y: 0}
           MinUp: 0
-          Spacing: 0
+          Spacing: 5.16
           Absolute: 1
         - Id: 11
           Attempts: 1
@@ -1813,7 +1839,7 @@ MonoBehaviour:
           MinUp: 0.32
           Spacing: 0
           Absolute: 0
-    - rid: 778510598452805779
+    - rid: 778510610304336733
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 6
@@ -1823,22 +1849,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Sites
         Value:
-          rid: 778510598452805782
-    - rid: 778510598452805780
-      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
-      data:
-        InstanceDatas: []
-    - rid: 778510598452805781
-      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
-      data:
-        AssemblyName: PCG.Geometry
-        TypeName: PCG.Geometry.GeometryMesh
-    - rid: 778510598452805782
-      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
-      data:
-        AssemblyName: PCG
-        TypeName: PCG.Points.PcgPointCloud
-    - rid: 778510598452805792
+          rid: 778510610304336737
+    - rid: 778510610304336734
       type: {class: ExtendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 7
@@ -1857,22 +1869,17 @@ MonoBehaviour:
         Frequency: 0.0035
         Surface: 37
         Seed: 211
-    - rid: 778510598452805854
-      type: {class: BlendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
+    - rid: 778510610304336735
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
       data:
-        NodeId: 2
-        NodePosition: {x: 757, y: 96}
-        NodeCollapsed: 0
-        NodeWidth: 265
-        NodeTitle: Blend ground
-        GizmosOptions:
-          Override: 0
-          Color: {r: 1, g: 1, b: 1, a: 1}
-          PointSize: 1
-        IsPreviewLocal: 0
-        Material: {fileID: 2100000, guid: 94b76f696d6ce9743a4ce4d7ba627e92, type: 2}
-        Name: Valley
-        Layer1: 23000000
-        Layer2: 27000000
-        Layer3: 2800000025000000
-        BlendPasses: 5
+        InstanceDatas: []
+    - rid: 778510610304336736
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG.Geometry
+        TypeName: PCG.Geometry.GeometryMesh
+    - rid: 778510610304336737
+      type: {class: PcgBoundaryValue, ns: PCG.Values, asm: PCG}
+      data:
+        AssemblyName: PCG
+        TypeName: PCG.Points.PcgPointCloud

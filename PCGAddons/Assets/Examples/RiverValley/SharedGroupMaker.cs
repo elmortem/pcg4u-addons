@@ -37,6 +37,8 @@ namespace PCG.Geometry.Examples
 				var materials = BuildMesh(batch, mesh);
 				GeneratedMeshes.Add(mesh);
 				using var scope = OperationScope.Start(ownerKey);
+				var travel = new List<TravelItem>();
+				int index = 0;
 				foreach (var matrix in batch.Placements)
 				{
 					ct.ThrowIfCancellationRequested();
@@ -50,7 +52,23 @@ namespace PCG.Geometry.Examples
 					go.TryGetComponent<MeshRenderer>(out var renderer);
 					renderer.sharedMaterials = materials;
 					renderer.shadowCastingMode = ShadowCastingMode.TwoSided;
+					if (batch.Travel != null && batch.Travel[index].Path >= 0)
+					{
+						var entry = batch.Travel[index];
+						entry.Target = go.transform;
+						entry.Filter = filter;
+						travel.Add(entry);
+					}
+					index++;
 					await scope.Step(1, 64, ct);
+				}
+				if (travel.Count > 0)
+				{
+					var followers = item.Parent.gameObject.AddComponent<RouteFollowers>();
+					followers.Paths = batch.Paths;
+					followers.Items = travel.ToArray();
+					followers.Speed = batch.Speed;
+					followers.Stride = batch.Stride;
 				}
 				return true;
 			}
