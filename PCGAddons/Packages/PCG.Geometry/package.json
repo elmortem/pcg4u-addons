@@ -2,7 +2,7 @@
 	"displayName": "PCG Geometry",
 	"name": "com.elmortem.pcg.geometry",
 	"author": "Makar Osokin",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"pcgMinimumCore": "2.0.0",
 	"unity": "2022.3",
 	"description": "Create and combine mesh geometry from parametric sections in PCG4U.",

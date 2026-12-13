@@ -24,7 +24,7 @@ namespace PCG.Terrain
 		[PcgMemberInfo("Use the same world origin as the layer inputs.")]
 		public Vector3 TerrainOffset;
 
-		[Input(Backing = PcgShowBackingValue.Never)]
+		[Input(Backing = PcgShowBackingValue.Never, MultipleEdges = true)]
 		[PcgMemberInfo("Patches on this terrain. Order depends on stage, priority and node address.")]
 		public PcgTerrainPatch Layers;
 

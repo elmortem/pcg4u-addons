@@ -15,7 +15,7 @@ The maximum ray length.
 
 ### Points
 
-The input list(s) of points to project.
+The points to project. The Results and Missed outputs have one element for each input element, with the tags and data of that element.
 
 ## Variables
 

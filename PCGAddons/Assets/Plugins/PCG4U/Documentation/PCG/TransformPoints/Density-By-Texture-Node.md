@@ -10,7 +10,7 @@ Points outside the rectangle get value 0.
 
 ### Texture
 
-The Texture2D to sample. Read/Write does not need to be enabled.
+The Texture2D to sample. Read/Write does not need to be enabled. If no texture is set, the node outputs an empty set of points for each input set and shows the reason on the node.
 
 ### Offset
 

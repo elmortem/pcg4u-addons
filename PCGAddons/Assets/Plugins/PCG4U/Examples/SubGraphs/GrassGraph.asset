@@ -194,7 +194,11 @@ MonoBehaviour:
       Name: MaxSlope
       Default:
         rid: 7906782943574228993
-  ContentVersion: 403
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.0
+  ContentVersion: 405
   references:
     version: 2
     RefIds:
@@ -245,8 +249,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
-        OtherPoints: []
         Radius: 1
         RemoveThemselves: 1
         UseScale: 0
@@ -275,7 +277,6 @@ MonoBehaviour:
           PointSize: 1
         IsPreviewLocal: 0
         Enabled: 1
-        Points: []
         Seed: 1613425170
         Details: []
     - rid: 7906782834765070414
@@ -347,7 +348,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         Min: 0.5
         Max: 2
         Seed: 1180636754
@@ -412,7 +412,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         Min: 1
         Max: 2
         Seed: 1180636754
@@ -431,7 +430,6 @@ MonoBehaviour:
           PointSize: 1
         IsPreviewLocal: 0
         Enabled: 1
-        Points: []
         Seed: 1278253207
         Weights: []
     - rid: 7906782834765070455
@@ -493,7 +491,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         Min: 0.1
         Max: 1
         Seed: 352784988
@@ -555,7 +552,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         MinAngle: 0
         MaxAngle: 45
         Up: {x: 0, y: 1, z: 0}
@@ -581,7 +577,6 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         MinAngle: 0
         MaxAngle: 45
         Up: {x: 0, y: 1, z: 0}

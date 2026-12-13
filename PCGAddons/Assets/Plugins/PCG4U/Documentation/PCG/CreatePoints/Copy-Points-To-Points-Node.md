@@ -36,8 +36,29 @@ Applies the rotation of the target point to the copy.
 
 Applies the scale of the target point to the copy.
 
+### Pairwise
+
+Selects how the node pairs the elements of the inputs.
+
+- When it is off, the node copies each source element to each target element. The node gives one output element for each pair. The output order is: all sources of the first target, then all sources of the second target, and so on.
+- When it is on, the node pairs the target element and the source element that have the same index. If there is only one source element, the node pairs it with all target elements.
+
+When it is on, the number of target elements must be equal to the number of source elements, unless one of the inputs has only one element. If the numbers are not equal, the node shows an error.
+
+### TagInheritance
+
+Selects the tags of each output element.
+
+- `Both`: the tags of the target element and the tags of the source element.
+- `Target`: only the tags of the target element.
+- `Source`: only the tags of the source element.
+
+### DataInheritance
+
+Selects the element that gives the `@Data` attributes of each output element: `Target` or `Source`.
+
 ## Outputs
 
 ### Results
 
-One point for each element of each copy.
+One point for each element of each copy. The node gives one output element for each pair of a target element and a source element.

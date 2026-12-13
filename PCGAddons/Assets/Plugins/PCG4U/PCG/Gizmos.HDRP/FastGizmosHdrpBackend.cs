@@ -15,9 +15,7 @@ namespace PCG.Fast.Hdrp
 		public void Initialize(FastGizmosBackendContext context)
 		{
 			_context = context;
-			_material = new Material(Shader.Find("PCG4U/FastGizmosShapeHdrp"));
-			_material.SetVector("_LightDirection", new Vector4(0.1f, -0.7f, 0.3f, 0));
-			_material.SetFloat("_ShadowStrength", 0.6f);
+			_material = FastGizmosBackendContext.CreateMaterial("PCG4U/FastGizmosShapeHdrp");
 
 			DestroyStaleVolumes();
 
@@ -64,6 +62,10 @@ namespace PCG.Fast.Hdrp
 
 		internal void Draw(CustomPassContext ctx)
 		{
+			if (_material == null)
+			{
+				_material = FastGizmosBackendContext.CreateMaterial("PCG4U/FastGizmosShapeHdrp");
+			}
 			if (ctx.hdCamera.camera != _context.GetSceneCamera())
 			{
 				return;

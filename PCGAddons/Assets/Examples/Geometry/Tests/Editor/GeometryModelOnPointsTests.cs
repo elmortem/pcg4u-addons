@@ -35,8 +35,7 @@ namespace PCG.Geometry.Examples.Tests
 			Assert.IsNotNull(modelType, "Model On Points is missing from this core.");
 			return UniTask.ToCoroutine(async () =>
 			{
-				var previousScene = SceneManager.GetActiveScene();
-				var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+				var scene = EditorSceneManager.NewPreviewScene();
 				var copies = new List<PcgSubGraph>();
 				var graph = new PcgExecGraph();
 				MeshInstanceMaker maker = null;
@@ -44,9 +43,9 @@ namespace PCG.Geometry.Examples.Tests
 				try
 				{
 					PCG.ValueCacheEnabled = false;
-					Assert.IsTrue(SceneManager.SetActiveScene(scene));
 					var owner = new GameObject("Geometry placement test");
 					owner.SetActive(false);
+					SceneManager.MoveGameObjectToScene(owner, scene);
 					maker = owner.AddComponent<MeshInstanceMaker>();
 					maker.Parent = owner.transform;
 					var component = owner.AddComponent<PcgComponent>();
@@ -108,8 +107,7 @@ namespace PCG.Geometry.Examples.Tests
 						{
 							UnityEngine.Object.DestroyImmediate(copy);
 						}
-						SceneManager.SetActiveScene(previousScene);
-						EditorSceneManager.CloseScene(scene, true);
+						EditorSceneManager.ClosePreviewScene(scene);
 					}
 				}
 			});

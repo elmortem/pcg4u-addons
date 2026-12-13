@@ -3,6 +3,10 @@
 Projects input points onto a terrain surface, updating their positions and normals.
 Supports different projection modes (surface, raycast, etc.).
 
+The height of a point is the height of the terrain plus the Y value of Offset. The node handles each input element separately, and each element keeps its tags and data.
+
+When no terrain is set, the node gives an empty set of points for each element and shows the reason on the node.
+
 ## Inputs
 
 ### Offset

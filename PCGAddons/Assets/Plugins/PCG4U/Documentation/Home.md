@@ -1,4 +1,8 @@
-PCG4U (Procedural Content Generation for Unity) - node-based tool for creating procedural content in Unity Editor and runtime.
+PCG4U (Procedural Content Generation for Unity) - node-based tool for creating procedural content in the Unity Editor.
+
+New to PCG4U? Choose **Tools → PCG → First Scene** in Unity and follow [[the woodland lesson|FirstScene]]. Make a mushroom prefab, grow mushrooms on a log and roll the log to see them grow on top again.
+
+For an existing project, read [[Upgrade PCG graphs|Migration]] before you open the graph editor.
 
 ## Overview
 

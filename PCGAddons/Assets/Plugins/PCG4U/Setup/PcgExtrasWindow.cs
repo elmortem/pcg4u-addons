@@ -71,6 +71,10 @@ namespace PCG.Setup
 			PcgSetupBanner.Draw();
 			EditorGUILayout.Space(6f);
 			DrawRequiredRow();
+			if (PcgPackageInstaller.IsResolving)
+				EditorGUILayout.HelpBox("Checking package versions...", MessageType.Info);
+			else if (PcgPackageInstaller.IsBusy)
+				EditorGUILayout.HelpBox("Installing packages...", MessageType.Info);
 			EditorGUILayout.Space();
 			if (_catalog == null)
 			{
@@ -99,7 +103,7 @@ namespace PCG.Setup
 				EditorGUILayout.LabelField("Install:", GUILayout.Width(50f));
 				using (new EditorGUI.DisabledScope(PcgPackageInstaller.IsBusy))
 				{
-					if (GUILayout.Button("Git", GUILayout.Width(80f)))
+					if (GUILayout.Button("Local", GUILayout.Width(80f)))
 						PcgPackageInstaller.Install(new[] { PcgSetupConstants.UniTaskGitUrl, PcgSetupConstants.CollectionsPackageName });
 					if (GUILayout.Button("OpenUPM", GUILayout.Width(80f)))
 					{
@@ -116,7 +120,7 @@ namespace PCG.Setup
 		{
 			EditorGUILayout.BeginVertical(EditorStyles.helpBox);
 			var title = string.IsNullOrEmpty(entry.Version) ? entry.DisplayName : entry.DisplayName + " " + entry.Version;
-			EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
+			EditorGUILayout.LabelField(title + "   (PCG4U >= " + entry.MinimumCore + ")", EditorStyles.boldLabel);
 			if (!string.IsNullOrEmpty(entry.Description))
 				EditorGUILayout.LabelField(entry.Description, EditorStyles.wordWrappedMiniLabel);
 			EditorGUILayout.BeginHorizontal();
@@ -136,7 +140,7 @@ namespace PCG.Setup
 				using (new EditorGUI.DisabledScope(PcgPackageInstaller.IsBusy))
 				{
 					if (GUILayout.Button("Update", GUILayout.Width(80f)))
-						InstallEntry(entry, PcgPackageIdentifier.Build(entry.GitUrl, entry.PackageName, entry.Version), false);
+						InstallEntry(entry, false);
 				}
 			}
 			else if (installed)
@@ -153,22 +157,31 @@ namespace PCG.Setup
 				using (new EditorGUI.DisabledScope(PcgPackageInstaller.IsBusy))
 				{
 					if (hasGit && GUILayout.Button("Git", GUILayout.Width(80f)))
-						InstallEntry(entry, PcgPackageIdentifier.Build(entry.GitUrl, entry.PackageName, entry.Version), false);
+						InstallEntry(entry, false);
 					if (hasOpenUpm && GUILayout.Button("OpenUPM", GUILayout.Width(80f)))
-						InstallEntry(entry, entry.PackageName + "@" + entry.OpenUpmVersion, true);
+						InstallEntry(entry, true);
 				}
 			}
 			EditorGUILayout.EndHorizontal();
 			EditorGUILayout.EndVertical();
 		}
 
-		private void InstallEntry(PcgExtrasPackageEntry entry, string rootIdentifier, bool useOpenUpm)
+		private void InstallEntry(PcgExtrasPackageEntry entry, bool useOpenUpm)
 		{
-			if (!PcgDependencyResolver.TryBuildInstallList(entry, _catalog, rootIdentifier, out var identifiers))
+			var sources = new List<PcgGitDependency>();
+			if (!PcgDependencyResolver.TryCollect(entry, _catalog, sources))
 				return;
+			var fixedIdentifiers = new List<string>();
 			if (useOpenUpm)
+			{
 				PcgManifestRegistryUtility.EnsureOpenUpmScope(entry.PackageName);
-			PcgPackageInstaller.Install(identifiers.ToArray());
+				fixedIdentifiers.Add(entry.PackageName + "@" + entry.OpenUpmVersion);
+			}
+			else
+			{
+				sources.Add(PcgDependencyResolver.ToSource(entry));
+			}
+			PcgPackageInstaller.InstallResolved(sources, fixedIdentifiers);
 		}
 	}
 }

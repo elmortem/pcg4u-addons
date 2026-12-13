@@ -177,7 +177,11 @@ MonoBehaviour:
       Name: ScaleMax
       Default:
         rid: 1664906078027251785
-  ContentVersion: 110
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.0
+  ContentVersion: 112
   references:
     version: 2
     RefIds:

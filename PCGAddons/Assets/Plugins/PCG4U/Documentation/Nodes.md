@@ -47,6 +47,7 @@ The usual chain is **Point Bounds → Set Attribute (`priority`) → Prune Point
 * [[Points Near Points Node|PCG/SelectPoints/Points-Near-Points-Node]] - selects the points that are near the target points
 
 ### Points
+* [[Merge|PCG/Points/Combine-Points-Node]] - joins point clouds in input order
 * [[Sort Points By Attribute Node|PCG/Attributes/Sort-Points-By-Attribute-Node]] - stable sort by an attribute value
 
 ### Attributes
@@ -77,6 +78,7 @@ An assembly is a group of prefabs that an artist made by hand. The Assembly Capt
 * [[Ridged Noise Node|PCG/Noises/Ridged-Noise-Node]] - wraps a source noise to produce ridges
 
 ### Instances
+* [[Model On Points|PCG/Instances/Model-On-Points-Node]] - places shared mesh parts with optional LOD and collision meshes
 * [[GameObjects Node|PCG/Instances/Game-Objects-Node]] - converts points to GameObject instances
 * [[GameObjects By Attribute Node|PCG/Instances/Game-Objects-By-Attribute-Node]] - selects the prefab set by an integer point attribute
 * [[GameObjects Assembly Node|PCG/Instances/Game-Objects-Assembly-Node]] - stamps a prefab collage on each point as per-element instances

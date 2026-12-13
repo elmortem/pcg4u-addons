@@ -18,7 +18,7 @@ When the input has no `depth` attribute, the node uses 0 for all the points. The
 
 ### Points
 
-The points with the `id`, `parentId`, `depth` and `rel*` attributes. You can connect more than one input. The node merges all the inputs.
+The points with the `id`, `parentId`, `depth` and `rel*` attributes. The node looks for the `id` and the parent only inside each input element. When one hierarchy comes from more than one element, put a Merge node before this node.
 
 ## Variables
 

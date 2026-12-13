@@ -15,7 +15,7 @@ The distance over which the curve is evaluated.
 
 ### TargetPoints
 
-The points distances are measured to. With no targets, every point uses the curve value at distance 1.
+The points distances are measured to. The points of all connected sets are used together. With no targets, every point uses the curve value at distance 1.
 
 ## Variables
 

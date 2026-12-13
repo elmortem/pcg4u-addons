@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using PCG.Exec;
@@ -62,15 +61,16 @@ namespace PCG.Grammar.Examples.Tests
 					{
 						Assert.IsTrue(output.DataOnly, "The example must not spawn objects during evaluation.");
 					}
-					await executor.ComputeAsync(CancellationToken.None);
 					if (executor is RegionEdgesToSegmentsNodeExecutor contour)
 					{
+						await PcgComputeSystem.ResolveAsync(contour);
 						Assert.AreEqual(4, contour.Corners.Value.Count, contour.NodeInfo);
 						Assert.AreEqual(4, contour.Results.Value.Count, contour.NodeInfo);
 						Assert.AreEqual(0, contour.Incomplete.Value.Count, contour.NodeInfo);
 					}
 					if (executor is SubGraphOutputNodeExecutor boundary)
 					{
+						await PcgComputeSystem.ResolveAsync(boundary);
 						object resolved = boundary.GetResolvedValue();
 						Assert.IsTrue(boundary.Data.GetValueType().IsInstanceOfType(resolved), boundary.Data.Name);
 						outputs.Add(boundary.Data.Name, resolved);

@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -524942693, guid: 945a04bd8b3a341448b9280f17af8dc4, type: 3}
+  m_Name: ExcludeFootprints
+  m_EditorClassIdentifier:
+  GraphData:
+    Nodes:
+    - rid: 101
+    - rid: 102
+    - rid: 103
+    - rid: 104
+    - rid: 105
+    - rid: 106
+    Edges:
+    - FromNodeId: 1
+      FromPort: Value
+      ToNodeId: 5
+      ToPort: Points
+    - FromNodeId: 2
+      FromPort: Value
+      ToNodeId: 4
+      ToPort: Points
+    - FromNodeId: 3
+      FromPort: Value
+      ToNodeId: 5
+      ToPort: Expand
+    - FromNodeId: 4
+      FromPort: Inside
+      ToNodeId: 5
+      ToPort: OtherPoints
+    - FromNodeId: 5
+      FromPort: Results
+      ToNodeId: 6
+      ToPort: Value
+    NextNodeId: 7
+    Variables: []
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 3
+      Version: 2.0.0
+  ContentVersion: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: SubGraphInputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 1
+        NodePosition: {x: 0, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle:
+        Name: Points
+        Value:
+          rid: 111
+    - rid: 102
+      type: {class: SubGraphInputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 2
+        NodePosition: {x: 0, y: 200}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle:
+        Name: Candidates
+        Value:
+          rid: 112
+    - rid: 103
+      type: {class: SubGraphInputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 3
+        NodePosition: {x: 300, y: 500}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle:
+        Name: Expand
+        Value:
+          rid: 113
+    - rid: 104
+      type: {class: FilterElementsNode, ns: PCG.Collections, asm: PCG}
+      data:
+        NodeId: 4
+        NodePosition: {x: 300, y: 200}
+        NodeCollapsed: 0
+        NodeWidth: 240
+        NodeTitle: Tagged footprints
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Filter: 0
+        Selector: footprint
+        Value:
+    - rid: 105
+      type: {class: DifferenceNode, ns: PCG.Spatial, asm: PCG}
+      data:
+        NodeId: 5
+        NodePosition: {x: 640, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 250
+        NodeTitle: Exclude occupied area
+        GizmosOptions:
+          Override: 0
+          Color: {r: 1, g: 1, b: 1, a: 1}
+          PointSize: 1
+        IsPreviewLocal: 0
+        Density: 0
+        CheckVertical: 0
+        KeepZeroDensityPoints: 0
+        Expand: 0
+    - rid: 106
+      type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
+      data:
+        NodeId: 6
+        NodePosition: {x: 980, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle:
+        Name: Remaining
+        Value:
+          rid: 114
+    - rid: 111
+      type: {class: PointsValue, ns: PCG.Values, asm: PCG}
+      data:
+        Points: []
+    - rid: 112
+      type: {class: PointsValue, ns: PCG.Values, asm: PCG}
+      data:
+        Points: []
+    - rid: 113
+      type: {class: FloatValue, ns: PCG.Values, asm: PCG}
+      data:
+        Value: 0
+    - rid: 114
+      type: {class: PointsValue, ns: PCG.Values, asm: PCG}
+      data:
+        Points: []

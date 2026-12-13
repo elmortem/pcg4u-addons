@@ -8,7 +8,7 @@ namespace PCG.Terrain
 		DisplayName = "Terrain Tiles Output", Category = "Terrain", Tags = new[] { "tiles", "layers", "seams" })]
 	public sealed class TerrainTilesOutputNode : PcgPreviewNode
 	{
-		[Input(Backing = PcgShowBackingValue.Never)]
+		[Input(Backing = PcgShowBackingValue.Never, MultipleEdges = true)]
 		[PcgMemberInfo("Connect the Tile outputs of Terrain Stack Source nodes on the same world grid.")]
 		public PcgTerrainTile Tiles;
 

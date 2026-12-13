@@ -7,7 +7,7 @@ Uses either XZ or XY coordinates for noise lookup.
 
 ### Noise
 
-Noise generator to sample for density values.
+Noise generator to sample for density values. If no noise is set, the node outputs an empty set of points for each input set and shows the reason on the node.
 
 ### Points
 

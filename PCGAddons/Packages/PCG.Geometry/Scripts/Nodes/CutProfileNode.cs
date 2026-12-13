@@ -15,7 +15,7 @@ namespace PCG.Geometry
 		[PcgMemberInfo("Connect the closed outline to cut.")]
 		public SweepProfile Profile;
 
-		[Input(Backing = PcgShowBackingValue.Never)]
+		[Input(Backing = PcgShowBackingValue.Never, MultipleEdges = true)]
 		[PcgMemberInfo("Connect one or more closed outlines. Overlapping cutters act together.")]
 		public SweepProfile Cutters;
 

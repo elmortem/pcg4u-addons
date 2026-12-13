@@ -2,7 +2,7 @@
 	"name": "com.elmortem.pcg.terrain",
 	"displayName": "PCG Terrain",
 	"description": "Deterministic terrain height, paint and hole composition for PCG4U.",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"pcgMinimumCore": "2.0.0",
 	"unity": "2022.3",
 	"author": "Makar Osokin",

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,14 +6,26 @@ namespace PCG.Setup
 {
 	public static class PcgDependencyResolver
 	{
-		public static bool TryBuildInstallList(PcgExtrasPackageEntry entry, PcgExtrasCatalog catalog, string rootIdentifier, out List<string> identifiers)
+		public static bool TryCollect(PcgExtrasPackageEntry entry, PcgExtrasCatalog catalog, List<PcgGitDependency> sources)
 		{
-			identifiers = new List<string>();
+			return TryCollect(entry, catalog, NeedsInstall, sources);
+		}
+
+		public static bool TryCollect(PcgExtrasPackageEntry entry, PcgExtrasCatalog catalog, Func<PcgGitDependency, bool> filter, List<PcgGitDependency> sources)
+		{
 			var visited = new HashSet<string> { entry.PackageName };
-			if (!Collect(entry, catalog, visited, identifiers))
-				return false;
-			identifiers.Add(rootIdentifier);
-			return true;
+			return Collect(entry, catalog, filter, visited, sources);
+		}
+
+		public static PcgGitDependency ToSource(PcgExtrasPackageEntry entry)
+		{
+			return new PcgGitDependency
+			{
+				PackageName = entry.PackageName,
+				GitUrl = entry.GitUrl,
+				Version = entry.Version,
+				MinimumCore = entry.MinimumCore
+			};
 		}
 
 		public static PcgExtrasPackageEntry FindEntry(PcgExtrasCatalog catalog, string packageName)
@@ -25,7 +38,7 @@ namespace PCG.Setup
 			return null;
 		}
 
-		private static bool Collect(PcgExtrasPackageEntry entry, PcgExtrasCatalog catalog, HashSet<string> visited, List<string> identifiers)
+		private static bool Collect(PcgExtrasPackageEntry entry, PcgExtrasCatalog catalog, Func<PcgGitDependency, bool> filter, HashSet<string> visited, List<PcgGitDependency> sources)
 		{
 			foreach (var addonName in entry.AddonDependencies)
 			{
@@ -37,29 +50,30 @@ namespace PCG.Setup
 					Debug.LogError("PCG4U Extras: dependency '" + addonName + "' is not found in PcgExtrasCatalog. Installation aborted.");
 					return false;
 				}
-				if (!Collect(addonEntry, catalog, visited, identifiers))
+				if (!Collect(addonEntry, catalog, filter, visited, sources))
 					return false;
-				if (NeedsInstall(addonEntry.PackageName, addonEntry.Version))
-					identifiers.Add(PcgPackageIdentifier.Build(addonEntry.GitUrl, addonEntry.PackageName, addonEntry.Version));
+				var addonSource = ToSource(addonEntry);
+				if (filter(addonSource))
+					sources.Add(addonSource);
 			}
 			foreach (var gitDependency in entry.GitDependencies)
 			{
 				if (!visited.Add(gitDependency.PackageName))
 					continue;
-				if (NeedsInstall(gitDependency.PackageName, gitDependency.Version))
-					identifiers.Add(PcgPackageIdentifier.Build(gitDependency.GitUrl, gitDependency.PackageName, gitDependency.Version));
+				if (filter(gitDependency))
+					sources.Add(gitDependency);
 			}
 			return true;
 		}
 
-		private static bool NeedsInstall(string packageName, string version)
+		private static bool NeedsInstall(PcgGitDependency source)
 		{
-			var installedVersion = PcgPackageUtility.GetInstalledVersion(packageName);
+			var installedVersion = PcgPackageUtility.GetInstalledVersion(source.PackageName);
 			if (installedVersion == null)
 				return true;
-			if (string.IsNullOrEmpty(version))
+			if (string.IsNullOrEmpty(source.Version))
 				return false;
-			return installedVersion != version;
+			return installedVersion != source.Version;
 		}
 	}
 }

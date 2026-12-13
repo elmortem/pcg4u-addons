@@ -3,6 +3,7 @@
 Applies an arithmetic operation to two point values and writes the result into a target attribute.
 The node reads and writes with selectors. A selector that starts with `$` is a built-in point channel, for example `$scale` or `$normal`. A selector without the prefix is a named attribute column, for example `height`.
 The second operand is a constant or a second selector.
+A vector type applies the operation to each component. An operand that gives one value, for example a channel, a column of one component or the constant, goes to all components. An operand that gives a vector must have the same width as the type. If an operand does not agree with the type, the node writes no points and shows `Invalid selector` in its title.
 
 ## Inputs
 
@@ -38,7 +39,7 @@ The attribute that gives the color of the preview points. Keep this field empty 
 
 ### SelectorA
 
-The selector of the first operand.
+The selector of the first operand. A column that does not exist gives zero.
 
 ### SelectorB
 
@@ -46,11 +47,11 @@ The selector of the second operand. The node uses this selector when UseConstant
 
 ### TargetSelector
 
-The selector that receives the result.
+The selector that receives the result. A selector of one component, for example `tint.w`, accepts the Float type only.
 
 ### Type
 
-The value type of the target attribute column. The Float3 type reads and writes vectors, and the constant operand goes to all three components.
+The value type of the target attribute column: Float, Int, Bool, Float3, Float2 or Float4. The type also gives the width of the operation.
 
 ### UseConstantB
 

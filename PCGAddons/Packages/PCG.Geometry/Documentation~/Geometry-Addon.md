@@ -55,6 +55,23 @@ Remove repeated points, reversals and crossings on the path. If a section folds 
 
 The face and point attributes `panelRow` and `panelColumn` identify the cell. They can be negative. The integer `panelId` identifies a piece within this output. The point attribute `panelArea` gives its top area. Keep at most 65536 coplanar input triangles and 100000 candidate cells. Use a common face direction. The plane coordinates use the same precision as **Cut Profile**.
 
+## Grow a group of curved profiles
+
+Add **Radial Profiles**. Each path starts inside a horizontal disk around **Center**. **Count** controls how many paths grow. Keep **Seed** fixed when increasing Count to retain earlier paths. **Height** sets vertical reach before bending. **Spread** offsets each tip horizontally. **Droop** lowers it. **Variation** changes height, width, direction and spread per path and twists the strips. **Scale** changes the whole group around Center.
+
+1. Add one entry to **Bands**. Set **From** to 0 and **To** to 1 to cover each path from base to tip. Set **Sides** to 0 for a two-edge strip, or to 3 or more for a tube. A strip needs a two-sided material when seen from both directions.
+2. Set **Width** and **Tip Width** to the full width or diameter at the ends. Use zero Tip Width for a point. **Bulge** adds width at the middle. More **Steps** give a smoother arc. **Caps** closes the ends of a tube.
+3. To change the cross-section along a path, split the interval between two bands. For example, set the first to 0 through 0.8 and the second to 0.8 through 1. Each band has its own UV square. Set **Surface** to the first surface number and **Variants** to the number of consecutive surfaces to sample.
+
+## Reuse one material across surfaces
+
+Connect **Merge Geometry → Geometry** to **Optimize Geometry → Source** before **Geometry Output**. Keep **Slots** empty to clean up the mesh without remapping surfaces. The node removes unused vertices and zero-area triangles. **Weld** joins exact matches in position, UV and geometric normal direction. Use **Smooth Edges** with Weld only where smoothing across hard edges is acceptable. UV seams stay split. **Remove Duplicates** keeps the first face and its attributes when the output indices, winding and original surface match.
+
+1. Prepare a texture atlas with equal tiles. Use the same layout for each map on the material. For a two-column, one-row atlas set **Columns** to 2 and **Rows** to 1.
+2. In **Slots**, map each **Source** surface number to **Target** 0. Give the first source **Tile** 0 and the second **Tile** 1. Tiles start at the bottom left and advance to the right. Set **Padding** to the gutter width divided by the tile width, such as 0.0625 for a 16-pixel gutter in a 256-pixel square.
+3. For UVs outside the unit square, enable **Fit** to scale the UV bounds of that surface into its tile. This changes texture density and removes tiling. Use **Tile** −1 to keep the existing UVs when only remapping material slots. Omitted surfaces retain their UVs and numbers.
+4. Connect **Geometry** to **Geometry Output** and assign the atlas material. Keep different shader or transparency requirements on separate targets. The node performs geometry and UV processing. You supply the textures and material.
+
 ## Deliver the mesh
 
 To assign one material to a complete part, connect that part to **Set Geometry Surface → Source**. Choose an unused **Surface** category. For example, select **Bevel** and assign the part material to **Bevel Material** on **Geometry Output**. Use **Side** for the base material. The node copies the mesh and replaces the surface category on every triangle. It keeps UVs and all other face attributes.

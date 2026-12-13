@@ -10,6 +10,7 @@ namespace PCG.Setup
 		public string Description;
 		public string PackageName;
 		public string Version;
+		public string MinimumCore;
 		public string GitUrl;
 		public string OpenUpmVersion;
 		public List<PcgGitDependency> GitDependencies = new();

@@ -15,7 +15,7 @@ The world position points face when no target points are connected.
 
 ### TargetPoints
 
-The points to face. Each point turns toward its nearest target.
+The points to face. The points of all connected sets are used together. Each point turns toward its nearest target.
 
 ## Outputs
 
