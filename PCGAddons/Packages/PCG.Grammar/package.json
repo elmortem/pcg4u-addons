@@ -1,13 +1,13 @@
 {
 	"name": "com.elmortem.pcg.grammar",
 	"displayName": "PCG Grammar",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"pcgMinimumCore": "2.0.0",
 	"unity": "2022.3",
 	"author": "Makar Osokin",
 	"description": "Shape grammar, module layouts, contour slots and straight skeleton geometry for PCG4U.",
 	"dependencies": {
-		"com.elmortem.pcg.geometry": "0.1.1",
+		"com.elmortem.pcg.geometry": "0.1.2",
 		"com.elmortem.pcg.polygons": "0.1.0",
 		"com.unity.mathematics": "1.2.6",
 		"com.unity.splines": "2.8.2",

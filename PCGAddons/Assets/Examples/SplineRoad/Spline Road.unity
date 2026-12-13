@@ -400,7 +400,7 @@ MonoBehaviour:
       Version: 2.0.0
     - Library: com.elmortem.pcg.geometry
       Format: 1
-      Version: 0.1.1
+      Version: 0.1.2
     - Library: com.elmortem.pcg.splines
       Format: 1
       Version: 0.1.0

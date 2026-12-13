@@ -65,7 +65,7 @@ PCGAddons/
 └─ *.csproj / PCGAddons.sln       ← генерируются Unity, не редактируются вручную
 ```
 
-Папка `PCGAddons/` лежит внутри git-репозитория `pcg4u-addons`. Уровнем выше, в корне репозитория, — `.github/workflows/tag-packages.yml` (автотегирование версий пакетов, см. раздел 9).
+Папка `PCGAddons/` лежит внутри git-репозитория `pcg4u-addons`. Уровнем выше, в корне репозитория, — `.github/workflows/tag-packages.yml` (ручной запуск тегирования пакетов, см. раздел 9).
 
 Внешние git-зависимости ядра (см. `manifest.json`): `com.elmortem.brg`, `com.elmortem.octree`, `com.elmortem.delone`, `com.cysharp.unitask`.
 
@@ -232,9 +232,9 @@ public class FooNode : PcgPreviewNode
 - Каждый мерж в `main`, который меняет содержимое пакета, сопровождается бампом `version` в `package.json` этого пакета.
 - Новый номер версии аддона прописывается в `dependencies` зависимых аддонов. Зависимости внутри репозитория: `PCG.Mazes`, `PCG.SpriteShapes`, `PCG.Sweep` и `PCG.Polygons` вместе с `PCG.Grammar` и `PCG.Terrain` зависят от `com.elmortem.pcg.splines`. `PCG.Geometry` зависит от `com.elmortem.pcg.sweep`, `com.elmortem.pcg.polygons` и `com.elmortem.pcg.splines`. Для `PCG.Grammar` также нужны `com.elmortem.pcg.geometry` и `com.elmortem.pcg.polygons`. Для `PCG.Polygons` нужен `com.elmortem.pcg.mazes`. Для `PCG.Sweep` нужен `com.elmortem.pcg.polygons`.
 
-### 9.3 Автотегирование
+### 9.3 Теги пакетов
 `.github/workflows/tag-packages.yml` в корне репозитория ставит теги вида `<packageName>/<version>`.
-- Триггеры: push в `main` по путям `PCGAddons/Packages/**/package.json`, плюс ручной `workflow_dispatch`.
+- Запуск только вручную через `workflow_dispatch`. Для локальных комплектов `.unitypackage` теги не требуются.
 - Экшен читает `name` и `version` из каждого `PCGAddons/Packages/*/package.json`, берёт только пакеты `com.elmortem.*`, и создаёт тег, если такого ещё нет. Существующие теги не двигаются.
 - Руками теги в этом репозитории не ставятся.
 

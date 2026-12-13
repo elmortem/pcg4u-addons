@@ -2,7 +2,7 @@
 	"displayName": "PCG Geometry",
 	"name": "com.elmortem.pcg.geometry",
 	"author": "Makar Osokin",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"pcgMinimumCore": "2.0.0",
 	"unity": "2022.3",
 	"description": "Create and combine mesh geometry from parametric sections in PCG4U.",
@@ -10,6 +10,8 @@
 	"category": "Utility",
 	"dependencies": {
 		"com.unity.mathematics": "1.2.6",
+		"com.unity.splines": "2.8.2",
+		"com.unity.collections": "2.5.1",
 		"com.elmortem.pcg.polygons": "0.1.0",
 		"com.elmortem.pcg.splines": "0.1.0",
 		"com.elmortem.pcg.sweep": "0.1.0"

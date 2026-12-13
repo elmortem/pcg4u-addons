@@ -18,8 +18,8 @@ Use these nodes to preview a changed surface in a graph. The source terrain stay
 1. Add **Watershed Erosion** and **Terrain Stack Source** with the same saved TerrainData and world origin. To work on an earlier result, connect its **Tile** to **Previous Tile** on both nodes.
 2. Connect one or more spline paths to **Rivers**. Use world Y at water level. Width is the full width in metres. A `pcg.width` channel takes precedence. **Depth** controls the bed and **Bank Width** sets the distance to the hillside. **Bend Bias** makes the inner bank shallower.
 3. Connect older courses to **Former Channels**. Increase **Infill** for partially buried channels. Raise a path above water level to leave a dry hollow. Leave both spline inputs empty to work on hills only.
-4. Optionally assign a tileable linear height map to **Rock Height**. Enable Read/Write and disable sRGB on the import. The red channel controls resistance. Dark areas wear away faster. **Rock Scale** is the tile size in world metres. **Rock Cut** limits direct removal on slopes. Disconnect the texture to remove its influence on channel shape and rain.
-5. Set **Rain Cut** in metres, **Catchment** in square metres and **Sediment** as a fraction. A smaller catchment lets minor streams cut into hills. Each terrain drains to its own edges. This is a terrain operation. Add water separately.
+4. Optionally assign a tileable linear height map to **Rock Height**. Enable Read/Write and disable sRGB on the import. The red channel controls resistance. Dark areas wear away faster. **Rock Scale** sets the characteristic size in metres. The node blends rotated samples of the map at several scales and filters the result. Softer rock widens the cut bank. **Rock Cut** limits direct removal on slopes. Disconnect the texture to remove its influence on channel shape and rain.
+5. Set **Rain Cut** in metres, **Catchment** in square metres and **Sediment** as a fraction. A smaller catchment lets minor streams cut into hills. The node routes runoff towards the river and tile edges, spreads incision onto neighbouring cells and limits new pits along the bank. Drainage stops at each tile boundary. This is a terrain operation. Add water separately.
 6. Connect **Layer** to **Layers** on the stack. To paint, assign saved layers for gravel, exposed stone and silt. Connect their three outputs to the same **Layers** port.
 
 ## Place objects by habitat
@@ -93,5 +93,7 @@ Cancel during the operation to restore previous output data. Use **Edit > Undo**
 ## Apply during Generate
 
 For a single tile, leave **Height Output** on the stack empty and set **Single Output** on **Terrain Tiles Output** to the separate PCG copy. This keeps the placement cache independent of writes to that copy. For multiple tiles use the stack outputs described above and clear **Single Output**.
+
+Upgrading a format 1 graph to format 2 preserves output references and existing connections. Manual terrain writes remain manual. To keep an older river profile, back up its output before the first regeneration with 0.1.2.
 
 Connect **Apply On Generate** directly to **Instances** on **Result**. Generate writes the prepared changes. Preview leaves the assets alone. Clear removes generated objects and keeps the terrain. Use Undo to revert a terrain write. Leave the port disconnected for manual application.

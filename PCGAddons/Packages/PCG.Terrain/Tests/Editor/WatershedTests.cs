@@ -16,6 +16,36 @@ namespace PCG.Terrain.Tests
 	{
 		private static readonly RiverReach[] Empty = Array.Empty<RiverReach>();
 
+		[Test]
+		public void WeatheringDoesNotOpenPondsBesideTheRiver()
+		{
+			var g = Grid();
+			for (int i = 0; i < g.Height.Length; i++)
+			{
+				g.Height[i] = .12f + Mathf.Max(0, Mathf.Abs(i % 65 - 32) - 10) * .72f;
+			}
+			var rock = new RockField(1, 1, new[] { Color.black });
+			new Watershed(g, default).Erode(River(0), Empty, 2, 20, .8f, 0, rock, 8, 6, 4, 12, .6f);
+			Assert.AreEqual(-2f, g.Height[32 * 65 + 32], .001f);
+			float lowest = g.Height.Where((h, i) => g.River[i] < .01f).Min();
+			Assert.Greater(lowest, 0f);
+		}
+
+		[Test]
+		public void DeepRunoffPreservesADownhillPathAlongTheValley()
+		{
+			var g = Grid(.32f);
+			var before = g.Height.ToArray();
+			new Watershed(g, default).Erode(Empty, Empty, 1, 2, 0, 0, null, 12, 0, 5, 22, .3f);
+			int throat = 48 * 65 + 32;
+			Assert.Less(g.Height[throat], before[throat] - .5f);
+			for (int z = 1; z < 64; z++)
+			{
+				int i = z * 65 + 32;
+				Assert.Less(g.Height[i + 65], g.Height[i]);
+			}
+		}
+
 		[UnityTest]
 		public IEnumerator GenerateWritesOnlyTheConnectedOutputAndPreservesSource()
 		{

@@ -9,9 +9,13 @@ For an Asset Store project, follow [Install or update add-ons](PCGAddons/Assets/
 
 To study the HDRP examples, open the **PCGAddons** project with Unity 2022.3.62f2. Select a scene under **Tools → PCG → Examples** and press **Generate**. The sample scenes and the model graphs live in this repository, separately from the package code.
 
+- [Oxbow](PCGAddons/Docs/notes/oxbow/README.md) uses current and abandoned channels, rock hardness and runoff to cut a river into one Terrain. Compare the bare surface before adding trees or rock prefabs.
+- [Spline Road](PCGAddons/Docs/notes/spline-road/README.md) tiles a road mesh along an editable spline.
 - [Mill Crossing and Pine Inlet](PCGAddons/Docs/notes/river-valley/README.md) let you inspect a river, a mill and a settlement.
 - [Wetland plants](PCGAddons/Docs/notes/river-valley/Wetland.md) show how to adjust three plants and use one material per mesh.
 - [Meridian](PCGAddons/Docs/notes/meridian/README.md) lets you edit the city boundary, building models and traffic. [Street Network](PCGAddons/Docs/notes/meridian/Street-Network.md) explains how to draw streets and subdivide lots.
+
+The examples use PCG4U 2.0.0 or later. For the Oxbow and Spline Road updates, install Terrain and Geometry 0.1.2. If you use Grammar, update it to 0.1.2 together with Geometry. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
 
 ## Splines
 

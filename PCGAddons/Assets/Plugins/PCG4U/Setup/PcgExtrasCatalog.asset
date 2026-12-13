@@ -103,7 +103,7 @@ MonoBehaviour:
   - DisplayName: PCG Geometry
     Description:
     PackageName: com.elmortem.pcg.geometry
-    Version: 0.1.1
+    Version: 0.1.2
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Geometry
     OpenUpmVersion:
@@ -115,7 +115,7 @@ MonoBehaviour:
   - DisplayName: PCG Grammar
     Description:
     PackageName: com.elmortem.pcg.grammar
-    Version: 0.1.1
+    Version: 0.1.2
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Grammar
     OpenUpmVersion:
@@ -127,7 +127,7 @@ MonoBehaviour:
   - DisplayName: PCG Terrain
     Description:
     PackageName: com.elmortem.pcg.terrain
-    Version: 0.1.1
+    Version: 0.1.2
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Terrain
     OpenUpmVersion:

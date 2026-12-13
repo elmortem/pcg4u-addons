@@ -48,35 +48,72 @@ namespace PCG.Terrain
 				}
 				float u = (_g.Origin.x + i % _g.N * _g.Dx) / scale;
 				float v = (_g.Origin.z + i / _g.N * _g.Dz) / scale;
-				float h = rock.Sample(u, v) * .69f + rock.Sample(.77f * v - .24f * u, .77f * u + .24f * v) * .31f;
-				_g.Hardness[i] = Step(.14f, .84f, h);
+				float warp = rock.Sample(.24f * u + .13f * v, -.18f * u + .29f * v) - .5f;
+				float h = rock.Sample(u * .45f - .18f * v + .23f * warp, v * .45f + .18f * u)
+					+ .6f * rock.Sample(.84f * v - .32f * u, .86f * u + .22f * v + warp * .17f);
+				_g.Hardness[i] = Step(.13f, .87f, h * .5f + .2f * (warp + .5f));
 			}
-			Cut(old, true, depth, bank, bend, infill);
-			Cut(rivers, false, depth, bank, bend, infill);
+			var erosion = new Runoff(_g);
+			Array.Clear(_g.Change, 0, _g.Change.Length);
+			if (rock != null)
+			{
+				erosion.Smooth(_g.Hardness, scale * .047f, work);
+				if (rivers.Length > 0 || old.Length > 0)
+				{
+					for (int i = 0; i < before.Length; i++)
+					{
+						work.Step();
+						_g.Change[i] = .5f - _g.Hardness[i];
+					}
+					erosion.Smooth(_g.Change, Mathf.Max(scale * .09f, bank * .08f), work);
+				}
+			}
+			var water = _g.Stone;
+			Array.Fill(water, float.NegativeInfinity);
+			Cut(old, true, depth, bank, bend, infill, water);
+			Cut(rivers, false, depth, bank, bend, infill, water);
+			var ground = _g.Height;
+			var baseHeight = _nearest;
+			bool weather = rain > 0 || rock != null && abrasion > 0;
+			if (weather)
+			{
+				Array.Copy(ground, baseHeight, ground.Length);
+			}
+			if (rock != null && abrasion > 0)
+			{
+				for (int i = 0; i < ground.Length; i++)
+				{
+					work.Step();
+					float slope = _g.Slope(i % _g.N, i / _g.N);
+					float exposure = Step(.19f, .88f, slope);
+					_g.Change[i] = exposure * (1 - _g.Hardness[i]);
+				}
+				erosion.Smooth(_g.Change, scale * .07f, work);
+				for (int i = 0; i < ground.Length; i++)
+				{
+					work.Step();
+					ground[i] -= abrasion * _g.Change[i] * (1 - _g.River[i]);
+				}
+			}
 			if (rain > 0)
 			{
-				new Runoff(_g).Apply(rain, catchment, sediment, work);
+				erosion.Apply(rain, catchment, sediment, work);
 			}
-			for (int i = 0; i < before.Length; i++)
+			if (weather)
+			{
+				erosion.Resolve(baseHeight, water, work);
+			}
+			for (int i = 0; i < ground.Length; i++)
 			{
 				work.Step();
 				float slope = _g.Slope(i % _g.N, i / _g.N);
-				float amount = Step(.18f, .84f, slope) * (1 - _g.River[i]);
-				float resistance = _g.Hardness[i];
-				float cut = rock == null ? 0 : abrasion * (1 - resistance) * amount;
-				_g.Stone[i] = Mathf.Clamp01(Step(.31f, .92f, slope) * (.86f + .26f * resistance)
-					+ .35f * amount * resistance);
-				_g.Change[i] = cut;
-			}
-			for (int i = 0; i < before.Length; i++)
-			{
-				work.Step();
-				_g.Height[i] -= _g.Change[i];
-				_g.Change[i] = Mathf.Abs(_g.Height[i] - before[i]) > .00001f ? 1 : 0;
+				float stone = Step(.31f, 1.04f, slope) * (.78f + .26f * _g.Hardness[i]);
+				_g.Stone[i] = Mathf.Clamp01(stone + .24f * Step(.16f, .8f, slope) * _g.Hardness[i] - .32f * _g.Silt[i]);
+				_g.Change[i] = Mathf.Abs(ground[i] - before[i]) > .00001f ? 1 : 0;
 			}
 		}
 
-		private void Cut(RiverReach[] reaches, bool abandoned, float depth, float bank, float bias, float fill)
+		private void Cut(RiverReach[] reaches, bool abandoned, float depth, float bank, float bias, float fill, float[] waterLevel)
 		{
 			if (reaches.Length == 0)
 			{
@@ -98,7 +135,7 @@ namespace PCG.Terrain
 				{
 					continue;
 				}
-				float pad = Mathf.Max(r.Radius, r.EndRadius) * 1.15f + bank;
+				float pad = Mathf.Max(r.Radius, r.EndRadius) * 1.15f + bank * 1.38f;
 				int left = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, b.x) - pad) / _g.Dx));
 				int right = Mathf.Min(n - 1, Mathf.CeilToInt((Mathf.Max(a.x, b.x) + pad) / _g.Dx));
 				int bottom = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.z, b.z) - pad) / _g.Dz));
@@ -141,7 +178,7 @@ namespace PCG.Terrain
 				float hardness = _g.Hardness[i];
 				float distance = Mathf.Sqrt(_nearest[i]);
 				radius *= (abandoned ? .74f : 1f) * (1 - .114f * hardness);
-				float spread = bank * (1 - .46f * Mathf.Clamp01(-turn));
+				float spread = bank * (1 - .46f * Mathf.Clamp01(-turn)) * (1 + .74f * _g.Change[i]);
 				float u = distance / radius;
 				float edge = 1 - Step(radius, radius + spread, distance);
 				if (edge <= 0)
@@ -149,12 +186,16 @@ namespace PCG.Terrain
 					continue;
 				}
 				float water = r.Start.y + dir.y * t;
+				if (!abandoned)
+				{
+					waterLevel[i] = water;
+				}
 				float inner = Mathf.Clamp01(turn) * Step(.15f, .83f, u);
 				float bed = (1 - Step(.26f, 1.04f, u)) * (1 - .58f * inner);
 				float bar = inner * (1 - Step(.85f, 1.28f, u));
 				float seat = water - depth * bed * (abandoned ? 1 - fill : 1) + depth * .17f * bar;
 				float bankHeight = Mathf.Clamp01((distance - radius) / spread);
-				seat += Mathf.Max(0, _g.Height[i] - water) * bankHeight * (.26f + .15f * hardness);
+				seat += Mathf.Max(0, _g.Height[i] - water) * bankHeight * (.24f + .12f * hardness);
 				float value = Mathf.LerpUnclamped(_g.Height[i], seat, edge);
 				_g.Height[i] = Mathf.Min(_g.Height[i], value);
 				float margin = Step(.5f, .97f, u) * (1 - Step(1, 1.58f, u));

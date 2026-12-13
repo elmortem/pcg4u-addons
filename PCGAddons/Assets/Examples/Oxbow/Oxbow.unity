@@ -303,8 +303,8 @@ MonoBehaviour:
       Format: 1
       Version: 0.1.0
     - Library: com.elmortem.pcg.terrain
-      Format: 1
-      Version: 0.1.1
+      Format: 2
+      Version: 0.1.2
   Variables: []
   InstanceMakerComponents:
   - {fileID: 1055833713}
@@ -962,15 +962,15 @@ MonoBehaviour:
         Priority: 0
         Width: 17
         Depth: 2.09
-        BankWidth: 28
-        BendBias: 0.97
+        BankWidth: 44.8
+        BendBias: 0.69
         Infill: 0.76
-        RainCut: 4.24
-        Catchment: 39
-        Sediment: 0.66
+        RainCut: 6.95
+        Catchment: 27
+        Sediment: 0.35
         RockHeight: {fileID: 2800000, guid: b4a5d0232b43f3243a9caf9131873ead, type: 3}
-        RockScale: 13
-        RockCut: 2.42
+        RockScale: 21.7
+        RockCut: 1.85
         Gravel: {fileID: 8574412962073106934, guid: baeda17b9f50e9c4394132fd100857e1, type: 2}
         Stone: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
         Silt: {fileID: 8574412962073106934, guid: 65db95d35f35a6f4682f97cb9df367c0, type: 2}
@@ -1271,15 +1271,15 @@ MonoBehaviour:
           YawOffset: 0
           UseSurfaceNormal: 0
         - ModelId: 18
-          Height: {x: 1.5, y: 29}
-          Slope: {x: 47, y: 89}
+          Height: {x: 0.73, y: 24}
+          Slope: {x: 35, y: 89}
           Moisture: {x: 0, y: 0}
           Exposure: {x: 0, y: 0}
           Layer: {fileID: 8574412962073106934, guid: a71b02f5e0498dc47887a7a066dbff29, type: 2}
           Weight: 5.1
           Grouping: 0.13
-          Scale: {x: 0.53, y: 1.37}
-          RootOffset: -2.68
+          Scale: {x: 0.41, y: 1.1}
+          RootOffset: -1.74
           Radius: 1.17
           MaxCount: 412
           AlignToSlope: 1
