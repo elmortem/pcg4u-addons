@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GraphData:
     Nodes:
-    - rid: 778510599461535989
-    - rid: 778510599461535990
-    - rid: 778510599461535991
-    - rid: 778510599461535992
-    - rid: 778510599461535993
-    - rid: 778510599461535994
-    - rid: 778510599461535995
-    - rid: 778510599461535996
-    - rid: 778510599461535997
-    - rid: 778510599461535998
-    - rid: 778510599461535999
-    - rid: 778510599461536000
-    - rid: 778510599461536001
-    - rid: 778510610304336248
+    - rid: 778510611455672758
+    - rid: 778510611455672759
+    - rid: 778510611455672760
+    - rid: 778510611455672761
+    - rid: 778510611455672762
+    - rid: 778510611455672763
+    - rid: 778510611455672764
+    - rid: 778510611455672765
+    - rid: 778510611455672766
+    - rid: 778510611455672767
+    - rid: 778510611455672768
+    - rid: 778510611455672769
+    - rid: 778510611455672770
+    - rid: 778510611455672771
     Edges:
     - FromNodeId: 2
       FromPort: Geometry
@@ -89,12 +89,12 @@ MonoBehaviour:
       Version: 2.0.0
     - Library: com.elmortem.pcg.geometry
       Format: 1
-      Version: 0.1.0
-  ContentVersion: 7
+      Version: 0.1.1
+  ContentVersion: 8
   references:
     version: 2
     RefIds:
-    - rid: 778510599461535989
+    - rid: 778510611455672758
       type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 1
@@ -107,7 +107,7 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-    - rid: 778510599461535990
+    - rid: 778510611455672759
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 2
@@ -1314,7 +1314,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 14
-    - rid: 778510599461535991
+    - rid: 778510611455672760
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 3
@@ -2521,7 +2521,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 14
-    - rid: 778510599461535992
+    - rid: 778510611455672761
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 4
@@ -4948,7 +4948,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535993
+    - rid: 778510611455672762
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 5
@@ -7715,7 +7715,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535994
+    - rid: 778510611455672763
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 6
@@ -10142,7 +10142,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535995
+    - rid: 778510611455672764
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 7
@@ -12909,7 +12909,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535996
+    - rid: 778510611455672765
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 8
@@ -15336,7 +15336,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535997
+    - rid: 778510611455672766
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 9
@@ -18103,7 +18103,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535998
+    - rid: 778510611455672767
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 10
@@ -20530,7 +20530,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461535999
+    - rid: 778510611455672768
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 11
@@ -23297,7 +23297,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 10
-    - rid: 778510599461536000
+    - rid: 778510611455672769
       type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 12
@@ -23332,7 +23332,7 @@ MonoBehaviour:
         - {fileID: 2100000, guid: 710a487d4b497bf4b9406246f9c7aeaf, type: 2}
         - {fileID: 2100000, guid: 6b58de46a85095c4baa4fe1fe3c99a80, type: 2}
         Collider: 0
-    - rid: 778510599461536001
+    - rid: 778510611455672770
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 13
@@ -23342,12 +23342,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Model
         Value:
-          rid: 778510599461536002
-    - rid: 778510599461536002
-      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
-      data:
-        InstanceDatas: []
-    - rid: 778510610304336248
+          rid: 778510611455672772
+    - rid: 778510611455672771
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 14
@@ -23764,3 +23760,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 8
+    - rid: 778510611455672772
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []

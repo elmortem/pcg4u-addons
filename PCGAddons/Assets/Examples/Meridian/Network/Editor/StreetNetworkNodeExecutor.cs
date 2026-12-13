@@ -30,9 +30,11 @@ namespace PCG.Geometry.Examples
 		protected override async UniTask DoComputeAsync(CancellationToken ct)
 		{
 			var settings = Data.Snapshot();
+			settings.Seed = GetInputValue(nameof(Data.Seed), Data.Seed);
 			settings.Traffic = GetInputValue(nameof(Data.Traffic), Data.Traffic);
 			var boundary = GetInputValue(nameof(Data.Boundary), Data.Boundary);
 			var lines = GetInputValue(nameof(Data.Centerlines), Data.Centerlines);
+			var avenues = GetInputValue(nameof(Data.Avenues), Data.Avenues);
 			var existing = GetInputValue(nameof(Data.Existing), Data.Existing);
 			var upstream = GetInputValue(nameof(Data.ExistingLanes), Data.ExistingLanes);
 			var lanes = new PcgSplineSet();
@@ -69,9 +71,13 @@ namespace PCG.Geometry.Examples
 			var outline = StreetLine.Sample(boundary[0], settings.SampleStep);
 			var streets = new List<StreetLine>();
 			using var scope = OperationScope.Start(this);
-			if (lines != null)
+			foreach (var group in new[] { lines, avenues })
 			{
-				foreach (var spline in lines.Splines)
+				if (group == null)
+				{
+					continue;
+				}
+				foreach (var spline in group.Splines)
 				{
 					if (spline.Count >= (spline.Closed ? 3 : 2))
 					{
@@ -81,9 +87,31 @@ namespace PCG.Geometry.Examples
 				}
 			}
 			int routeCount = lanes.Count;
+			float3[] link = null;
+			if (settings.WholeCity && snapshot != null && snapshot.Attributes.HasColumn("feeder"))
+			{
+				for (int i = 0; i < snapshot.Count; i++)
+				{
+					if (snapshot.Attributes.Get<int>("feeder", i) != 0)
+					{
+						int index = snapshot.Attributes.Get<int>("route", i);
+						if (index < 0 || index >= routeCount)
+						{
+							throw new ArgumentException("Connect District Grid Lanes to Existing Lanes for the highway approaches.");
+						}
+						var spline = lanes[index];
+						link = new float3[spline.Count];
+						for (int j = 0; j < spline.Count; j++)
+						{
+							link[j] = spline[j].Position;
+						}
+						break;
+					}
+				}
+			}
 			var plan = await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 				StreetPlan.Build(settings, outline, streets.ToArray(), snapshot, routeCount, lease.Value,
-					ct, () => PcgComputeSystem.ReportProgress(this)), ct);
+					ct, () => PcgComputeSystem.ReportProgress(this), link), ct);
 			foreach (var route in plan.Routes)
 			{
 				lanes.Add(new Spline(route.Knots, TangentMode.Linear, route.Closed));

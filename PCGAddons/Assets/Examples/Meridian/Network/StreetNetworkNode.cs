@@ -13,13 +13,16 @@ namespace PCG.Geometry.Examples
 	public sealed class StreetNetworkNode : PcgPreviewNode
 	{
 		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
-		[PcgMemberInfo("Use a single closed outline in XZ. Existing city blocks are selected by their centers.")]
+		[PcgMemberInfo("Use one closed XZ outline. In Whole City mode its contour clips all streets.")]
 		public PcgSplineSet Boundary;
 		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
 		[PcgMemberInfo("Open streets and closed loops. Crossings share the same elevation.")]
 		public PcgSplineSet Centerlines;
 		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
-		[PcgMemberInfo("Optional upstream layout. Replace only selected grid tiles. Keep every other placement.")]
+		[PcgMemberInfo("Additional spline streets in the same network.")]
+		public PcgSplineSet Avenues;
+		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
+		[PcgMemberInfo("Connect the District Grid placements. In Whole City mode use Express Only.")]
 		public PcgPointCloud Existing;
 		[Input(Backing = PcgShowBackingValue.Never, Connection = PcgConnectionType.Override)]
 		public PcgSplineSet ExistingLanes;
@@ -30,6 +33,16 @@ namespace PCG.Geometry.Examples
 		public float Traffic = 1;
 		[PcgMemberInfo("Full road width, excluding sidewalks.")]
 		public float Width = 10;
+		[PcgMemberInfo("Use the city outline for all streets. With an upstream District Grid enable its Express Only mode.")]
+		public bool WholeCity;
+		public List<int> DowntownBuildings = new();
+		public List<int> Walkers = new();
+		public int ShelterModel = -1;
+		public int LampModel = -1;
+		public int SignModel = -1;
+		public int BinModel = -1;
+		[PcgMemberInfo("Low planting on open lawns and verges. Use shrubs up to 2.8 m wide, 1.8 m deep and 0.9 m tall.")]
+		public int ShrubModel = -1;
 		public float Sidewalk = 4;
 		[PcgMemberInfo("Preferred parcel size in metres.")]
 		public float LotSize = 68;
@@ -54,6 +67,9 @@ namespace PCG.Geometry.Examples
 		[PcgMemberInfo("Keep the inner grid axes free for the original elevated highways.")]
 		public int ProtectedRows;
 		public float CarSpacing = 19;
+		[Range(0, 1)]
+		[PcgMemberInfo("Allow kerbside parking on wide city streets. Density falls towards the suburbs.")]
+		public float Parking = .46f;
 		public float WalkerSpacing = 14;
 		public float TreeSpacing = 18;
 		public float SampleStep = 3;
@@ -72,6 +88,9 @@ namespace PCG.Geometry.Examples
 			var copy = (StreetNetworkNode)MemberwiseClone();
 			copy.Boundary = null;
 			copy.Centerlines = null;
+			copy.Avenues = null;
+			copy.DowntownBuildings = new List<int>(DowntownBuildings);
+			copy.Walkers = new List<int>(Walkers);
 			copy.Existing = null;
 			copy.ExistingLanes = null;
 			copy.Buildings = new List<int>(Buildings);

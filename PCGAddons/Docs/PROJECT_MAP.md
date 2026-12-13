@@ -34,8 +34,8 @@ PCGAddons/
 │  │  ├─ Documentation/PCG/       ← .md-документация по всем нодам ядра (по категориям)
 │  │  └─ Examples/                ← демо-сцены (Forest, Grass, Sample), модели, префабы, террейны
 │  ├─ Examples/                   ← демо-сцены CityForestV4, RiverValley, Meridian и примеры аддонов
-│  │  ├─ Meridian/                ← Tools → PCG → Examples → Meridian. Город в замкнутом сплайне, фасады и маршруты. Network/ строит уличную сеть и участки. См. Docs/notes/meridian/README.md
-│  │  ├─ RiverValley/             ← Tools → PCG → Examples → Mill Crossing или Pine Inlet. Здесь же находятся RouteFollowers и три сабграфа растений с атласом Wetland. Управление графом описано в Docs/notes/river-valley/README.md
+│  │  ├─ Meridian/                ← Tools → PCG → Examples → Meridian. Network/ строит улицы и участки внутри контура города, связывает эстакады и местные полосы, размечает переходы и парковки. Graphs/ содержит модели зданий с интерьерами, машин, пешеходов и уличной мебели. См. Docs/notes/meridian/README.md
+│  │  ├─ RiverValley/             ← Tools → PCG → Examples → Mill Crossing или Pine Inlet. Здесь находятся три подграфа растений с атласом Wetland. PlaceGroupNode и ScatterGroupsNode готовят группы размещения, SharedGroupMaker создаёт общие сетки и LOD. StreetMovement координирует RouteFollowers, WalkingPose и WheelAnimation задают шаг и движение колёс. Editor/MeridianViews.cs задаёт ракурсы камеры города. Управление графом описано в Docs/notes/river-valley/README.md
 │  ├─ ThirdParty/                 ← сторонние паки (CC0), у каждого SOURCE.md + License.txt
 │  ├─ Scenes/SampleScene.unity    ← рабочая сцена проекта
 │  ├─ Settings/                   ← HDRenderPipelineAsset

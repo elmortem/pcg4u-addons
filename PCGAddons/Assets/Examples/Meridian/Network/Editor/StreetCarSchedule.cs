@@ -23,22 +23,34 @@ namespace PCG.Geometry.Examples
 				longest = math.max(longest, length);
 			}
 			float period = total / (9 * lanes);
-			int slots = math.max(32, (int)math.ceil(longest / .75f));
-			if ((long)slots * lanes > 262144)
+			if (settings.WholeCity)
+			{
+				period = math.max(period, longest / 16);
+			}
+			int slots = math.max(32, (int)math.ceil(longest / (settings.WholeCity ? 1.55f : .75f)));
+			if ((long)slots * lanes > 524288)
 			{
 				throw new ArgumentException("Split the street network into smaller traffic districts.");
 			}
 			float clearance = math.min(5.05f, settings.Width * .5f - .85f);
 			float threshold = clearance + longest / slots;
-			var points = new float2[slots * lanes];
+			var points = new float3[slots * lanes];
+			var grades = new float[points.Length];
 			var headings = new float[points.Length];
 			var blocked = new bool[points.Length];
 			var conflicts = new HashSet<int>[lanes];
-			var cells = new Dictionary<int2, List<int>>();
+			var heads = new int[math.ceilpow2(points.Length)];
+			var chain = new int[points.Length];
+			var guard = new int[lanes];
 			var phases = new float[lanes];
 			for (int lane = 0; lane < lanes; lane++)
 			{
 				conflicts[lane] = new HashSet<int>();
+				if (settings.WholeCity)
+				{
+					int count = math.max(1, (int)math.floor(lengths[lane] / settings.CarSpacing));
+					guard[lane] = (int)math.ceil(slots / (float)count * .75f);
+				}
 				phases[lane] = random.NextFloat(.32f, .68f);
 				var knots = plan.Routes[lane].Knots;
 				int segment = 0;
@@ -59,12 +71,14 @@ namespace PCG.Geometry.Examples
 					}
 					var direction = math.normalizesafe(knots[(segment + 1) % knots.Length] - knots[segment]);
 					int index = lane * slots + slot;
-					points[index] = (knots[segment] + direction * (distance - station)).xz;
+					points[index] = knots[segment] + direction * (distance - station);
+					grades[index] = -math.degrees(math.asin(math.clamp(direction.y, -1, 1)));
 					headings[index] = math.degrees(math.atan2(direction.x, direction.z));
 					Index(index, lane, slot);
 				}
 			}
 			int rounds = (int)math.floor(longest / settings.CarSpacing);
+			int[] full = new int[lanes];
 			for (int round = 0; round < rounds; round++)
 			{
 				for (int i = 0; i < lanes; i++)
@@ -72,15 +86,19 @@ namespace PCG.Geometry.Examples
 					plan.Work.Step();
 					int lane = (round + i) % lanes;
 					int count = (int)math.floor(lengths[lane] / settings.CarSpacing);
-					if (round >= count || random.NextFloat() >= settings.Traffic)
+					if (full[lane] != 0 || round >= count || random.NextFloat() >= settings.Traffic)
 					{
 						continue;
 					}
 					float stride = (float)slots / count;
 					int desired = (int)math.round((round + phases[lane]) * stride);
-					int limit = (int)math.floor(stride * .28f);
+					int limit = settings.WholeCity ? slots / 2 : (int)math.floor(stride * .28f);
 					for (int j = 0; j <= limit * 2; j++)
 					{
+						if (j == limit * 2 && settings.WholeCity)
+						{
+							full[lane] = 1;
+						}
 						int shift = (j + 1) / 2 * ((j & 1) == 0 ? 1 : -1);
 						int slot = (desired + shift + slots) % slots;
 						int index = lane * slots + slot;
@@ -89,8 +107,16 @@ namespace PCG.Geometry.Examples
 							continue;
 						}
 						int model = settings.Cars[random.NextInt(settings.Cars.Count)];
-						plan.Add(model, points[index], 0, headings[index], 1, 1, plan.ExistingRouteCount + lane,
-							lengths[lane] * slot / slots, period);
+						plan.Add(model, points[index].xz, points[index].y, headings[index], 1, 1, plan.ExistingRouteCount + lane,
+							lengths[lane] * slot / slots, period, grades[index]);
+						if (settings.WholeCity)
+						{
+							int separation = guard[lane];
+							for (int j2 = -separation; j2 <= separation; j2++)
+							{
+								blocked[lane * slots + (slot + slots + j2) % slots] = true;
+							}
+						}
 						foreach (int delta in conflicts[lane])
 						{
 							plan.Work.Step();
@@ -105,35 +131,45 @@ namespace PCG.Geometry.Examples
 			void Index(int index, int lane, int slot)
 			{
 				var point = points[index];
-				var cell = (int2)math.floor(point / threshold);
+				int u = (int)math.floor(point.x / threshold);
+				int v = (int)math.floor(point.z / threshold);
+				int first = lane * slots;
+				int skip = guard[lane];
 				for (int x = -1; x <= 1; x++)
 				{
 					for (int z = -1; z <= 1; z++)
 					{
-						if (!cells.TryGetValue(cell + new int2(x, z), out var row))
+						int bucket = Hash(u + x, v + z);
+						for (int other = heads[bucket] - 1; other >= 0; other = chain[other])
 						{
-							continue;
-						}
-						foreach (int other in row)
-						{
-							plan.Work.Step();
-							if (math.distancesq(points[other], point) >= threshold * threshold)
+							if (other >= first && (index - other <= skip || index - other >= slots - skip))
 							{
 								continue;
 							}
 							int next = other / slots;
+							float limit = clearance + (lengths[lane] + lengths[next]) * (.5f / slots);
+							var q = points[other];
+							float dx = q.x - point.x;
+							float dy = q.y - point.y;
+							float dz = q.z - point.z;
+							if (dx * dx + dy * dy + dz * dz >= limit * limit)
+							{
+								continue;
+							}
 							int offset = (other % slots - slot + slots) % slots;
 							conflicts[lane].Add(next * slots + offset);
 							conflicts[next].Add(lane * slots + (slots - offset) % slots);
 						}
 					}
 				}
-				if (!cells.TryGetValue(cell, out var bucket))
-				{
-					bucket = new List<int>();
-					cells.Add(cell, bucket);
-				}
-				bucket.Add(index);
+				int key = Hash(u, v);
+				chain[index] = heads[key] - 1;
+				heads[key] = index + 1;
+			}
+
+			int Hash(int x, int z)
+			{
+				return unchecked((x * 73856093 ^ z * 19349663) & (heads.Length - 1));
 			}
 		}
 	}

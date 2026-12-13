@@ -21,6 +21,7 @@ namespace PCG.Geometry.Examples
 		public bool Straight;
 		public bool UseApproaches;
 		public bool SkipAtExit;
+		public bool Local;
 		public float Landing;
 		public bool QuarterTurn;
 		public Vector2 Jitter;

@@ -87,8 +87,18 @@ namespace PCG.Geometry.Examples
 			{
 				var key = (int2)math.round(center * 10);
 				var rng = new Random(math.hash(new int3(key, _settings.Seed)) | 1u);
-				int model = _settings.Buildings[rng.NextInt(_settings.Buildings.Count)];
-				float height = rng.NextFloat(_settings.HeightScale.x, _settings.HeightScale.y);
+				var choices = _settings.Buildings;
+				float edge = 1;
+				if (_settings.WholeCity && _settings.DowntownBuildings.Count > 0)
+				{
+					edge = math.smoothstep(0, _plan.City.Falloff, math.distance(_plan.City.Downtown, center));
+					if (rng.NextFloat() >= edge)
+					{
+						choices = _settings.DowntownBuildings;
+					}
+				}
+				int model = choices[rng.NextInt(choices.Count)];
+				float height = rng.NextFloat(_settings.HeightScale.x, _settings.HeightScale.y) * math.lerp(1.18f, 1, edge);
 				float yaw = math.degrees(math.atan2(normal.x, normal.y)) + 90 * rng.NextInt(4);
 				_plan.Add(model, center, StreetShape.Paving - .1f * size, yaw, size, height);
 				_plan.Lots.Attributes.Set("model", row, model);
@@ -96,7 +106,36 @@ namespace PCG.Geometry.Examples
 			else
 			{
 				_plan.Lots.Attributes.Set("model", row, -1);
-				_plan.Surface.Surface(StreetShape.Offset(lot, -.4f), StreetShape.Paving + .015f, 10);
+				var lawn = StreetShape.Offset(lot, -.4f);
+				_plan.Surface.Grass(lawn);
+				if (_settings.WholeCity && _settings.TreeModel >= 0)
+				{
+					Plant(lawn);
+				}
+			}
+		}
+
+		private void Plant(Paths64 lawn)
+		{
+			foreach (var bed in StreetShape.Islands(StreetShape.Offset(lawn, -4)))
+			{
+				var planting = StreetShape.Polygon(bed);
+				planting.GetBounds(out var min, out var max);
+				var start = (int2)math.floor(min / 13);
+				var end = (int2)math.ceil(max / 13);
+				for (int x = start.x; x < end.x; x++)
+				{
+					for (int z = start.y; z < end.y; z++)
+					{
+						_plan.Work.Step();
+						var rng = new Random(math.hash(new int3(x, z, _settings.Seed)) | 1u);
+						var p = new float2(x, z) * 13 + rng.NextFloat2(new float2(3.5f), new float2(9.5f));
+						if (planting.Contains(p) && _plan.City.Clear(p, 6))
+						{
+							_plan.Add(_settings.TreeModel, p, StreetShape.Paving, rng.NextFloat(360), rng.NextFloat(.66f, 1.03f));
+						}
+					}
+				}
 			}
 		}
 
@@ -110,7 +149,16 @@ namespace PCG.Geometry.Examples
 			{
 				_plan.Work.Step();
 				float2 anchor = math.lerp(min, max, .5f + (new float2(i % 3, i / 3) - 1) * .17f);
-				if (!lot.Contains(anchor) || !Fits(lot, anchor, minimum * .5f))
+				if (!lot.Contains(anchor))
+				{
+					continue;
+				}
+				float radius = Radius(lot.Outer, anchor, maximum * .5f);
+				foreach (var hole in lot.Holes)
+				{
+					radius = Radius(hole, anchor, radius);
+				}
+				if (radius * 2 < minimum)
 				{
 					continue;
 				}
@@ -119,7 +167,7 @@ namespace PCG.Geometry.Examples
 				for (int j = 0; j < 10; j++)
 				{
 					float mid = (low + high) * .5f;
-					if (Fits(lot, anchor, mid * .5f))
+					if (mid <= radius * 2)
 					{
 						low = mid;
 					}
@@ -137,40 +185,25 @@ namespace PCG.Geometry.Examples
 			}
 			return scale > 0;
 
-			bool Fits(Polygon2D polygon, float2 anchor, float half)
+			float Radius(float2[] ring, float2 anchor, float half)
 			{
-				if (Crosses(polygon.Outer, anchor, half))
-				{
-					return false;
-				}
-				foreach (var hole in polygon.Holes)
-				{
-					if (Crosses(hole, anchor, half))
-					{
-						return false;
-					}
-				}
-				return true;
-			}
-
-			bool Crosses(float2[] ring, float2 anchor, float half)
-			{
-				var a = Local(ring[ring.Length - 1] - anchor);
+				var a = Local(ring[^1] - anchor);
 				foreach (var vertex in ring)
 				{
 					_plan.Work.Step();
 					var b = Local(vertex - anchor);
-					if (math.all(math.min(a, b) < half) && math.all(math.max(a, b) > -half))
+					var separation = math.max(math.min(a, b), -math.max(a, b));
+					float edge = math.cmax(separation);
+					if (edge < half)
 					{
 						var d = b - a;
-						if (math.abs(a.x * d.y - a.y * d.x) <= half * math.csum(math.abs(d)))
-						{
-							return true;
-						}
+						float divisor = math.abs(d.x) + math.abs(d.y);
+						float diagonal = divisor > 0 ? math.abs(a.x * d.y - a.y * d.x) / divisor : 0;
+						half = math.min(half, math.max(edge, diagonal));
 					}
 					a = b;
 				}
-				return false;
+				return half;
 			}
 
 			float2 Local(float2 p)

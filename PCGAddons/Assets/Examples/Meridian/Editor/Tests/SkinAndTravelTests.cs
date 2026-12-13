@@ -16,12 +16,15 @@ namespace PCG.Geometry.Examples.Tests
 		public void VehiclePanelsUseValidMaterialsAndFitTheLane(string key)
 		{
 			var model = AssetDatabase.LoadAssetAtPath<PcgSubGraph>($"Assets/Examples/Meridian/Graphs/{key}.asset");
-			var palette = model.GraphData.Nodes.OfType<GeometryOutputNode>().Single();
-			var panels = model.GraphData.Nodes.OfType<SkinNode>().SelectMany(n => n.Patches).ToArray();
+			var palette = model.GraphData.Nodes.OfType<GeometryOutputNode>().Single(n => n.Name == key);
+			var atlas = model.GraphData.Nodes.OfType<OptimizeGeometryNode>().Single(n => n.NodeId < 1900);
+			var panels = model.GraphData.Nodes.OfType<SkinNode>().Where(n => n.NodeId < 1900).SelectMany(n => n.Patches).ToArray();
 			Assert.IsNotEmpty(panels);
 			foreach (var panel in panels)
 			{
-				Assert.IsTrue(palette.ExtraMaterials[panel.Surface - 6]);
+				int surface = atlas.Slots.Where(slot => slot.Source == panel.Surface).Select(slot => slot.Target).DefaultIfEmpty(panel.Surface).Single();
+				Assert.That(surface - 6, Is.InRange(0, palette.ExtraMaterials.Count - 1));
+				Assert.IsTrue(palette.ExtraMaterials[surface - 6]);
 			}
 			var mesh = SkinNodeExecutor.Build(panels, 1, new GeometryWork());
 			Assert.Less(mesh.Vertices.Max(v => Mathf.Abs(v.x)), 1.3f);

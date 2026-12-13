@@ -194,6 +194,35 @@ namespace PCG.Geometry.Examples
 						if (paths != null)
 						{
 							paths.Emit(rule, pos, p, yaw + rule.Yaw);
+							if (paths.Approaches.SurfaceLinks)
+							{
+								if (zone == DistrictZone.Ground)
+								{
+									cloud.Attributes.Set("downtown", row, (float2)(center - origin));
+									cloud.Attributes.Set("falloff", row, falloff);
+								}
+								if (rule.Traffic && rule.Path is { Length: > 1 })
+								{
+									cloud.Attributes.Set("feeder", row, 1);
+								}
+								else if (!rule.Traffic && zone != DistrictZone.Ground)
+								{
+									bool exitTile = zone is DistrictZone.ExitX or DistrictZone.ExitZ;
+									float half = pitch * .5f;
+									var extent = zone switch
+									{
+										DistrictZone.Hub => new float2((radius + .5f) * pitch),
+										DistrictZone.EastWest => new float2(half, 18),
+										DistrictZone.NorthSouth => new float2(18, half),
+										_ => new float2(half)
+									};
+									cloud.Attributes.Set("clearance", row, extent);
+									if (exitTile)
+									{
+										cloud.Attributes.Set("apron", row, 1);
+									}
+								}
+							}
 						}
 						ids[row] = id;
 						slopes[row] = rule.Slope;

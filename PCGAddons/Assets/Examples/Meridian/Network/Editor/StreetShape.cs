@@ -51,6 +51,19 @@ namespace PCG.Geometry.Examples
 			return Clipper.InflatePaths(region, distance * Units, JoinType.Round, EndType.Polygon, 2, 40);
 		}
 
+		public static Paths64 Border(Paths64 blocks, float distance)
+		{
+			return Clipper.InflatePaths(blocks, distance * Units, JoinType.Miter, EndType.Polygon);
+		}
+
+		public static Paths64 Overlaps(Paths64 regions)
+		{
+			var frame = Clipper.GetBounds(regions).AsPath();
+			frame.Reverse();
+			var subjects = new Paths64(regions) { frame };
+			return Clipper.Union(subjects, FillRule.Positive);
+		}
+
 		public static Path64 Rectangle(float2 center, float2 x, float2 z)
 		{
 			return new Path64
@@ -69,12 +82,18 @@ namespace PCG.Geometry.Examples
 			return Clipper.Difference(a, b, FillRule.NonZero);
 		}
 
-		public static List<Paths64> Islands(Paths64 region)
+		public static List<Paths64> Islands(Paths64 region, Paths64 remove = null)
 		{
 			var tree = new PolyTree64();
 			var clip = new Clipper64();
 			clip.AddSubject(region);
-			if (!clip.Execute(ClipType.Union, FillRule.NonZero, tree))
+			var type = ClipType.Union;
+			if (remove != null)
+			{
+				type = ClipType.Difference;
+				clip.AddClip(remove);
+			}
+			if (!clip.Execute(type, FillRule.NonZero, tree))
 			{
 				throw new ArgumentException("Cannot resolve the road outlines. Check the centerlines for coincident knots.");
 			}

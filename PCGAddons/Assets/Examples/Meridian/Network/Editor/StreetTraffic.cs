@@ -24,6 +24,11 @@ namespace PCG.Geometry.Examples
 		{
 			float radius = _settings.Width * .25f;
 			var area = StreetShape.Offset(region, -radius - 1.5f);
+			var fragments = new Paths64();
+			if (_settings.WholeCity)
+			{
+				area = StreetShape.Remove(area, _plan.City.Barriers);
+			}
 			foreach (var street in streets)
 			{
 				_plan.Work.Step();
@@ -58,9 +63,28 @@ namespace PCG.Geometry.Examples
 				{
 					if (path.Count > 1)
 					{
-						AddCircuits(path, radius);
+						fragments.Add(path);
 					}
 				}
+			}
+			if (_settings.WholeCity)
+			{
+				StreetJunctions.Connect(_plan, fragments);
+				if (_plan.Feeder != null)
+				{
+					var lane = _plan.Feeder;
+					float length = 0;
+					for (int i = 0; i < lane.Length; i++)
+					{
+						length += math.distance(lane[i], lane[(i + 1) % lane.Length]);
+					}
+					_plan.Routes.Add((lane, true));
+					_lengths.Add(length);
+				}
+			}
+			foreach (var path in fragments)
+			{
+				AddCircuits(path, radius);
 			}
 			StreetCarSchedule.Place(_plan, _lengths, ref _random);
 		}
@@ -115,6 +139,11 @@ namespace PCG.Geometry.Examples
 
 		public void AddFootpaths(Paths64 blocks)
 		{
+			if (_settings.WholeCity)
+			{
+				new StreetPromenade(_plan).Build(blocks);
+				return;
+			}
 			if (_settings.WalkerModel >= 0)
 			{
 				foreach (var ring in StreetShape.Offset(blocks, -_settings.Sidewalk * .68f))
@@ -160,7 +189,7 @@ namespace PCG.Geometry.Examples
 				knots[i] = new float3(p.x, y, p.y);
 				length += math.distance(p, StreetShape.Position(path[(i + 1) % path.Count]));
 			}
-			if (length < spacing)
+			if (length < spacing || _settings.WholeCity && !walk && !trees && length < 84)
 			{
 				return;
 			}

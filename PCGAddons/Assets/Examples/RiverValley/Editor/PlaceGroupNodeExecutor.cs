@@ -13,6 +13,13 @@ namespace PCG.Geometry.Examples
 	public sealed class PlaceGroupNodeExecutor : PcgAsyncPreviewNodeExecutor<PlaceGroupNode>, IInstancesNode, INodeInfo
 	{
 		public PcgOutput<List<InstanceData>> Results;
+		private PcgPort _placedModel;
+		private PcgPort _placedProxy;
+		private int _modelVersion;
+		private int _distanceVersion;
+		private float _height;
+		private bool _smooth;
+		private bool _canMove;
 		public override bool IsEmpty => Results.Value == null || Results.Value.Count == 0;
 		public bool HasNodeInfo => IsComputed;
 		public string NodeInfo => IsEmpty ? "Empty" : $"Placed {((GroupBatch)Results.Value[0]).Placements.Length}";
@@ -58,6 +65,17 @@ namespace PCG.Geometry.Examples
 					if (transforms.Count > 0)
 					{
 						var batch = new GroupBatch { Parts = parts.Cast<MeshInstanceData>().ToArray(), Placements = transforms.ToArray(), SmoothSeams = Data.SmoothSeams };
+						var distant = GetInputValue(nameof(Data.Distance), Data.Distance);
+						if (distant != null && distant.Count > 0)
+						{
+							batch.DistantParts = distant.Cast<MeshInstanceData>().ToArray();
+							batch.RelativeHeight = Data.RelativeHeight;
+						}
+						batch.BodyScale = Data.BodyScale;
+						batch.CurbHeight = Data.CurbHeight;
+						batch.WheelPivot = Data.WheelPivot;
+						batch.WheelRim = Data.WheelRim;
+						batch.WheelTyre = Data.WheelTyre;
 						travel.Store(batch, Data.TravelSpeed, Data.Stride);
 						result.Add(batch);
 					}
@@ -68,7 +86,37 @@ namespace PCG.Geometry.Examples
 			{
 				return;
 			}
+			var output = GetOutputPort(nameof(Data.Results));
+			if (!IsPreviewLocal && !IsPreviewGlobal && output.IsConnected && output.GetConnections().All(port => port.Owner is ScatterGroupsNodeExecutor))
+			{
+				return;
+			}
+			await PlaceAsync(host, ct);
+		}
+
+		internal async UniTask PlaceAsync(IInstanceMakerContainer host, CancellationToken ct)
+		{
+			var result = Results.Value;
 			var key = Address.ToKey();
+			var batch = result.Count > 0 ? (GroupBatch)result[0] : null;
+			var model = GetInputPort(nameof(Data.Model));
+			var distance = GetInputPort(nameof(Data.Distance));
+			bool reusable = batch != null && batch.Travel == null && model.IsConnected && (distance.IsConnected || batch.DistantParts == null);
+			int version = reusable ? model.Connection.Owner.EffectiveVersion : 0;
+			int proxy = reusable && distance.IsConnected ? distance.Connection.Owner.EffectiveVersion : 0;
+			if (reusable && _canMove && model.Connection == _placedModel && distance.Connection == _placedProxy
+				&& version == _modelVersion && proxy == _distanceVersion && _height == batch.RelativeHeight && _smooth == batch.SmoothSeams)
+			{
+				foreach (var maker in host.InstanceMakers)
+				{
+					if (maker is SharedGroupMaker shared && shared.TryReposition(key, batch.Placements))
+					{
+						host.SetGeneratedVersion(key, EffectiveVersion, false);
+						return;
+					}
+				}
+			}
+			_canMove = false;
 			if (host.HasOwnedObjects(key))
 			{
 				await host.RemoveInstances(key, ct);
@@ -78,7 +126,14 @@ namespace PCG.Geometry.Examples
 				host.Begin();
 				try
 				{
-					await host.AddInstances(key, ((GroupBatch)result[0]).Parts[0].Name, result, ct);
+					await host.AddInstances(key, batch.Parts[0].Name, result, ct);
+					_placedModel = model.Connection;
+					_placedProxy = distance.Connection;
+					_modelVersion = version;
+					_distanceVersion = proxy;
+					_height = batch.RelativeHeight;
+					_smooth = batch.SmoothSeams;
+					_canMove = reusable;
 				}
 				finally
 				{
@@ -86,6 +141,7 @@ namespace PCG.Geometry.Examples
 					PcgComputeSystem.ReportProgress(this);
 				}
 			}
+			host.SetGeneratedVersion(key, EffectiveVersion, result.Count == 0);
 		}
 
 		public async UniTask ClearInstancesAsync(CancellationToken ct = default)

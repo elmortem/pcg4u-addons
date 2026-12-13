@@ -21,6 +21,8 @@ namespace PCG.Geometry.Examples
 		internal readonly StreetSurface Surface;
 		private readonly PcgPointCloud _output;
 		private float2 _shift;
+		internal readonly StreetDistrict City = new();
+		internal float3[] Feeder;
 
 		private StreetPlan(StreetNetworkNode settings, PcgPointCloud output, int routeCount, GeometryWork work)
 		{
@@ -32,17 +34,25 @@ namespace PCG.Geometry.Examples
 		}
 
 		public static StreetPlan Build(StreetNetworkNode settings, StreetLine boundary, StreetLine[] streets,
-			PcgPointCloud existing, int routeCount, PcgPointCloud output, CancellationToken ct, Action progress = null)
+			PcgPointCloud existing, int routeCount, PcgPointCloud output, CancellationToken ct, Action progress = null, float3[] feeder = null)
 		{
 			ct.ThrowIfCancellationRequested();
 			var plan = new StreetPlan(settings, output, routeCount, new GeometryWork(ct, progress));
 			plan.Validate(boundary, streets);
-			var area = plan.District(boundary, existing);
+			var area = plan.District(settings.WholeCity ? boundary.Simplify(ct) : boundary, existing);
 			if (area.Count == 0)
 			{
 				return plan;
 			}
 			int retained = output.Count;
+			if (feeder != null)
+			{
+				plan.Feeder = new float3[feeder.Length];
+				for (int i = 0; i < feeder.Length; i++)
+				{
+					plan.Feeder[i] = feeder[i] - new float3(plan._shift.x, 0, plan._shift.y);
+				}
+			}
 			var axes = new StreetLine[streets.Length];
 			for (int i = 0; i < streets.Length; i++)
 			{
@@ -52,7 +62,17 @@ namespace PCG.Geometry.Examples
 			var traffic = new StreetTraffic(plan);
 			traffic.AddLanes(axes, area);
 			traffic.AddFootpaths(city);
-			new StreetParcels(plan).Subdivide(StreetShape.Offset(city, -settings.Sidewalk));
+			var lots = StreetShape.Offset(city, -settings.Sidewalk);
+			if (settings.WholeCity)
+			{
+				lots = plan.City.Lots(lots, plan.Surface);
+			}
+			new StreetParcels(plan).Subdivide(lots);
+			if (settings.WholeCity && settings.ShrubModel >= 0 && plan.Surface.Gardens.Count > 0)
+			{
+				new StreetGardens(plan).Plant(plan.Surface.Gardens, output, retained);
+			}
+			plan.Surface.Pavement(city);
 			plan.Geometry = plan.Surface.Finish();
 			plan.TranslateDistrict(retained);
 			if (settings.StreetModel >= 0)
@@ -64,7 +84,7 @@ namespace PCG.Geometry.Examples
 		}
 
 		internal void Add(int model, float2 position, float y, float yaw = 0, float size = 1,
-			float height = 1, int route = -1, float distance = 0, float period = 0)
+			float height = 1, int route = -1, float distance = 0, float period = 0, float pitch = 0)
 		{
 			int row = _output.Count;
 			if (row >= 250000)
@@ -81,7 +101,7 @@ namespace PCG.Geometry.Examples
 			});
 			_output.Attributes.Set("model", row, model);
 			_output.Attributes.Set("heightScale", row, height);
-			_output.Attributes.Set("pitchDegrees", row, 0f);
+			_output.Attributes.Set("pitchDegrees", row, pitch);
 			_output.Attributes.Set("route", row, route);
 			_output.Attributes.Set("distance", row, distance);
 			_output.Attributes.Set("routePeriod", row, period);
@@ -129,7 +149,7 @@ namespace PCG.Geometry.Examples
 				return Clipper.Union(new Paths64 { region }, FillRule.EvenOdd);
 			}
 			var models = existing.Attributes.GetColumn<int>("model");
-			if (Settings.TileModel < 0 || existing.Count > 0 && models == null)
+			if (!Settings.WholeCity && Settings.TileModel < 0 || existing.Count > 0 && models == null)
 			{
 				throw new ArgumentException("Use an existing grid with a model attribute and select its Tile Model.");
 			}
@@ -144,6 +164,10 @@ namespace PCG.Geometry.Examples
 						break;
 					}
 				}
+			}
+			if (Settings.WholeCity)
+			{
+				return City.Prepare(existing, _output, boundary, _shift, this);
 			}
 			var covered = new HashSet<int2>();
 			var tiles = new Paths64();
@@ -244,38 +268,35 @@ namespace PCG.Geometry.Examples
 		{
 			float radius = Settings.Width / 2;
 			var road = new Paths64();
-			var strips = new Paths64[streets.Length];
+			var lines = new Paths64();
 			var inside = StreetShape.Offset(area, -radius);
 			for (int i = 0; i < streets.Length; i++)
 			{
 				Work.Step();
-				strips[i] = StreetShape.Buffer(streets[i], radius);
-				road.AddRange(strips[i]);
+				road.AddRange(StreetShape.Buffer(streets[i], radius));
+				var center = Settings.WholeCity && Settings.Width >= 12
+					? StreetShape.Remove(StreetShape.Buffer(streets[i], .19f), StreetShape.Buffer(streets[i], .055f))
+					: StreetShape.Buffer(streets[i], .09f);
+				lines.AddRange(center);
+			}
+			if (Settings.WholeCity)
+			{
+				road.AddRange(City.Aprons);
 			}
 			var blocks = StreetShape.Remove(inside, Clipper.Union(road, FillRule.NonZero));
 			Surface.Surface(area, 0, 0);
 			Surface.Walls(area, -.15f, 0);
-			Surface.Surface(blocks, StreetShape.Paving, 6);
-			Surface.Walls(blocks, 0, StreetShape.Paving);
-			var curb = StreetShape.Remove(blocks, StreetShape.Offset(blocks, -.22f));
-			Surface.Surface(curb, StreetShape.Paving + .018f, 7);
-			Surface.Walls(curb, StreetShape.Paving, StreetShape.Paving + .018f);
-			var edge = StreetShape.Remove(StreetShape.Offset(blocks, .54f), StreetShape.Offset(blocks, .38f));
-			Surface.Surface(edge, .009f, 8);
-			for (int i = 0; i < streets.Length; i++)
+			if (Settings.WholeCity)
 			{
-				Work.Step();
-				var crossings = new Paths64();
-				for (int j = 0; j < streets.Length; j++)
-				{
-					if (j != i)
-					{
-						crossings.AddRange(strips[j]);
-					}
-				}
-				var center = StreetShape.Buffer(streets[i], .09f);
-				var paint = StreetShape.Remove(StreetShape.Intersection(center, inside), StreetShape.Offset(crossings, 1));
-				Surface.Surface(paint, .01f, 9);
+				City.Ramps(Surface);
+				float bevel = math.min(3.75f, Settings.Sidewalk * .75f);
+				blocks = StreetShape.Offset(StreetShape.Offset(blocks, -bevel), bevel);
+			}
+			if (lines.Count > 0)
+			{
+				var crossings = StreetShape.Overlaps(road);
+				crossings.AddRange(City.Aprons);
+				Surface.Centerlines.AddRange(StreetShape.Remove(StreetShape.Intersection(lines, inside), crossings));
 			}
 			return blocks;
 		}

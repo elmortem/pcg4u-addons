@@ -9,6 +9,7 @@ namespace PCG.Geometry.Examples
 		private readonly Dictionary<Vector2Int, float> _edges = new();
 		private Vector2 _origin;
 		private float _pitch;
+		public bool SurfaceLinks;
 
 		public void Register(Vector2 origin, Vector2Int direction, int index, float pitch)
 		{
@@ -62,6 +63,12 @@ namespace PCG.Geometry.Examples
 			var finish = new float3(_origin.x, landing, _origin.y) + along * edge;
 			points.Add(start + across * lane);
 			points.Add(finish + across * lane);
+			if (SurfaceLinks && Mathf.Abs(lane) > 8)
+			{
+				Feeder(points, finish, along, across, lane);
+				points.Add(start - across * lane);
+				return;
+			}
 			for (int j = 0; j <= 24; j++)
 			{
 				math.sincos(j * math.PI / 24, out float s, out float c);
@@ -69,6 +76,41 @@ namespace PCG.Geometry.Examples
 			}
 			points.Add(finish - across * lane);
 			points.Add(start - across * lane);
+		}
+		private void Feeder(List<float3> points, float3 landing, float3 along, float3 across, float lane)
+		{
+			var right = across * math.sign(lane);
+			float half = _pitch * .5f - 4;
+			float edge = -_pitch + 4;
+			float outer = math.abs(lane);
+			Bend(outer, 0, outer, 9, outer + 9, 9);
+			Bend(half - 11, 9, half, 9, half, -2);
+			Bend(half, edge + 11, half, edge, half - 11, edge);
+			Bend(-half + 11, edge, -half, edge, -half, edge + 11);
+			Bend(-half, -2, -half, 9, -half + 11, 9);
+			Bend(-outer - 9, 9, -outer, 9, -outer, 0);
+
+			void Bend(float ax, float az, float bx, float bz, float cx, float cz)
+			{
+				for (int j = 0; j <= 12; j++)
+				{
+					var a = new float2(ax, az);
+					var b = new float2(bx, bz);
+					var c = new float2(cx, cz);
+					float t = j / 12f;
+					var uv = math.lerp(math.lerp(a, b, t), math.lerp(b, c, t), t);
+					var p = landing + right * uv.x + along * uv.y;
+					p.y *= 1 - math.saturate((math.abs(uv.x) - 14) / 10);
+					if (uv.y < -5)
+					{
+						p.y = 0;
+					}
+					if (math.distancesq(points[^1], p) > 1e-6f)
+					{
+						points.Add(p);
+					}
+				}
+			}
 		}
 	}
 }

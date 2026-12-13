@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GraphData:
     Nodes:
-    - rid: 778510599461536023
-    - rid: 778510599461536024
-    - rid: 778510599461536025
-    - rid: 778510599461536026
-    - rid: 778510599461536027
+    - rid: 778510611455672614
+    - rid: 778510611455672615
+    - rid: 778510611455672616
+    - rid: 778510611455672617
+    - rid: 778510611455672618
     Edges:
     - FromNodeId: 2
       FromPort: Geometry
@@ -44,12 +44,12 @@ MonoBehaviour:
       Version: 2.0.0
     - Library: com.elmortem.pcg.geometry
       Format: 1
-      Version: 0.1.0
-  ContentVersion: 6
+      Version: 0.1.1
+  ContentVersion: 7
   references:
     version: 2
     RefIds:
-    - rid: 778510599461536023
+    - rid: 778510611455672614
       type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 1
@@ -62,7 +62,7 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-    - rid: 778510599461536024
+    - rid: 778510611455672615
       type: {class: HeightPatchNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 2
@@ -80,7 +80,7 @@ MonoBehaviour:
         Resolution: 120
         Seed: 1
         Layers: []
-    - rid: 778510599461536025
+    - rid: 778510611455672616
       type: {class: ExtendGroundNode, ns: PCG.Geometry.Examples, asm: PCG.RiverValley}
       data:
         NodeId: 3
@@ -99,7 +99,7 @@ MonoBehaviour:
         Frequency: 0.00051
         Surface: 6
         Seed: 211
-    - rid: 778510599461536026
+    - rid: 778510611455672617
       type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 4
@@ -124,7 +124,7 @@ MonoBehaviour:
         ExtraMaterials:
         - {fileID: 2100000, guid: 0570df60dd874a940bbba99bd131e83f, type: 2}
         Collider: 0
-    - rid: 778510599461536027
+    - rid: 778510611455672618
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 5
@@ -134,8 +134,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Model
         Value:
-          rid: 778510599461536028
-    - rid: 778510599461536028
+          rid: 778510611455672619
+    - rid: 778510611455672619
       type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
       data:
         InstanceDatas: []

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GraphData:
     Nodes:
-    - rid: 778510599461536045
-    - rid: 778510599461536046
-    - rid: 778510599461536048
-    - rid: 778510599461536049
-    - rid: 778510610304336297
+    - rid: 778510611455672834
+    - rid: 778510611455672835
+    - rid: 778510611455672836
+    - rid: 778510611455672837
+    - rid: 778510611455672838
     Edges:
     - FromNodeId: 2
       FromPort: Geometry
@@ -44,12 +44,12 @@ MonoBehaviour:
       Version: 2.0.0
     - Library: com.elmortem.pcg.geometry
       Format: 1
-      Version: 0.1.0
-  ContentVersion: 7
+      Version: 0.1.1
+  ContentVersion: 8
   references:
     version: 2
     RefIds:
-    - rid: 778510599461536045
+    - rid: 778510611455672834
       type: {class: MergeGeometryNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 1
@@ -62,7 +62,7 @@ MonoBehaviour:
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-    - rid: 778510599461536046
+    - rid: 778510611455672835
       type: {class: ShapeArrayNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 2
@@ -20499,7 +20499,7 @@ MonoBehaviour:
         Scale: 1
         Seed: 1
         Segments: 12
-    - rid: 778510599461536048
+    - rid: 778510611455672836
       type: {class: GeometryOutputNode, ns: PCG.Geometry, asm: PCG.Geometry}
       data:
         NodeId: 4
@@ -20527,7 +20527,7 @@ MonoBehaviour:
         - {fileID: 2100000, guid: 0e9b58024c8d72f419d17f7f9ed1e66e, type: 2}
         - {fileID: 2100000, guid: 066fdefa0263e0945a48c9d33c42d837, type: 2}
         Collider: 0
-    - rid: 778510599461536049
+    - rid: 778510611455672837
       type: {class: SubGraphOutputNode, ns: PCG.SubGraphs, asm: PCG}
       data:
         NodeId: 5
@@ -20537,12 +20537,8 @@ MonoBehaviour:
         NodeTitle: 
         Name: Model
         Value:
-          rid: 778510599461536050
-    - rid: 778510599461536050
-      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
-      data:
-        InstanceDatas: []
-    - rid: 778510610304336297
+          rid: 778510611455672839
+    - rid: 778510611455672838
       type: {class: SkinNode, ns: PCG.Geometry.Examples, asm: PCG.Meridian}
       data:
         NodeId: 6
@@ -39778,3 +39774,7 @@ MonoBehaviour:
           USteps: 1
           VSteps: 1
         Scale: 1
+    - rid: 778510611455672839
+      type: {class: InstanceDatasValue, ns: PCG.Values, asm: PCG}
+      data:
+        InstanceDatas: []

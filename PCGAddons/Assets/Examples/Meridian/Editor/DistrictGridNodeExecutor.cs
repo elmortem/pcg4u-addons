@@ -23,6 +23,10 @@ namespace PCG.Geometry.Examples
 			var rules = Data.Rules.ToArray();
 			for (int i = 0; i < rules.Length; i++)
 			{
+				if (Data.ExpressOnly && (rules[i].Local || rules[i].Zone is DistrictZone.Block or DistrictZone.Parcel or DistrictZone.Reserve))
+				{
+					rules[i].Probability = 0;
+				}
 				if (rules[i].Traffic)
 				{
 					rules[i].Probability *= Data.Traffic;
@@ -34,6 +38,7 @@ namespace PCG.Geometry.Examples
 			var center = Data.Downtown;
 			float falloff = Data.Falloff;
 			var paths = new DistrictPaths(pitch);
+			paths.Approaches.SurfaceLinks = Data.ExpressOnly;
 			using var lease = Results.RentLease(0);
 			await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 			{

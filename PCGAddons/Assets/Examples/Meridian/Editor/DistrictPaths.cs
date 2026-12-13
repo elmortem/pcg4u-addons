@@ -17,6 +17,7 @@ namespace PCG.Geometry.Examples
 		private readonly List<int> _routes = new();
 		private readonly List<Vector3> _origins = new();
 		private readonly float _pitch;
+		private int _feeder = -1;
 
 		public DistrictPaths(float pitch)
 		{
@@ -49,6 +50,11 @@ namespace PCG.Geometry.Examples
 					_closed.Add(true);
 				}
 			}
+			else if (Approaches.SurfaceLinks && _feeder >= 0 && rule.Traffic && rule.UseApproaches &&
+				!rule.Straight && rule.Path is { Length: > 1 })
+			{
+				index = _feeder;
+			}
 			else if (rule.UseApproaches && (rule.Straight || rule.Path is { Length: > 1 }))
 			{
 				bool east = Mathf.RoundToInt(angle / 90) % 2 != 0;
@@ -60,6 +66,10 @@ namespace PCG.Geometry.Examples
 					_circuits.Add(key, index);
 					_points.Add(rule.Straight ? Approaches.Straight(east, lane, p.y, rule.Landing)
 						: Approaches.RoundTrips(rule.Path, rule.Landing));
+					if (Approaches.SurfaceLinks && rule.Traffic && !rule.Straight)
+					{
+						_feeder = index;
+					}
 					_closed.Add(true);
 				}
 			}

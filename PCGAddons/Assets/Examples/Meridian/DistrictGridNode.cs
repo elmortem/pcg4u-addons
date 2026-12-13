@@ -22,6 +22,8 @@ namespace PCG.Geometry.Examples
 		public int HubRadius = 1;
 		public Vector2 Downtown;
 		public float Falloff = 480;
+		[PcgMemberInfo("Keep elevated roads and their ramps. Connect Street Network in Whole City mode for all surface streets.")]
+		public bool ExpressOnly;
 		public List<DistrictRule> Rules = new();
 		[Output]
 		public PcgPointCloud Results => default;
