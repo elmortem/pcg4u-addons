@@ -1,11 +1,11 @@
 {
   "dependencies": {
     "com.cysharp.unitask": {
-      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "9057452c86079e4265228480b1439442894d5078"
+      "hash": "2e993ff18f28c931602a07292df0b0804eebef99"
     },
     "com.elmortem.agentbridge": {
       "version": "https://github.com/elmortem/unitycoworkbridge.git?path=/AgentBridgeUnity/Packages/com.elmortem.agentbridge#roslyn-cli",
@@ -56,9 +56,20 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.unity.collections": "2.5.1",
-        "com.elmortem.pcg.polygons": "0.1.0",
-        "com.elmortem.pcg.splines": "0.1.0",
-        "com.elmortem.pcg.sweep": "0.1.0"
+        "com.elmortem.pcg.polygons": "0.2.0",
+        "com.elmortem.pcg.splines": "0.2.0",
+        "com.elmortem.pcg.sweep": "0.2.0"
+      }
+    },
+    "com.elmortem.pcg.geometryterrain": {
+      "version": "file:PCG.GeometryTerrain",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.elmortem.pcg.geometry": "0.2.0",
+        "com.elmortem.pcg.terrain": "0.2.0",
+        "com.unity.mathematics": "1.2.6",
+        "com.unity.modules.terrain": "1.0.0"
       }
     },
     "com.elmortem.pcg.grammar": {
@@ -66,11 +77,11 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.geometry": "0.1.2",
-        "com.elmortem.pcg.polygons": "0.1.0",
+        "com.elmortem.pcg.geometry": "0.2.0",
+        "com.elmortem.pcg.polygons": "0.2.0",
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.1.0"
+        "com.elmortem.pcg.splines": "0.2.0"
       }
     },
     "com.elmortem.pcg.mazes": {
@@ -80,17 +91,17 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.1.0"
+        "com.elmortem.delone": "0.0.1",
+        "com.elmortem.pcg.splines": "0.2.0"
       }
     },
     "com.elmortem.pcg.mcp": {
-      "version": "https://github.com/elmortem/pcg4u-mcp.git?path=PCG4UMCPUnity/Packages/PCG.Mcp",
+      "version": "file:PCG4UArchives~/com.elmortem.pcg.mcp-0.1.0.tgz",
       "depth": 0,
-      "source": "git",
+      "source": "local-tarball",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
-      },
-      "hash": "8cf5c8ce8ba2c4ff6fefbb2ae535f19f772f5a22"
+      }
     },
     "com.elmortem.pcg.octree": {
       "version": "file:PCG.Octree",
@@ -108,8 +119,8 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.1.0",
-        "com.elmortem.pcg.mazes": "0.1.0"
+        "com.elmortem.pcg.splines": "0.2.0",
+        "com.elmortem.pcg.mazes": "0.2.0"
       }
     },
     "com.elmortem.pcg.splines": {
@@ -129,7 +140,7 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.unity.2d.spriteshape": "9.1.0",
-        "com.elmortem.pcg.splines": "0.1.0"
+        "com.elmortem.pcg.splines": "0.2.0"
       }
     },
     "com.elmortem.pcg.sweep": {
@@ -139,8 +150,8 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.1.0",
-        "com.elmortem.pcg.polygons": "0.1.0"
+        "com.elmortem.pcg.splines": "0.2.0",
+        "com.elmortem.pcg.polygons": "0.2.0"
       }
     },
     "com.elmortem.pcg.terrain": {
@@ -148,7 +159,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.splines": "0.1.0",
+        "com.elmortem.pcg.splines": "0.2.0",
         "com.unity.splines": "2.8.2",
         "com.unity.mathematics": "1.2.6",
         "com.unity.burst": "1.8.21",
@@ -187,7 +198,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.burst": {
-      "version": "1.8.21",
+      "version": "1.8.29",
       "depth": 1,
       "source": "registry",
       "dependencies": {
@@ -204,13 +215,14 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.collections": {
-      "version": "2.5.1",
+      "version": "2.6.7",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.burst": "1.8.17",
-        "com.unity.test-framework": "1.4.5",
-        "com.unity.nuget.mono-cecil": "1.11.4",
+        "com.unity.burst": "1.8.29",
+        "com.unity.mathematics": "1.3.2",
+        "com.unity.test-framework": "1.4.6",
+        "com.unity.nuget.mono-cecil": "1.11.6",
         "com.unity.test-framework.performance": "3.0.3"
       },
       "url": "https://packages.unity.com"
@@ -269,14 +281,14 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.mathematics": {
-      "version": "1.2.6",
+      "version": "1.3.2",
       "depth": 1,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
     "com.unity.nuget.mono-cecil": {
-      "version": "1.11.4",
+      "version": "1.11.6",
       "depth": 1,
       "source": "registry",
       "dependencies": {},
@@ -386,7 +398,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.test-framework": {
-      "version": "1.4.5",
+      "version": "1.4.6",
       "depth": 1,
       "source": "registry",
       "dependencies": {

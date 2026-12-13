@@ -2,8 +2,8 @@
     "name": "PCG.BRG",
     "rootNamespace": "PCG.BRG",
     "references": [
+        "BRG.Hierarchy",
         "PCG",
-        "Unity.EditorCoroutines.Editor",
         "BRG",
         "Unity.Mathematics",
         "UniTask"

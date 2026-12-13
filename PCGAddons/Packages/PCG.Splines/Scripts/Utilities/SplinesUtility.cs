@@ -5,16 +5,38 @@ namespace PCG.Splines.Utilities
 {
 	public static class SplinesUtility
 	{
-#if UNITY_EDITOR
 		public static bool IsInsideSpline(this Spline spline, Vector3 point)
 		{
+			return ContainsXZ(GetPolygon(spline), point);
+		}
+
+		internal static Vector3[] GetPolygon(Spline spline)
+		{
 			if (spline == null || spline.Count < 3)
-				return false;
+			{
+				return System.Array.Empty<Vector3>();
+			}
 
+#if UNITY_EDITOR
 			SplinesCache.GetCachedPositions(spline, 16, out var positions);
-			if (positions == null || positions.Length < 3)
-				return false;
+#else
+			const int segments = 16;
+			int count = spline.Closed ? spline.Count : spline.Count - 1;
+			var positions = new Vector3[count * segments];
+			for (int i = 0; i < count; i++)
+			{
+				var curve = spline.GetCurve(i);
+				for (int n = 0; n < segments; n++)
+				{
+					positions[i * segments + n] = CurveUtility.EvaluatePosition(curve, n * (1f / (segments - 1)));
+				}
+			}
+#endif
+			return positions;
+		}
 
+		internal static bool ContainsXZ(Vector3[] positions, Vector3 point)
+		{
 			float px = point.x;
 			float pz = point.z;
 			bool inside = false;
@@ -33,8 +55,6 @@ namespace PCG.Splines.Utilities
 
 			return inside;
 		}
-#endif
-
 		public static int GetContentHash(Spline spline)
 		{
 			unchecked

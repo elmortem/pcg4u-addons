@@ -2,14 +2,14 @@
     "name": "PCG.BRG.Editor",
     "rootNamespace": "PCG.BRG.Editors",
     "references": [
+        "BRG.Hierarchy",
         "PCG",
         "PCG.Editors",
         "PCG.Gizmos.Editor",
         "PCG.BRG",
         "BRG",
         "Unity.Mathematics",
-        "UniTask",
-        "Unity.EditorCoroutines.Editor"
+        "UniTask"
     ],
     "includePlatforms": [
         "Editor"

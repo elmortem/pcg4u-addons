@@ -4,10 +4,9 @@
     "references": [
         "PCG",
         "Unity.Mathematics",
-		"Unity.Burst",
+        "Unity.Burst",
         "Octree",
-        "UniTask",
-		"Unity.Collections.BurstCompatibilityGen"
+        "UniTask"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

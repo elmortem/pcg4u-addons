@@ -5,3 +5,4 @@ Addon that provides octree-accelerated spatial point queries for PCG4U. Useful f
 
 ### Select Points
 * [[Points Near Points Octree Node|PCG.Octree/SelectPoints/Points-Near-Points-Octree-Node]]
+* [[Prune Swept Spheres Node|PCG.Octree/SelectPoints/Prune-Swept-Spheres-Node]]

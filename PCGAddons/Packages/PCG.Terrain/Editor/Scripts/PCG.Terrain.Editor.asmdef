@@ -1,6 +1,6 @@
 {
 	"name": "PCG.Terrain.Editor",
 	"rootNamespace": "PCG.Terrain",
-	"references": ["PCG", "PCG.Editors", "PCG.Terrain", "PCG.Splines", "PCG.Splines.Editor", "Unity.Splines", "Unity.Mathematics", "UniTask"],
+	"references": ["PCG", "PCG.Editors", "PCG.Gizmos.Editor", "PCG.Terrain", "PCG.Splines", "PCG.Splines.Editor", "Unity.Splines", "Unity.Mathematics", "UniTask"],
 	"includePlatforms": ["Editor"]
 }

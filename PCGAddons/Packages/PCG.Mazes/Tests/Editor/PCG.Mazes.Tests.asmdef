@@ -1,0 +1,12 @@
+{
+	"name": "PCG.Mazes.Tests",
+	"rootNamespace": "PCG.Mazes.Tests",
+	"references": [
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG", "PCG.Editors", "PCG.Mazes", "PCG.Mazes.Editor", "Unity.Mathematics", "UniTask"
+	],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

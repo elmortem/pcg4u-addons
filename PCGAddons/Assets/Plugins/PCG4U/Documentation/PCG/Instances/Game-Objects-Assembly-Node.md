@@ -1,5 +1,9 @@
 # GameObjectsAssemblyNode
 
+Enable **Data Only** to supply placement data to a converter, BRG Output or Bake Assets.
+The node keeps its output rows and removes its previous scene copies.
+Leave **Data Only** off to create GameObjects during generation.
+
 Stamps a prefab "collage" onto every input point. The prefab is split into its direct
 child elements, and a copy of the whole collage is placed at each point, turning every
 element into a separate instance with per-element variations (position/angle/scale jitter

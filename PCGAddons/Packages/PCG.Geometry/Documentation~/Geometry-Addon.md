@@ -2,6 +2,16 @@
 
 Use the Geometry category in a PCG4U graph. Install the PCG Sweep, PCG Splines and PCG Polygons dependencies with PCG Geometry.
 
+## Check a terrain seam
+
+1. Add **Check Surface Seam**. Connect Terrain Source outputs to Tiles, or set Terrain and its world Offset. A connected empty input fails the check. To check terrain holes after a layer change, use the surface that contains the changed mask.
+2. Connect a point cloud to Ring. Order its points along a simple closed contour. Omit the repeated end point. Set Source to Surface for a Geometry Mesh or to Mesh for a Unity mesh in Patch. Connect only the selected input. The ring and the insert use the host coordinate system.
+3. Set Step and Search Radius in world meters. Each cross section extends by Search Radius in both directions. The check includes contour corners, grid intersections and the centers of the intervening spans. Step adds regularly spaced samples along the projected contour.
+4. Set Max Height Gap, Max Lateral Gap and Min Overlap in meters. Set Max Normal Angle in degrees. The check compares the nearest continuous spans of visible terrain and projected triangles. It measures the heights and upward normals at the nearest common position or at the two separated edges. A missing surface or a fold with multiple heights fails the check.
+5. Inspect the green and red sections. Switch the preview to isolate the failed sections and their points. **Frame Worst Section** moves the Scene view to the largest violation. Valid requires at least one sample and no failures. Malformed inputs give an empty table and a diagnostic on the node. The check leaves the terrain unchanged.
+
+Passed and Failed have a `row` column that points to Metrics. Rows follow increasing `distance` in world meters. Each row contains a local `position`, zero-based `triangle`, `tile`, `cellX` and `cellZ` indices, `overlap`, `heightGap`, `lateralGap`, `normalAngle` and `reason`. At a shared edge the worst tile supplies the row. A missing index is −1. For MissingTerrain, MissingPatch, OutsideTerrain or Ambiguous, ignore the incomplete measurements.
+
 ## Make a section and a solid
 
 1. Add **Geometry Section**. Set the points of **Outline** in tracing order. Omit the closing point. You can connect a Sweep **Profile** to **Source** to replace the outline.

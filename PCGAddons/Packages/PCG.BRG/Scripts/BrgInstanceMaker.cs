@@ -1,13 +1,10 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using BRG;
 using Cysharp.Threading.Tasks;
+using PCG.Instances;
 using PCG.Utilities;
 using UnityEngine;
-using PCG.Instances;
 
 namespace PCG.BRG
 {
@@ -15,102 +12,123 @@ namespace PCG.BRG
 	{
 		public ComputeShader MemcpyShader;
 
-		public override void Begin()
-		{
-		}
-		
-		public override async UniTask<bool> TryAdd(string ownerKey, string groupName, IEnumerable<InstanceData> instances, CancellationToken ct = default)
+		public override async UniTask<bool> TryAdd(string ownerKey, string groupName,
+			IEnumerable<InstanceData> instances, CancellationToken ct = default)
 		{
 			if (instances == null)
 			{
-				return true;
-			}
-
-			var instanceDatas = instances.ToList();
-			if (!instanceDatas.Any(p => p is BrgInstanceData))
-			{
 				return false;
 			}
-			
-			using (var scope = OperationScope.Start(ownerKey))
+			if (instances is not BrgSubmission submission)
 			{
-				foreach (var data in instanceDatas)
+				submission = new BrgSubmission(MemcpyShader);
+				foreach (var instance in instances)
 				{
-					if (data is BrgInstanceData brgData)
+					if (instance is BrgInstanceData batch)
 					{
-						var prefab = brgData.Prefab;
-						if (prefab == null)
-						{
-							Debug.LogError($"Prefab is empty.");
-							continue;
-						}
-						var meshFilter = prefab.GetComponentInChildren<MeshFilter>();
-						var meshRenderer = prefab.GetComponentInChildren<MeshRenderer>();
-						var mesh = meshFilter != null ? meshFilter.sharedMesh : null;
-						var material = meshRenderer != null ? meshRenderer.sharedMaterial : null;
+						submission.Add(batch);
+					}
+				}
+				if (submission.Count == 0)
+				{
+					return false;
+				}
+				await submission.PrepareAsync(ownerKey, transform.localToWorldMatrix, ct);
+			}
 
-						if (mesh == null)
-						{
-							Debug.LogError($"Mesh at '{prefab.name}' not found.");
-							continue;
-						}
+			using var scope = OperationScope.Start(ownerKey);
+			var staged = new List<GameObject>(submission.Blocks.Count);
+			try
+			{
+				foreach (var block in submission.Blocks)
+				{
+					ct.ThrowIfCancellationRequested();
+					var prototype = block.Prototype;
+					var go = new GameObject($"BRG_{prototype.Name}_{block.Offset / BrgBlock.Capacity}");
+					go.SetActive(false);
+					staged.Add(go);
+					var container = go.AddComponent<BrgContainer>();
+					container.Mesh = prototype.Mesh;
+					container.Material = prototype.Material;
+					container.Memcpy = submission.Memcpy;
+					container.Items = block.Items;
+					await scope.Step(maxSteps: 1, ct: ct);
+				}
 
-						if (material == null)
-						{
-							Debug.LogError($"Material at '{prefab.name}' not found.");
-							continue;
-						}
+				foreach (var block in submission.Spatial)
+				{
+					ct.ThrowIfCancellationRequested();
+					var go = new GameObject($"BRG_{block.Cell.x}_{block.Cell.y}_{staged.Count}");
+					go.SetActive(false);
+					staged.Add(go);
+					var renderer = go.AddComponent<BrgHierarchyRenderer>();
+					renderer.Parts = block.Parts;
+					renderer.Items = block.Items;
+					renderer.BlockBounds = block.Bounds;
+					await scope.Step(maxSteps: 1, ct: ct);
+				}
 
-						var count = Mathf.CeilToInt(brgData.Points.Count / 65000f);
-						for (int i = 0; i < count; i++)
-						{
-							var item = GetObjectsItem(ownerKey, groupName);
-							var go = new GameObject($"RBG_{prefab.name}_{i}");
-							go.transform.parent = item.Parent;
-							item.Objects.Add(go);
-							
-							var brg = go.AddComponent<BrgContainer>();
-
-							var items = new List<BrgItem>();
-							var countMax = Mathf.Min((i + 1) * 65000, brgData.Points.Count);
-							for (int j = i * 65000; j < countMax; j++)
-							{
-								var point = brgData.Points[j];
-								var pos = point.Position;
-								if (Parent != transform)
-								{
-									pos = transform.TransformPoint(pos);
-									pos = Parent.InverseTransformPoint(pos);
-								}
-								
-								var normal = point.Normal;
-								var angleY = point.Angle;
-								var rotation = Quaternion.FromToRotation(Vector3.up, normal);
-								var yRotation = Quaternion.Euler(0, angleY, 0);
-								rotation *= yRotation;
-								var rot = rotation.eulerAngles;
-								
-								var scale3 = brgData.Points.GetScale3(j);
-								var scale = point.Scale;
-
-								items.Add(new BrgItem
-								{
-									Position = pos,
-									Rotation = rot,
-									Scale = new Vector3(scale * scale3.x, scale * scale3.y, scale * scale3.z),
-									Color = new Color(1f, 1f, 1f, 1f)
-								});
-								
-								await scope.Step(ct: ct);
-							}
-
-							brg.Init(mesh, material, MemcpyShader, items);
-						}
+				submission.CheckCurrent(ct);
+				var previous = Items.FindAll(item => item.OwnerKey == ownerKey);
+				if (staged.Count > 0)
+				{
+					var parent = GetParent(groupName);
+					foreach (var go in staged)
+					{
+						go.transform.SetParent(parent, false);
+						go.SetActive(true);
+					}
+					Items.Add(new ObjectsItem
+					{
+						OwnerKey = ownerKey,
+						GroupName = groupName,
+						Parent = parent,
+						Objects = staged
+					});
+				}
+				RemoveItems(previous);
+				staged = null;
+				PcgEditorBridge.SetDirty(this);
+				return true;
+			}
+			finally
+			{
+				if (staged != null)
+				{
+					foreach (var go in staged)
+					{
+						DestroyImmediate(go);
 					}
 				}
 			}
+		}
 
-			return true;
+		public override UniTask Remove(string ownerKey, CancellationToken ct = default)
+		{
+			ct.ThrowIfCancellationRequested();
+			RemoveItems(Items.FindAll(item => item.OwnerKey == ownerKey));
+			PcgEditorBridge.SetDirty(this);
+			return UniTask.CompletedTask;
+		}
+
+		private void RemoveItems(List<ObjectsItem> previous)
+		{
+			foreach (var item in previous)
+			{
+				foreach (var go in item.Objects)
+				{
+					if (go != null)
+					{
+						DestroyImmediate(go);
+					}
+				}
+				Items.Remove(item);
+				if (item.Parent != null && item.Parent != Parent && item.Parent != transform
+					&& item.Parent.childCount == 0 && Groups.Remove(item.Parent))
+				{
+					DestroyImmediate(item.Parent.gameObject);
+				}
+			}
 		}
 	}
 }

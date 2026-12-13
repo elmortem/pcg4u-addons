@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PCG.Geometry
 {
-	internal sealed class SurfaceHeightIndex
+	public sealed class SurfaceHeightIndex
 	{
 		private const double Epsilon = 1e-8;
 		private readonly GeometryWork _work;
@@ -34,7 +34,7 @@ namespace PCG.Geometry
 			for (int i = 0; i < _vertices.Length; i++)
 			{
 				work.Step();
-				var point = Project(mesh.Vertices[i]);
+				var point = Project((float3)mesh.Vertices[i]);
 				_vertices[i] = point;
 				min = math.min(min, point.xy);
 				max = math.max(max, point.xy);
@@ -88,9 +88,15 @@ namespace PCG.Geometry
 
 		public bool TrySample(Vector3 source, out double height, out int triangle)
 		{
+			return TryRange((float3)source, _work, out _, out height, out triangle);
+		}
+
+		public bool TryRange(double3 source, GeometryWork work, out double lowest, out double height, out int triangle)
+		{
 			var point = Project(source).xy;
 			var cell = Cell(point);
 			height = double.NegativeInfinity;
+			lowest = double.PositiveInfinity;
 			triangle = -1;
 			for (int level = _levels.Length - 1; level >= 0; level--)
 			{
@@ -102,7 +108,7 @@ namespace PCG.Geometry
 				}
 				foreach (int i in bin)
 				{
-					_work.Step();
+					work.Step();
 					var a = _vertices[_indices[i]];
 					var b = _vertices[_indices[i + 1]];
 					var c = _vertices[_indices[i + 2]];
@@ -113,6 +119,7 @@ namespace PCG.Geometry
 					if (u >= -Epsilon && v >= -Epsilon && u + v <= 1.0 + Epsilon)
 					{
 						double candidate = a.z + (b.z - a.z) * u + (c.z - a.z) * v;
+						lowest = math.min(lowest, candidate);
 						if (candidate > height || candidate == height && i / 3 < triangle)
 						{
 							height = candidate;
@@ -124,9 +131,44 @@ namespace PCG.Geometry
 			return height > double.NegativeInfinity;
 		}
 
-		private double3 Project(Vector3 position)
+		internal void Collect(double3 start, double3 end, HashSet<int> faces, GeometryWork work)
 		{
-			var p = new double3(position.x, position.y, position.z) - _origin;
+			faces.Clear();
+			var a = Cell(Project(start).xy);
+			var b = Cell(Project(end).xy);
+			var min = math.min(a, b);
+			var max = math.max(a, b);
+			for (int level = _levels.Length - 1; level >= 0; level--)
+			{
+				var bins = _levels[level];
+				if (bins != null)
+				{
+					for (int y = min.y; y <= max.y; y++)
+					{
+						for (int x = min.x; x <= max.x; x++)
+						{
+							work.Step();
+							var bin = bins[(y << level) + x];
+							if (bin == null)
+							{
+								continue;
+							}
+							foreach (int index in bin)
+							{
+								work.Step();
+								faces.Add(index);
+							}
+						}
+					}
+				}
+				min >>= 1;
+				max >>= 1;
+			}
+		}
+
+		private double3 Project(double3 position)
+		{
+			var p = position - _origin;
 			if (!math.all(math.isfinite(p)))
 			{
 				throw new ArgumentException("Projection needs finite coordinates.");

@@ -34,6 +34,35 @@ In **Filter Elements**, use `0,2,4:6,-1` to select indices 0, 2, 4, 5, 6 and the
 
 The node copies all columns except the key to each matching point. It keeps the point order and the previous values on unmatched rows. An existing attribute with a different type causes an error. The random sequence starts at the specified seed for each cloud.
 
+Use **Collections > Data Table** on the blackboard to supply a table asset to a graph or a subgraph. A table edit changes the version when a column name, type, position or active value changes. Asset references use the project GUID and local file ID. If a script changes a table in memory, call `EditorUtility.SetDirty(table)` and `PcgExternalInvalidation.MarkDirty(table)` after the edit.
+
+## Read a scalar from a table
+
+1. Create an Int column named `roadClass` with values `1, 2`. Create a Float column named `width` with values `24, 12`.
+2. Connect **Data Table → Results** to **Table Lookup → Table**. Set **Key** to `roadClass` and **Default Value** to `2`. You can also connect an integer to **Value**.
+3. Check **Found** and **Count**. **Results** contains every match in source order. An empty result retains the column types.
+4. Connect **Results** to **Get Column → Table**. Select Float. Set **Column** to `width`. Connect **Value** to the required Float input. Row 0 gives `12`. Use row `-1` to select the last row.
+
+An absent column, a type mismatch or an invalid row causes an error. Use **Validate Table** with **Unique** to enforce one row per key. Float2, Float3 and Float4 produce Unity vectors. Quaternion produces a Unity rotation. AssetRef resolves to a project object. An empty reference gives null.
+
+## Select and combine rows
+
+**Filter Rows** sends passing rows to **Results** and other rows to **Rejected**. Use ordered comparisons on Int, Float and String columns. String comparison uses ordinal order. All column types support equality tests.
+
+For **Table Lookup** and **Filter Rows**, connect a scalar to **Value** or enter a **Default Value**. Use a period for decimals, commas between vector components, and `true` or `false` for a Boolean. Enter an asset reference as `GUID:localId`. An empty string selects empty asset references.
+
+**Join Tables** matches **Left Key** with **Right Key**. Use the same type on both sides. Each matching pair produces one row in left row order, then right row order. The output includes the left columns and all right columns except the key. Set **Prefix** to prevent name conflicts. **Unmatched** contains left rows that have no match. Enable **Keep Unmatched** to include these rows in **Results** with default values for the right columns.
+
+## Find errors
+
+On **Validate Table**, add a rule for each required column. Set the name and type. Enable **Unique** to reject every row with a duplicate key. Enable **Require Value** to reject blank strings and empty asset references. For Int and Float, **Check Range** requires a finite number inside the inclusive range. **Require Rows** rejects an empty table.
+
+**Results** contains valid rows. **Rejected** contains other rows. A missing column or wrong type rejects the complete table. **Issues** shows the row index, column and reason for each failure. Row `-1` indicates a table error. **Valid** is true if there are no issues.
+
+On **Match And Set Attributes**, select **Weighted Many** for weighted selection. Select **Exactly One** to keep points with duplicate matches unchanged and send them to **Ambiguous**. **Matched** contains enriched points. **Unmatched** contains original points without a matching key. Use the preview menu to inspect these outputs separately.
+
+**Usage** shows the source row, key, total requests for that key, row selections, reason and validity. **Require All Keys** fails the check if a point has no match. **Require Used Rows** fails the check if no point requests a table key. A rare variant can have zero selections and still pass the check. **Exactly One** fails the check when a requested key has duplicate rows. Use **Valid** to test the combined result.
+
 ## Bind a parameter
 
 Use **Bind Parameter** to change a parameter for each cloud. For example, set **Attribute** to `@Data.width` and **Parameter** to `Min`. Add a second binding from the same attribute to `Max`. Connect the result to **Change Scale** and set **Mode** to **Set**.

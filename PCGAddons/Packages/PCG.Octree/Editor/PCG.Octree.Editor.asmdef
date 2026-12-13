@@ -9,8 +9,7 @@
         "Unity.Mathematics",
         "Unity.Burst",
         "Octree",
-        "UniTask",
-        "Unity.Collections.BurstCompatibilityGen"
+        "UniTask"
     ],
     "includePlatforms": [
         "Editor"

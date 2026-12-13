@@ -8,6 +8,8 @@ Addon for working with Unity Splines. Provides nodes for creating, modifying, an
 
 ### Splines
 * [[Spline Node|PCG.Splines/Splines/Spline-Node]]
+* [[Spline Width Node|PCG.Splines/Splines/Spline-Width-Node]]
+* [[Mark Path Intervals Node|PCG.Splines/Splines/Mark-Path-Intervals-Node]]
 * [[Spline Around Points Node|PCG.Splines/Splines/Spline-Around-Points-Node]]
 * [[Random Spline Node|PCG.Splines/Splines/Random-Spline-Node]]
 * [[Find Splines Node|PCG.Splines/Splines/Find-Splines-Node]]

@@ -1312,8 +1312,8 @@ MonoBehaviour:
       Format: 1
       Version: 0.1.1
     - Library: com.elmortem.pcg.splines
-      Format: 1
-      Version: 0.1.0
+      Format: 2
+      Version: 0.2.0
   Variables: []
   InstanceMakerComponents:
   - {fileID: 1697402666}

@@ -1,0 +1,12 @@
+{
+	"name": "PCG.Splines.Tests",
+	"rootNamespace": "PCG.Splines.Tests",
+	"references": [
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG", "PCG.Editors", "PCG.Splines", "PCG.Splines.Editor", "Unity.Splines", "Unity.Mathematics", "UniTask"
+	],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

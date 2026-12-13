@@ -1,37 +1,23 @@
-# GameObjectToBrgNode
+# Game Object To BRG
 
-Converts GameObject instances into BRG instance data grouped by prefab for batched rendering.
+Connect one or more lists of GameObject placement data to **Instances**. The converter reads all the input rows in order and groups them by prefab. **Results** contains one `BrgInstanceData` per prefab in first occurrence order. Clear **Enabled** to produce an empty list.
 
-## Inputs
+The converter copies the point and its non-uniform scale multiplier to the `scale3` column. It does not create scene objects. A missing prefab reports the first invalid input row.
 
-### Instances
+Connect **Results** to [BRG Output](Brg-Output-Node.md) in Batches mode to create the BRG containers. Enable **Data Only** on the source node if it can also create GameObjects.
 
-Input GameObject instances to be grouped by prefab.
+## Select the prototype
 
-#### Remarks
-The input list can contain multiple lists of GameObject instances.
+**Single Mesh** keeps the original path for one renderer, one submesh and one material with the default settings. Existing graphs keep this mode after upgrade.
 
-## Variables
+**Renderer Hierarchy** reads active MeshRenderers and their MeshFilters in prefab space. Use one material per triangle submesh. A prefab can contain one active LODGroup. Keep its screen height thresholds in descending order. Without an LODGroup the converter uses one level. Parts outside the group stay visible at all levels. Split independent LOD groups into separate prototypes. Skinned meshes require a different renderer.
 
-### Enabled
+## Set the block and material options
 
-Enables or disables conversion.
+* **Color Selector** reads a Float4 attribute on each source instance. The renderer multiplies this tint by the material color. Leave it empty for white. A missing or invalid value reports its input row, starting at zero.
+* **Cell Size** sets the width and depth of a cell on the world XZ grid. The root position determines the cell. **Max Items** limits the placements per block. The renderer also applies the limit of the active raw or constant buffer backend.
+* **Shadow Mode** keeps the casting and receiving settings of each renderer. Select Off to disable both.
 
-#### Remarks
-If disabled, the node will not perform any conversion and will not output any data.
+Changing these options also selects the spatial block path for a single mesh. This path requires an active scriptable render pipeline and a shader with DOTS instancing and a base color. Use the Lit shader of your active HDRP or URP pipeline. HDRP Unlit uses its Unlit Color property.
 
-## Outputs
-
-### Results
-
-Output BRG instance data grouped by prefab.
-
-#### Remarks
-The output list contains BRG instance data grouped by prefab.
-
-## Notes
-
-The node copies the non-uniform scale of each instance into the `scale3` attribute of the point cloud. Thus an assembly that uses a non-uniform scale keeps its shape when BatchRendererGroup renders it.
-
-The per-instance color is not available. The renderer uses white for all instances.
-
+The converter preview colors the world bounds of each block by LOD. The information line reports the material and block counts and the sum of triangles across all levels. This sum includes levels that a particular camera will skip. You can inspect the conversion before you connect BRG Output.

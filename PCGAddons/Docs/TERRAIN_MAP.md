@@ -2,6 +2,12 @@
 
 Пакет `Packages/PCG.Terrain` использует PCG4U и PCG.Splines. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
 
+## Перенос высот из Geometry
+
+Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.0 зависит от Geometry и Terrain 0.2.0. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
+
+`SurfaceSnapshot` в Geometry снимает вершины и индексы. `RegularHeightGrid` проверяет решётку и диагонали. Для треугольников используется `SurfaceHeightIndex.TryRange`. `GeometryHeightRaster` считает строки на мировой сетке `PcgTerrainGrid`, сохраняет абсолютный Y в метрах и маску покрытия. `GeometryHeightsLayerTests` сравнивает высоты и края четырёх тайлов, проверяет навес, поворот хоста, ограничение высоты, пустой слой и отмену.
+
 ## Поток данных
 
 | Нода | Результат |

@@ -1,5 +1,9 @@
 # GameObjectsByAttributeNode
 
+Enable **Data Only** to supply placement data to a converter, BRG Output or Bake Assets.
+The node keeps its output rows and removes its previous scene copies.
+Leave **Data Only** off to create GameObjects during generation.
+
 Spawns game object instances and selects the prefab set by an integer point attribute.
 The node reads the rule key with a selector. A selector that starts with `$` is a built-in point channel, for example `$density`. A selector without the prefix is a named attribute column, for example `lotId`.
 The node rounds the value to an integer and then finds a rule. In the rule, the node selects a prefab with a weighted random. If no rule applies, the node uses the fallback list. If the fallback list is empty, the node skips the point.

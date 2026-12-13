@@ -19,6 +19,8 @@ The node tracks the validated tag list and the tag state of each element. A tag 
 
 Use the Apply Hierarchy node to build the transforms again after you filter or change the elements.
 
+To create linked GameObjects from independent modules, connect Elements and Prefabs to [[Hierarchy Output|PCG/Instances/Hierarchy-Output-Node]].
+
 ## Inputs
 
 ### Source

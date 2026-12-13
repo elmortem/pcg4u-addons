@@ -1,47 +1,36 @@
-# PointsNearPointsOctreeNode
+# Points Near Points Octree
 
-Splits input points into two groups based on proximity to other points, using an octree for fast spatial queries.
-Produces two outputs: points outside the radius (Results) and points within the radius (NearPoints).
-This is an octree-accelerated alternative to the core Points Near Points node, intended for large point sets.
+Split `Points` into two outputs. `NearPoints` contains each point that has a neighbor within the search distance. `Results` contains the rest. The test uses all three coordinates, including height.
 
-## Inputs
+## Distance and coincidences
 
-### Points
+`Radius` must be finite and non-negative. The distance includes the boundary. With `Radius = 2`, a point two units above a neighbor goes to `NearPoints`. At 2.01 units it goes to `Results`.
 
-Input points to be tested against the radius condition.
+`DistanceMode` determines the search distance.
 
-### OtherPoints
+- `Radius` uses the supplied radius. New nodes use this mode.
+- `LegacyDiameter` uses twice the supplied radius. Upgrading a graph created before Octree format 2 selects this mode and `IgnoreEqualPosition`.
 
-Additional points to check proximity against. If empty and RemoveThemselves is false, points pass through.
+With `UseScale` enabled, the distance is multiplied by the absolute scale of the point in `Points`. The neighbor's scale has no effect. A zero radius or zero scale permits matches only at identical coordinates.
 
-### Radius
+`Coincident` controls matches at identical coordinates.
 
-Radius threshold used to determine whether points are near.
+| Option | Behavior |
+| --- | --- |
+| `ExcludeSameRow` (default) | Skip only the same row of the same input element. If the same output feeds both ports, different rows at one position still match. |
+| `IgnoreEqualPosition` | Skip every point at the same coordinates. |
+| `Include` | Count all matches, even the original row. |
 
-## Variables
+## Input order and outputs
 
-### WorldCenter
+All elements of `OtherPoints` form a fixed set of neighbors. With an empty `OtherPoints` port and `RemoveThemselves` disabled, every input row goes to `Results` and `NearPoints` is an empty cloud.
 
-Center of the octree used for spatial queries.
+Enable `RemoveThemselves` to also test each point against earlier rows accepted into `Results`. Processing follows edge, element and row order across the entire input. Rejected rows never suppress subsequent points. For self-pruning only, leave `OtherPoints` empty.
 
-### WorldSize
+In `Radius` mode each input cloud produces a corresponding cloud on each output. Both keep row order, attribute columns, tags and data attributes, including when one side has no rows. `LegacyDiameter` retains the previous layout of one merged cloud per output, with data attributes and tags from the first input element.
 
-Size of the octree used for spatial queries.
+## Bounds and preview
 
-### RemoveThemselves
+`WorldCenter` and `WorldSize` define the initial search cube. The size must be finite and positive. The cube expands automatically to cover input positions. Points outside the initial cube still participate.
 
-If true, points qualifying as near are removed from further checks as they are found.
-
-### UseScale
-
-If true, scales the radius per point using its Scale.
-
-## Outputs
-
-### Results
-
-Points that are outside the radius condition.
-
-### NearPoints
-
-Points that are within the radius condition.
+Toggle **Show Results** to switch between accepted and nearby points. The preview draws the search cube, selected points and effective search spheres for up to the first 64 selected points.

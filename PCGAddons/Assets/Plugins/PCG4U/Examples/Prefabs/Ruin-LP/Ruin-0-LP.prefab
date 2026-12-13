@@ -2953,6 +2953,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GraphId: 6702557a2b3944cba32f95f05b09a495
+  AutoGenerate: 0
+  SubGraph: {fileID: 0}
+  SubGraphSyncedVersion: 0
   GraphData:
     Nodes:
     - rid: 7906782943574229031
@@ -2996,6 +2999,10 @@ MonoBehaviour:
       Name: MossPrefabs
       Default:
         rid: 7906782943574229034
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.0
   Variables:
   - Id: MeshObject
     Value:
@@ -3006,20 +3013,17 @@ MonoBehaviour:
   InstanceMakerComponents:
   - {fileID: 6283273182119001985}
   GeneratedVersions: []
-  EditorMaxZoom: 1.8
-  AutoCompactZoom: 0.6
-  DrawPointsDistance: 50
   references:
     version: 2
     RefIds:
     - rid: 7906782943574229031
       type: {class: MeshSurfaceNode, ns: PCG.CreatePoints, asm: PCG}
       data:
-        Id: 2
-        Position: {x: -834.5497, y: -154.92957}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 2
+        NodePosition: {x: -834.5497, y: -154.92957}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 1
           Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3032,7 +3036,6 @@ MonoBehaviour:
         Scale: 1
         Count: 50
         Seed: 12811
-        PoissonMinDistance: 1
         CellSize: 0.1
         PointMode: 1
         ProjectionMode: 0
@@ -3064,34 +3067,33 @@ MonoBehaviour:
     - rid: 7906782943574229036
       type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
       data:
-        Id: 3
-        Position: {x: -1023.18115, y: -111.83597}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 3
+        NodePosition: {x: -1023.18115, y: -111.83597}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         VariableId: MeshObject
     - rid: 7906782943574229037
       type: {class: ResultNode, ns: PCG, asm: PCG}
       data:
-        Id: 4
-        Position: {x: 101.25256, y: 0}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 4
+        NodePosition: {x: 101.25256, y: 0}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
     - rid: 7906782943574229038
       type: {class: ChangeScaleNode, ns: PCG.TransformPoints, asm: PCG}
       data:
-        Id: 5
-        Position: {x: -531.30994, y: 144.70874}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 5
+        NodePosition: {x: -531.30994, y: 144.70874}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 0
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         Min: 0.1
         Max: 0.3
         Seed: 1525884111
@@ -3099,28 +3101,27 @@ MonoBehaviour:
     - rid: 7906782943574229039
       type: {class: GameObjectWeightsNode, ns: PCG.Instances, asm: PCG}
       data:
-        Id: 6
-        Position: {x: -194.21332, y: 110.134705}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 6
+        NodePosition: {x: -194.21332, y: 110.134705}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 0
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
         Enabled: 1
-        Points: []
         Seed: 12345
         Weights: []
     - rid: 7906782943574229040
       type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
       data:
-        Id: 7
-        Position: {x: -400.42273, y: 376.84863}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 7
+        NodePosition: {x: -400.42273, y: 376.84863}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         VariableId: GameObjectWeights
 --- !u!114 &6283273182119001985
 MonoBehaviour:

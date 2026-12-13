@@ -1,5 +1,9 @@
 # GameObjectWeightsNode
 
+Enable **Data Only** to supply placement data to a converter, BRG Output or Bake Assets.
+The node keeps its output rows and removes its previous scene copies.
+Leave **Data Only** off to create GameObjects during generation.
+
 Spawns GameObject instances at input points using a weighted list of prefabs.
 Each point selects a prefab according to the configured weights, optionally using a seed for reproducibility.
 If the points have a `scale3` attribute, the node applies this attribute as a non-uniform scale multiplier on the instance.

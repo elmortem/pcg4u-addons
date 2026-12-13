@@ -1,0 +1,5 @@
+{
+	"name": "PCG.GeometryTerrain",
+	"rootNamespace": "PCG.GeometryTerrain",
+	"references": ["PCG", "PCG.Geometry", "PCG.Terrain"]
+}

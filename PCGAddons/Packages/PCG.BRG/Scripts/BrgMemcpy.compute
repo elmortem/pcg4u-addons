@@ -1,0 +1,16 @@
+#pragma kernel CSMain
+
+ByteAddressBuffer src;
+RWByteAddressBuffer dst;
+uint dstOffset;
+uint dstSize;
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+	uint offset = id.x * 4;
+	if (offset < dstSize)
+	{
+		dst.Store(dstOffset + offset, src.Load(offset));
+	}
+}

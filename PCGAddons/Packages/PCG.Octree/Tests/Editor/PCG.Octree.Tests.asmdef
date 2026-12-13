@@ -5,6 +5,8 @@
 		"UnityEngine.TestRunner",
 		"UnityEditor.TestRunner",
 		"PCG.Octree",
+		"PCG.Octree.Editor",
+		"UniTask",
 		"Octree",
 		"Unity.Mathematics"
 	],

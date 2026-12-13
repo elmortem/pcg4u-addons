@@ -8,6 +8,16 @@ Node execution flow:
 3. Node processes received data and produces output
 4. Output can be used by downstream nodes or final [[Result Node|PCG/Result-Node]]
 
+## Check and publish a world
+
+* [Partition Spatial Cells](PCG/Partition-Spatial-Cells-Node.md) assigns owners and lists dependencies.
+* [Compare Point Keys](PCG/Compare-Point-Keys-Node.md) checks that a new result preserves anchor identities.
+* [Rasterize Mask](PCG/Rasterize-Mask-Node.md) combines points with painted areas.
+* [Water Coverage](PCG/Water-Coverage-Node.md) measures water depth and marks the shore in HDRP.
+* [Hierarchy Output](PCG/Instances/Hierarchy-Output-Node.md) creates a tree of prefabs.
+* [Point Records Output](PCG/Point-Records-Output-Node.md) saves typed point data.
+* [Bake Assets](PCG/Bake-Assets-Node.md) saves selected graph outputs to project assets.
+
 Many nodes have 2 checkboxes in bottom-left corner:
 * **Left checkbox** - enables Gizmo visualization in Scene view
 * **Right checkbox** - locks/caches calculations for optimization (useful for large generations)

@@ -30,7 +30,7 @@ namespace PCG.Terrain
 			_current = current;
 		}
 
-		internal bool IsCurrent => _current();
+		public bool IsCurrent => _current();
 
 		public int GetContentHash()
 		{

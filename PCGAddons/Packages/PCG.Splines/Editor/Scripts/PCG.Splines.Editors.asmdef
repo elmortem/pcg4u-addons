@@ -7,7 +7,6 @@
         "PCG.Gizmos.Editor",
         "PCG.Splines",
         "UniTask",
-        "Unity.EditorCoroutines.Editor",
         "Unity.Splines",
         "Unity.Splines.Editor",
         "Unity.Mathematics"

@@ -1,0 +1,8 @@
+{
+	"name": "PCG.GeometryTerrain.Tests",
+	"rootNamespace": "PCG.GeometryTerrain.Tests",
+	"references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "PCG", "PCG.Editors", "PCG.GeometryTerrain", "PCG.GeometryTerrain.Editor", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Terrain", "PCG.Terrain.Editor", "Unity.Mathematics", "UniTask"],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

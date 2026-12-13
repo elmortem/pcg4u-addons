@@ -16,7 +16,7 @@ MonoBehaviour:
   - DisplayName: PCG Splines
     Description: 
     PackageName: com.elmortem.pcg.splines
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Splines
     OpenUpmVersion: 
@@ -25,7 +25,7 @@ MonoBehaviour:
   - DisplayName: PCG Sprite Shapes
     Description: 
     PackageName: com.elmortem.pcg.spriteshapes
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.SpriteShapes
     OpenUpmVersion: 
@@ -35,7 +35,7 @@ MonoBehaviour:
   - DisplayName: PCG Polygons
     Description: 
     PackageName: com.elmortem.pcg.polygons
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Polygons
     OpenUpmVersion: 
@@ -46,7 +46,7 @@ MonoBehaviour:
   - DisplayName: PCG Mazes
     Description: 
     PackageName: com.elmortem.pcg.mazes
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Mazes
     OpenUpmVersion: 
@@ -59,7 +59,7 @@ MonoBehaviour:
   - DisplayName: PCG Octree
     Description: 
     PackageName: com.elmortem.pcg.octree
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Octree
     OpenUpmVersion: 
@@ -71,7 +71,7 @@ MonoBehaviour:
   - DisplayName: PCG BRG
     Description: 
     PackageName: com.elmortem.pcg.brg
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.BRG
     OpenUpmVersion: 
@@ -92,7 +92,7 @@ MonoBehaviour:
   - DisplayName: PCG Sweep
     Description: 
     PackageName: com.elmortem.pcg.sweep
-    Version: 0.1.0
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Sweep
     OpenUpmVersion: 
@@ -103,7 +103,7 @@ MonoBehaviour:
   - DisplayName: PCG Geometry
     Description:
     PackageName: com.elmortem.pcg.geometry
-    Version: 0.1.2
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Geometry
     OpenUpmVersion:
@@ -115,7 +115,7 @@ MonoBehaviour:
   - DisplayName: PCG Grammar
     Description:
     PackageName: com.elmortem.pcg.grammar
-    Version: 0.1.2
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Grammar
     OpenUpmVersion:
@@ -127,10 +127,21 @@ MonoBehaviour:
   - DisplayName: PCG Terrain
     Description:
     PackageName: com.elmortem.pcg.terrain
-    Version: 0.1.2
+    Version: 0.2.0
     MinimumCore: 2.0.0
     GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.Terrain
     OpenUpmVersion:
     GitDependencies: []
     AddonDependencies:
     - com.elmortem.pcg.splines
+  - DisplayName: PCG Geometry Terrain
+    Description:
+    PackageName: com.elmortem.pcg.geometryterrain
+    Version: 0.1.0
+    MinimumCore: 2.0.0
+    GitUrl: https://github.com/elmortem/pcg4u-addons.git?path=PCGAddons/Packages/PCG.GeometryTerrain
+    OpenUpmVersion:
+    GitDependencies: []
+    AddonDependencies:
+    - com.elmortem.pcg.geometry
+    - com.elmortem.pcg.terrain

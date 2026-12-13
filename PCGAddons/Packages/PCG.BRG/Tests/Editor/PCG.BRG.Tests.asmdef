@@ -1,0 +1,19 @@
+{
+	"name": "PCG.BRG.Tests",
+	"rootNamespace": "PCG.BRG.Tests",
+	"references": [
+		"BRG.Hierarchy",
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG",
+		"PCG.Editors",
+		"PCG.BRG",
+		"PCG.BRG.Editor",
+		"BRG",
+		"Unity.Mathematics",
+		"UniTask"
+	],
+	"includePlatforms": ["Editor"],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

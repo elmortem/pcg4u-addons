@@ -156,18 +156,17 @@ namespace PCG.SelectPoints
 
 		public override int GetVersionSalt()
 		{
-			unchecked
-			{
-				if (Data.WaterSurface == null)
-					return 0;
+			return Sources(null).Hash;
+		}
 
-				int hash = Data.WaterSurface.transform.position.y.GetHashCode();
-				var hostTransform = Graph.GetHostTransform();
-				if (hostTransform != null)
-					hash = (hash * 397) ^ hostTransform.localToWorldMatrix.GetHashCode();
+		public override void CollectExternalObjects(List<UnityEngine.Object> result)
+		{
+			Sources(result);
+		}
 
-				return hash;
-			}
+		private WaterSurfaceSources Sources(List<UnityEngine.Object> objects)
+		{
+			return new WaterSurfaceSources(this, Data.WaterSurface, WaterCoverageMode.Plane, null, objects);
 		}
 
 		public override void DrawPreview(Transform transform)

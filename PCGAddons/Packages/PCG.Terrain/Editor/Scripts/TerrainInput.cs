@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PCG.Terrain
 {
-	internal static class TerrainInput
+	public static class TerrainInput
 	{
 		public static int Version(TerrainData terrain, TerrainLayer paint)
 		{

@@ -146,6 +146,7 @@ namespace PCG.Splines.Surfaces
 
 			var sizeWidth = bounds.size.x / sizeCount;
 			var sizeHeight = bounds.size.z / sizeCount;
+			var polygon = SplinesUtility.GetPolygon(spline);
 
 			for (int i = 0; i < sizeCount; i++)
 			{
@@ -153,7 +154,7 @@ namespace PCG.Splines.Surfaces
 				{
 					var point = new Vector3(bounds.min.x + i * sizeWidth + sizeWidth * 0.5f, bounds.center.y,
 						bounds.min.z + j * sizeHeight + sizeHeight * 0.5f);
-					if (spline.IsInsideSpline(point))
+					if (SplinesUtility.ContainsXZ(polygon, point))
 					{
 						results.Add(new PointData { Position = point, Normal = splineUp, Scale = 1f });
 						resultTimes.Add(-1f);
@@ -208,11 +209,12 @@ namespace PCG.Splines.Surfaces
 			var bounds = spline.GetBounds();
 
 			var tryCount = count * 3;
+			var polygon = SplinesUtility.GetPolygon(spline);
 			while(results.Count < count && tryCount-- > 0)
 			{
 				var point = new Vector3(random.NextFloat(bounds.min.x, bounds.max.x), bounds.center.y,
 					random.NextFloat(bounds.min.z, bounds.max.z));
-				if (spline.IsInsideSpline(point))
+				if (SplinesUtility.ContainsXZ(polygon, point))
 				{
 					results.Add(new PointData { Position = point + offset, Normal = splineUp, Scale = 1f });
 					resultTimes.Add(-1f);

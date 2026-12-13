@@ -3,7 +3,7 @@ PCG4U Addons
 
 ## Start in Unity
 
-Use **Tools → PCG → First Scene** for the [woodland lesson](PCGAddons/Assets/Plugins/PCG4U/Documentation/FirstScene.md). It comes with PCG4U 2.0.0 and works without add-ons.
+Use **Tools → PCG → First Scene** for the [woodland lesson](PCGAddons/Assets/Plugins/PCG4U/Documentation/FirstScene.md). It comes with PCG4U 2.1.0 and works without add-ons.
 
 For an Asset Store project, follow [Install or update add-ons](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md). Import the matching Extras archive, then use **Tools → PCG → Extras...**. The **PCGAddons** project already contains embedded packages. Keep those packages in place when you work on the examples.
 
@@ -15,7 +15,7 @@ To study the HDRP examples, open the **PCGAddons** project with Unity 2022.3.62f
 - [Wetland plants](PCGAddons/Docs/notes/river-valley/Wetland.md) show how to adjust three plants and use one material per mesh.
 - [Meridian](PCGAddons/Docs/notes/meridian/README.md) lets you edit the city boundary, building models and traffic. [Street Network](PCGAddons/Docs/notes/meridian/Street-Network.md) explains how to draw streets and subdivide lots.
 
-The examples use PCG4U 2.0.0 or later. For the Oxbow and Spline Road updates, install Terrain and Geometry 0.1.2. If you use Grammar, update it to 0.1.2 together with Geometry. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
+The sample project contains PCG4U 2.1.0, the 0.2.0 add-ons, Geometry Terrain 0.1.0 and a local MCP 0.1.0 archive. Keep the archive in `Packages/PCG4UArchives~` when you copy the project. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
 
 ## Splines
 

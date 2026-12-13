@@ -18,10 +18,13 @@
 | `JoinSplinesNode` | Splines | склейка открытых сплайнов по близким концам | `Splines, Threshold` → `Results` |
 | `OffsetSplinesNode` | Splines | боковое смещение сплайна | `Splines, Offset, Up` → `Results` |
 | `ResampleSplinesNode` | Splines | передискретизация с шагом | `Splines, Step` → `Results` |
+| `SplineWidthNode` | Splines | ширина в метрах из числа, строки сплайна или таблицы | `Splines, Width, Table, Selector, Key, WidthColumn` → `Results, Unmatched` |
+| `MarkPathIntervalsNode` | Splines | выборка по расстоянию и точным границам сегментов с временем и кадром сечения | `Splines, PathKey, PathName, Step, Duration, Delay, Progress, DefaultWidth, Intervals` → `Samples, Segments, Markers` |
 | `SplineToTerrainNode` | Splines | укладывает knots сплайна на heightfield, опционально передискретизирует и выравнивает Up | `Splines, Terrain, TerrainOrigin, HeightOffset, AlignToTerrainNormal, Resample, Step` → `Results` |
 | `SmoothSplinesNode` | Splines | лапласово сглаживание | `Splines, Iterations, Strength` → `Results` |
 | `RandomSplineNode` | Splines | случайные сплайны через пары точек | `Points, Up, Segments, Height, Seed` → `Results` |
 | `ClosedSplinesNode` | Splines | разделить на замкнутые/открытые | `Splines` → `Results, OpenedSplines` |
+| `CheckRouteEnvelopeNode` | Splines | проверка габарита, уклона, радиуса и доступности выходов | `Routes, Obstacles, Size, Pivot, Margin, MaxStep, MaxTurnDeg, Precision, MinRadius, MaxGrade, StartKey, EndKey, OriginId, RequiredExits, JoinTolerance` → `Clear, Blocked, Contacts, Reachability, Valid` |
 | `ChangeSplinePositionNode` | Splines | случайное смещение вершин | `Splines, Min, Max, Seed` → `Results` |
 | `SplineNode` | Splines | базовая нода-сплайн (редактируемый) | → `Results` |
 | `SplineIntersectionNode` | Splines | точки пересечений сплайновой сети в XZ (адаптивно, с валентностью) | `Splines, IntersectionTolerance, MergeDistance, MaxHeightDifference` → `Topology: SplineNetworkTopology, Results: PcgPointCloud, SnappedSplines: PcgSplineSet` |
@@ -32,6 +35,12 @@
 | `SplinePointsByDistanceNode` | CreatePoints | точки вдоль сплайна с шагом по длине дуги | `Splines, Distance, Distribute` → `Results` |
 | `SplinesSurfaceNode` | CreatePoints | точки на поверхности/в объёме замкнутого сплайна | `Splines, Offset, PointMode, Count, Seed` → `Results` |
 | `DensityByDistanceToSplinesNode` | TransformPoints | плотность точек по расстоянию до сплайна | `Points, Splines, Radius, Curve, Mode` → `Results` |
+
+## Проверка проезда и выходов
+
+[Check Route Envelope](../Packages/PCG.Splines/Documentation~/PCG.Splines/Splines/Check-Route-Envelope-Node.md) проверяет направленные сплайны. При `RequiredExits = 0` достаточно передать маршруты и облака с `boundsExtents`. При положительном значении укажите целочисленные ключи вершин и пометьте концы рёбер выхода столбцом `isExit` типа Bool. Обход от `OriginId` учитывает каждый достижимый выход один раз. Координаты концов с общим ID должны совпадать в пределах `JoinTolerance`.
+
+Исполнитель снимает кривые и ориентированные габариты в редакторе. В `Editor/Scripts/Network/` класс `RouteObstacleIndex` строит дерево ограничивающих объёмов. `RouteSweep` делит интервалы кривой, проверяет перенос и вращение коробки, уклон и горизонтальный радиус. Неопределённые интервалы блокируют путь с причиной `Unresolved`. `RouteReachability` обходит только свободные рёбра. Проверки находятся в `Tests/Editor/CheckRouteEnvelopeTests.cs`.
 
 ## Топология сети (`Scripts/Splines/`, рантайм)
 First-class тип для передачи пересечений между нодами (не переиспользует `PointData`, чтобы не ломать семантику точек).
@@ -69,7 +78,11 @@ First-class тип для передачи пересечений между н�
 
 ## Width channel и road-network contract
 
+- `MarkPathIntervalsNode` строит по облаку на каждый путь. `PathInterval` проверяет покрытие [0,1] без пересечений и дыр. `PathProgress` проверяет знак производной на каждом кубическом участке, в том числе при взвешенных касательных. `PathSampling` добавляет точные границы, снимает ширину и кадры на главном потоке и заполняет облака параллельно по путям. `path` и `segment` сохраняются при смене шага, `timeSeconds` вычисляется из `arc01`. Конец замкнутого пути есть только в `Segments`, начало принадлежит первому сегменту. Ползунок времени читает готовые выходы.
+
 - `SplineWidthNode` копирует входные сплайны и записывает абсолютную ширину в world units в embedded-канал Unity под ключом `pcg.width` (константа `SplineWidthUtility.DataKey`).
+- Формат 2 переводит существующие графы в `Constant`. В `SplineAttribute` ширину задаёт числовая колонка строки сплайна. В `Table` пара `Selector` и `Key` совпадает по типу и значению. Ключи таблицы уникальны. При `Missing = UseWidth` копии без совпадений с шириной `Width` попадают также в `Unmatched`. В остальных случаях ошибка прерывает публикацию. `Preview row` показывает кромки и ширину выбранного пути.
+- `SplineWidthPlan` использует индекс `PcgNodeExecutor.IndexUniqueRows` и обрабатывает строки блоками. При сборке со старой DLL тот же вызов разрешается в `SplineTableCompatibility`. Для передачи готовой таблицы через сабграф выберите тип `Collections / Table` из нового ядра.
 - `SplineWidthUtility` читает, записывает, копирует и семплирует канал. `SplineResampleUtility`, `SplineToTerrainNode` и сетевые преобразования сохраняют его при создании новых сплайнов.
 - `SplinesValue.GetContentHash()` включает width channel, поэтому изменение ширины корректно инвалидирует downstream cache.
 - `SplineIntersectionNode.EndpointSnapDistance` предварительно объединяет близкие концы ветвей и отдаёт исправленную сеть через `SnappedSplines`; `Topology` и `Results` вычисляются уже по ней.
@@ -116,6 +129,8 @@ First-class тип для передачи пересечений между н�
 | `GraphToSplineNode` (Mazes) | `Splines` | `sourceSplineIndex` (индекс ребра), `startJunction`, `endJunction` (индексы узлов), `weight` (float) |
 | `SplitSplinesNode` | `Results` | строку исходного сплайна + `sourceSplineIndex`, `pieceIndex`, `startJunction`, `endJunction` |
 | `ClosedSplinesNode` | `Results`, `OpenedSplines` | строку исходного сплайна + `closed` |
+| `CheckRouteEnvelopeNode` | `Clear`, `Blocked` | строку исходного сплайна |
+| `CheckRouteEnvelopeNode` | `Contacts`, `Reachability` | `routeIndex`, `arc`, `obstacleIndex`, `clearance`, `reason`. Облако хранит `boundsExtents`. Таблица добавляет `start`, `end`, `isExit`, `fromOrigin`, `reachable`, `reachableExits`, `deadEnd`, `clear` |
 | `SplineIntersectionNode` | `Results` (точки) | `junctionIndex`, `junctionValency` |
 | `SplinePointsByDistanceNode`, `SplinesSurfaceNode` | `Results` (точки) | строку сплайна-источника + `splineIndex`, `splineT`, `splineDistance`, `splineWidth` |
 | `PointsOffsetSplinesNode` | `Results` (точки) | то же + `splineSide` |

@@ -1,0 +1,6 @@
+{
+	"name": "PCG.GeometryTerrain.Editor",
+	"rootNamespace": "PCG.GeometryTerrain",
+	"references": ["PCG", "PCG.Editors", "PCG.Gizmos.Editor", "PCG.GeometryTerrain", "PCG.Geometry", "PCG.Geometry.Editor", "PCG.Terrain", "PCG.Terrain.Editor", "Unity.Mathematics", "UniTask"],
+	"includePlatforms": ["Editor"]
+}

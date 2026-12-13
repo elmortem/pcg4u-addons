@@ -53,6 +53,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GraphId: 88bb88c54c664aaaa40822320240cea7
+  AutoGenerate: 0
+  SubGraph: {fileID: 0}
+  SubGraphSyncedVersion: 0
   GraphData:
     Nodes:
     - rid: 7906782943574229006
@@ -97,6 +100,10 @@ MonoBehaviour:
       Name: GrassPrefabs
       Default:
         rid: 7906782943574229014
+    LibraryVersions:
+    - Library: com.elmortem.pcg4u
+      Format: 2
+      Version: 1.4.0
   Variables:
   - Id: MeshObject
     Value:
@@ -108,28 +115,25 @@ MonoBehaviour:
   - {fileID: 3583044014302069466}
   - {fileID: 0}
   GeneratedVersions: []
-  EditorMaxZoom: 1.8
-  AutoCompactZoom: 0.6
-  DrawPointsDistance: 50
   references:
     version: 2
     RefIds:
     - rid: 7906782943574229006
       type: {class: ResultNode, ns: PCG, asm: PCG}
       data:
-        Id: 1
-        Position: {x: 498.38574, y: 560.3153}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 1
+        NodePosition: {x: 498.38574, y: 560.3153}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
     - rid: 7906782943574229007
       type: {class: ColliderSurfaceNode, ns: PCG.CreatePoints, asm: PCG}
       data:
-        Id: 2
-        Position: {x: -501, y: 13}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 2
+        NodePosition: {x: -501, y: 13}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 1
           Color: {r: 1, g: 1, b: 1, a: 1}
@@ -140,7 +144,6 @@ MonoBehaviour:
         Direction: {x: 0, y: -1, z: 0}
         Count: 100
         Seed: 1498146830
-        PoissonMinDistance: 1
         CellSize: 1
         Layers:
           serializedVersion: 2
@@ -149,11 +152,11 @@ MonoBehaviour:
     - rid: 7906782943574229008
       type: {class: MeshSurfaceNode, ns: PCG.CreatePoints, asm: PCG}
       data:
-        Id: 3
-        Position: {x: -485.4253, y: 426.41992}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 3
+        NodePosition: {x: -485.4253, y: 426.41992}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 1
           Color: {r: 1, g: 1, b: 1, a: 1}
@@ -166,7 +169,6 @@ MonoBehaviour:
         Scale: 1
         Count: 30
         Seed: 123606
-        PoissonMinDistance: 0.2
         CellSize: 1
         PointMode: 1
         ProjectionMode: 0
@@ -184,27 +186,26 @@ MonoBehaviour:
     - rid: 7906782943574229011
       type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
       data:
-        Id: 4
-        Position: {x: -759, y: 440.90427}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 4
+        NodePosition: {x: -759, y: 440.90427}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         VariableId: MeshObject
     - rid: 7906782943574229013
       type: {class: GameObjectWeightsNode, ns: PCG.Instances, asm: PCG}
       data:
-        Id: 6
-        Position: {x: 192.1569, y: 494.20996}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 6
+        NodePosition: {x: 192.1569, y: 494.20996}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 0
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
         Enabled: 1
-        Points: []
         Seed: -1
         Weights: []
     - rid: 7906782943574229014
@@ -220,26 +221,25 @@ MonoBehaviour:
     - rid: 7906782943574229016
       type: {class: VariableNode, ns: PCG.Variables, asm: PCG}
       data:
-        Id: 7
-        Position: {x: 4.8970947, y: 500.64056}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 7
+        NodePosition: {x: 4.8970947, y: 500.64056}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         VariableId: GameObjectWeights
     - rid: 7906782943574229026
       type: {class: ChangeScaleNode, ns: PCG.TransformPoints, asm: PCG}
       data:
-        Id: 8
-        Position: {x: -135.72838, y: 763.6289}
-        Collapsed: 0
-        Width: 220
-        Title: 
+        NodeId: 8
+        NodePosition: {x: -135.72838, y: 763.6289}
+        NodeCollapsed: 0
+        NodeWidth: 220
+        NodeTitle: 
         GizmosOptions:
           Override: 0
           Color: {r: 1, g: 1, b: 1, a: 1}
           PointSize: 1
         IsPreviewLocal: 0
-        Points: []
         Min: 0.3
         Max: 0.7
         Seed: 2092876704

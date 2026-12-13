@@ -1,0 +1,17 @@
+{
+	"name": "PCG.BRG.PlayMode.Tests",
+	"rootNamespace": "PCG.BRG.Tests",
+	"references": [
+		"BRG.Hierarchy",
+		"Unity.Collections",
+		"UnityEngine.TestRunner",
+		"UnityEditor.TestRunner",
+		"PCG",
+		"PCG.BRG",
+		"BRG",
+		"Unity.Mathematics",
+		"UniTask"
+	],
+	"autoReferenced": false,
+	"defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Octree;
+using PCG.Collections;
 using PCG.Exec;
 using PCG.GraphModel;
 using PCG.Points;
@@ -17,294 +17,163 @@ namespace PCG.Octree
 		public PcgOutput<PcgPointCloud> Results;
 		public PcgOutput<PcgPointCloud> NearPoints;
 
+		private Bounds _previewBounds;
+		private float _previewRadius;
+		private bool _previewScale;
+
 		public override bool IsEmpty => Results.Value == null || NearPoints.Value == null;
-		public int PointsCount => ShowResults ? (Results.Value?.Count ?? 0) : (NearPoints.Value?.Count ?? 0);
+		public int PointsCount => (ShowResults ? Results : NearPoints).TotalPointCount();
 		public bool ShowResults { get; set; } = true;
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)
 		{
-			var pointsList = GetInputValues(nameof(Data.Points), Data.Points);
-			if (pointsList == null || pointsList.Length <= 0)
-				return;
-
-			var otherPointsList = GetInputValues(nameof(Data.OtherPoints), Data.OtherPoints);
-			if (otherPointsList.TotalCount() <= 0 && !Data.RemoveThemselves)
-			{
-				using (var scope = OperationScope.Start(this))
-				{
-					foreach (PcgPointCloud cloud in pointsList)
-					{
-						if (cloud == null)
-							continue;
-
-						var batchPointsCount = 1000000;
-						var batchCount = cloud.Count / batchPointsCount;
-
-						if (Results.Value == null)
-							Results.Rent(cloud.Count);
-
-						Results.Value.Append(cloud);
-
-						for (int i = 0; i < batchCount; i++)
-						{
-							await scope.Step(ct: ct);
-						}
-					}
-					return;
-				}
-			}
-
-			var diameter = GetInputValue(nameof(Data.Radius), Data.Radius) * 2f;
-
-			var finalPointsCount = pointsList.TotalCount();
-			Results.Rent(finalPointsCount);
-			NearPoints.Rent(finalPointsCount / 10 + 10);
-
-			await Process(pointsList, otherPointsList, diameter, ct);
-
-			await UniTaskEditor.SwitchToEditorThread();
-		}
-
-		private async UniTask Process(PcgPointCloud[] pointsList, PcgPointCloud[] otherPointsList, float diameter, CancellationToken ct)
-		{
-			await UniTask.SwitchToThreadPool();
-
-			var totalCount = pointsList.TotalCount();
-			var flatPoints = new List<PointData>(totalCount);
-			var flatClouds = new List<PcgPointCloud>(totalCount);
-			var flatIndices = new List<int>(totalCount);
-			foreach (PcgPointCloud cloud in pointsList)
-			{
-				if (cloud == null || cloud.Count == 0)
-					continue;
-
-				for (int idx = 0; idx < cloud.Count; idx++)
-				{
-					flatPoints.Add(cloud[idx]);
-					flatClouds.Add(cloud);
-					flatIndices.Add(idx);
-				}
-
-				if (ct.IsCancellationRequested)
-					return;
-			}
-
-			List<int> candidateIndices;
-
-			if (Data.RemoveThemselves)
-			{
-				var batchCount = math.min(16, math.max(1, totalCount / 100000));
-				var batchPointsCount = flatPoints.Count / batchCount + 1;
-
-				var resultsList = new List<int>[batchCount];
-				var nearPointsList = new List<int>[batchCount];
-				var tasks = new List<UniTask>(batchCount);
-
-				for (int i = 0; i < batchCount; i++)
-				{
-					var pointStart = i * batchPointsCount;
-					var pointCount = math.min(batchPointsCount, flatPoints.Count - i * batchPointsCount);
-
-					resultsList[i] = new List<int>(pointCount);
-					nearPointsList[i] = new List<int>(pointCount / 10 + 10);
-					tasks.Add(ProcessOnce(flatPoints, pointStart, pointCount, diameter, resultsList[i],
-						nearPointsList[i], ct));
-
-					if (ct.IsCancellationRequested)
-						return;
-				}
-
-				await UniTask.WhenAll(tasks);
-				tasks.Clear();
-
-				if (ct.IsCancellationRequested)
-					return;
-
-				foreach (var nearIndices in nearPointsList)
-				{
-					foreach (var idx in nearIndices)
-						NearPoints.Value.AppendFrom(flatClouds[idx], flatIndices[idx]);
-				}
-
-				candidateIndices = new List<int>(flatPoints.Count);
-				foreach (var indices in resultsList)
-					candidateIndices.AddRange(indices);
-			}
-			else
-			{
-				candidateIndices = new List<int>(flatPoints.Count);
-				for (int i = 0; i < flatPoints.Count; i++)
-					candidateIndices.Add(i);
-			}
-
-			var finalPointsCount = candidateIndices.Count;
-			var otherPointsCount = otherPointsList.TotalCount();
-			var pointsBySide = math.sqrt(finalPointsCount + otherPointsCount);
-			if (pointsBySide <= 0)
-				return;
-
-			var nodeSize = math.max(0.5f, Data.WorldSize / pointsBySide * 2.5f);
-			var octree = new PointOctree<int>(Data.WorldSize, Data.WorldCenter, nodeSize);
-
-			if (otherPointsCount > 0)
-			{
-				foreach (PcgPointCloud otherPoints in otherPointsList)
-				{
-					if (ct.IsCancellationRequested)
-						return;
-
-					if (otherPoints == null || otherPoints.Count <= 0)
-						continue;
-
-					for (int i = 0; i < otherPoints.Count; i++)
-					{
-						var point = otherPoints[i];
-						octree.Add(i, point.Position);
-					}
-				}
-			}
-
 			ct.ThrowIfCancellationRequested();
-
+			string address = Address.ToKey();
+			bool legacy = Data.DistanceMode == PcgOctreeDistanceMode.LegacyDiameter;
+			float radius = GetInputValue(nameof(Data.Radius), Data.Radius) * (legacy ? 2f : 1f);
+			if (!math.isfinite(radius) || radius < 0f)
 			{
-				var batchCount = math.min(16, math.max(1, finalPointsCount / 5000));
-				var batchPointsCount = candidateIndices.Count / batchCount + 1;
+				throw new ArgumentException($"{address}.Radius must be finite and non-negative, including the distance multiplier.");
+			}
 
-				var resultsList = new List<int>[batchCount];
-				var nearPointsList = new List<int>[batchCount];
-				var tasks = new List<UniTask>(batchCount);
+			float3 center = Data.WorldCenter;
+			float size = Data.WorldSize;
+			if (!math.all(math.isfinite(center)) || !math.isfinite(size) || size * 0.5f <= 0f)
+			{
+				throw new ArgumentException($"{address}: WorldCenter must be finite and WorldSize must be finite and positive.");
+			}
 
-				for (int i = 0; i < batchCount; i++)
+			bool scale = Data.UseScale;
+			bool selfPrune = Data.RemoveThemselves;
+			var coincident = Data.Coincident;
+			var points = GetInputElements<PcgPointCloud>(nameof(Data.Points));
+			var others = GetInputElements<PcgPointCloud>(nameof(Data.OtherPoints));
+			var source = WithFallback(points, Data.Points);
+			var neighbors = others.State == PcgInputState.Unconnected && points.State == PcgInputState.Unconnected &&
+				ReferenceEquals(Data.Points, Data.OtherPoints) ? source : WithFallback(others, Data.OtherPoints);
+
+			OctreeNeighborSearch search = null;
+			await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
+			{
+				search = new OctreeNeighborSearch(source, neighbors, radius, scale, coincident, selfPrune, center, size, address, ct);
+			}, ct);
+			await PcgWorkerScheduler.RunIndexedWithProgressAsync(this, search.BlockCount, search.MarkExternal, ct);
+
+			int count = legacy ? 1 : math.max(1, source.Count);
+			var results = new PcgElementLease<PcgPointCloud>[count];
+			var near = new PcgElementLease<PcgPointCloud>[count];
+			try
+			{
+				for (int i = 0; i < count; i++)
 				{
-					if (ct.IsCancellationRequested)
-						return;
-
-					var pointStart = i * batchPointsCount;
-					var pointCount = math.min(batchPointsCount, candidateIndices.Count - i * batchPointsCount);
-
-					resultsList[i] = new List<int>(pointCount);
-					nearPointsList[i] = new List<int>(pointCount / 10 + 10);
-					tasks.Add(FinalProcess(flatPoints, candidateIndices, pointStart, pointCount, octree, diameter, resultsList[i],
-						nearPointsList[i], ct));
+					var origin = source.Count == 0 ? null : source[i];
+					results[i] = RentElement<PcgPointCloud>(nameof(Results), origin);
+					near[i] = RentElement<PcgPointCloud>(nameof(NearPoints), origin);
 				}
 
-				await UniTask.WhenAll(tasks);
-				tasks.Clear();
-
-				foreach (var indices in resultsList)
+				await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 				{
-					foreach (var idx in indices)
-						Results.Value.AppendFrom(flatClouds[idx], flatIndices[idx]);
+					search.PruneAccepted();
+					Split(source, search.Near, results, near, ct);
+				}, ct);
+
+				ct.ThrowIfCancellationRequested();
+				Results.Release();
+				NearPoints.Release();
+				for (int i = 0; i < count; i++)
+				{
+					results[i].Publish();
+					near[i].Publish();
 				}
-
-				foreach (var indices in nearPointsList)
+				_previewBounds = search.Bounds;
+				_previewRadius = radius;
+				_previewScale = scale;
+			}
+			finally
+			{
+				for (int i = 0; i < count; i++)
 				{
-					foreach (var idx in indices)
-						NearPoints.Value.AppendFrom(flatClouds[idx], flatIndices[idx]);
+					results[i]?.Dispose();
+					near[i]?.Dispose();
 				}
 			}
 		}
 
-		private async UniTask FinalProcess(List<PointData> flatPoints, List<int> candidateIndices, int start, int count, PointOctree<int> octree, float diameter, List<int> results, List<int> nearPoints, CancellationToken ct)
+		private static IReadOnlyList<PcgElement> WithFallback(PcgInputElements input, PcgPointCloud fallback)
 		{
-			await UniTask.SwitchToThreadPool();
-
-			for (int j = start; j < start + count; ++j)
+			if (input.State == PcgInputState.Unconnected && fallback != null)
 			{
-				if (ct.IsCancellationRequested)
-					return;
+				return new[] { PcgElement.Create(fallback) };
+			}
+			return input.Elements;
+		}
 
-				var globalIndex = candidateIndices[j];
-				var point = flatPoints[globalIndex];
-
-				if (IsIntersectsLite(point, octree, diameter))
+		private static void Split(IReadOnlyList<PcgElement> source, bool[] flags,
+			PcgElementLease<PcgPointCloud>[] results, PcgElementLease<PcgPointCloud>[] near, CancellationToken ct)
+		{
+			var acceptedRows = new List<int>();
+			var nearRows = new List<int>();
+			int index = 0;
+			for (int i = 0; i < source.Count; i++)
+			{
+				var cloud = (PcgPointCloud)source[i].Data;
+				acceptedRows.Clear();
+				nearRows.Clear();
+				for (int row = 0; row < cloud.Count; row++)
 				{
-					nearPoints.Add(globalIndex);
-
-					if (Data.RemoveThemselves)
+					if ((index & 1023) == 0)
 					{
-						await UniTask.SwitchToMainThread();
-						octree.Add(globalIndex, point.Position);
-						await UniTask.SwitchToThreadPool();
+						ct.ThrowIfCancellationRequested();
 					}
-				}
-				else
-					results.Add(globalIndex);
-			}
-		}
-
-		private async UniTask ProcessOnce(List<PointData> points, int start, int count, float diameter, List<int> results, List<int> nearPoints, CancellationToken ct)
-		{
-			await UniTask.SwitchToThreadPool();
-
-			var pointsBySide = Mathf.Sqrt(points.Count);
-			var nodeSize = math.min(Data.WorldSize, math.max(0.5f, Data.WorldSize / pointsBySide * 2.5f));
-			var octree = new PointOctree<int>(Data.WorldSize, Data.WorldCenter, nodeSize);
-
-			for (int i = start; i < start + count; ++i)
-			{
-				var point = points[i];
-
-				try
-				{
-					if (IsIntersects(i, point, octree, diameter))
-						nearPoints.Add(i);
-					else
-						results.Add(i);
-				}
-				catch (Exception e)
-				{
-					Debug.LogError(e);
+					(flags[index++] ? nearRows : acceptedRows).Add(row);
 				}
 
-				if (ct.IsCancellationRequested)
-					return;
+				int target = results.Length == 1 ? 0 : i;
+				results[target].Value.AppendRows(cloud, acceptedRows);
+				near[target].Value.AppendRows(cloud, nearRows);
 			}
-		}
-
-		private bool IsIntersects(int index, PointData point, PointOctree<int> octree, float diameter)
-		{
-			if (Data.UseScale)
-				diameter *= point.Scale;
-
-			if (octree.IsColliding(point.Position, diameter))
-				return true;
-
-			if (Data.RemoveThemselves)
-			{
-				octree.Add(index, point.Position);
-			}
-
-			return false;
-		}
-
-		private bool IsIntersectsLite(PointData point, PointOctree<int> octree, float diameter)
-		{
-			if (Data.UseScale)
-				diameter *= point.Scale;
-
-			if (octree.IsColliding(point.Position, diameter))
-				return true;
-
-			return false;
 		}
 
 		public override void DrawPreview(Transform transform)
 		{
-			var gizmosOptions = GetGizmosOptions();
-
+			var options = GetGizmosOptions();
+			var selected = ShowResults ? Results : NearPoints;
 			var color = Gizmos.color;
-			Gizmos.color = gizmosOptions.Color;
-			Gizmos.DrawWireCube(Data.WorldCenter, new Vector3(Data.WorldSize, Data.WorldSize, Data.WorldSize));
-			Gizmos.color = color;
+			var matrix = Gizmos.matrix;
+			try
+			{
+				Gizmos.color = options.Color;
+				Gizmos.matrix = transform.localToWorldMatrix;
+				var bounds = _previewBounds.size.x > 0f ? _previewBounds : new Bounds(Data.WorldCenter, Vector3.one * Data.WorldSize);
+				Gizmos.DrawWireCube(bounds.center, bounds.size);
+				if (IsEmpty)
+				{
+					return;
+				}
 
-			if (IsEmpty)
-				return;
+				int remaining = 64;
+				foreach (var element in selected.Collection.Elements)
+				{
+					var cloud = (PcgPointCloud)element.Data;
+					for (int i = 0; i < cloud.Count && remaining > 0; i++, remaining--)
+					{
+						var point = cloud[i];
+						float radius = _previewScale ? _previewRadius * math.abs(point.Scale) : _previewRadius;
+						Gizmos.DrawWireSphere(point.Position, radius);
+					}
+					if (remaining == 0)
+					{
+						break;
+					}
+				}
+			}
+			finally
+			{
+				Gizmos.matrix = matrix;
+				Gizmos.color = color;
+			}
 
-			if (ShowResults)
-				GizmosUtility.DrawPoints(this, Results.Value, gizmosOptions, transform);
-			else
-				GizmosUtility.DrawPoints(this, NearPoints.Value, gizmosOptions, transform);
+			GizmosUtility.DrawPoints(selected.Collection, options, transform);
 		}
 	}
 }

@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using PCG.Exec;
@@ -9,64 +7,84 @@ using PCG.Mazes.Utilities;
 using PCG.Points;
 using PCG.Utilities;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace PCG.Mazes
 {
-	public class MazeMstGraphNodeExecutor : PcgAsyncPreviewNodeExecutor<MazeMstGraphNode>
+	public class MazeMstGraphNodeExecutor : PcgAsyncPreviewNodeExecutor<MazeMstGraphNode>, INodeInfo, IPointsCount
 	{
 		public PcgOutput<Graph> Result;
 		public PcgOutput<PcgPointCloud> EndPoints;
 
+		private Graph _skipped;
+		public override bool CanCache => false;
 		public override bool IsEmpty => Result.Value == null || EndPoints.Value == null;
-
-		public override void OnBind()
-		{
-			base.OnBind();
-
-			if (Data.Seed <= 0)
-				Data.Seed = UnityEngine.Random.Range(1, int.MaxValue);
-		}
+		public bool HasNodeInfo => !IsEmpty;
+		public string NodeInfo { get; private set; }
+		public int PointsCount => EndPoints.TotalPointCount();
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)
 		{
-			Result.Value = new();
-			EndPoints.Value = new();
-
-			var inputGraph = GetInputValue(nameof(Data.Graph), Data.Graph);
-			if (inputGraph == null || inputGraph.Edges.Count <= 0)
-				return;
-
-			var seed = GetInputValue(nameof(Data.Seed), Data.Seed);
-
-			var random = PcgRandom.Create(seed);
-
-			using (var scope = OperationScope.Start(this))
+			var input = GetInputValue(nameof(Data.Graph), Data.Graph) ?? new Graph();
+			int seed = GetInputValue(nameof(Data.Seed), Data.Seed);
+			string address = Address.ToKey();
+			var mode = Data.Disconnected;
+			MazeForest forest = null;
+			using var ends = EndPoints.RentLease(0);
+			await PcgWorkerScheduler.RunWithProgressAsync(this, () =>
 			{
-				foreach (var edge in inputGraph.Edges)
-				{
-					edge.Weight = random.NextFloat();
-				}
+				forest = new MazeForest(input, seed, mode, address, ct);
+			}, ct);
+			await PcgWorkerScheduler.RunIndexedWithProgressAsync(this, forest.TreeCount, forest.Build, ct);
+			await PcgWorkerScheduler.RunWithProgressAsync(this, () => forest.Merge(ends.Value), ct);
+			ct.ThrowIfCancellationRequested();
 
-				await MazeGenerator.GenerateMaze(scope, inputGraph, Result.Value, ct);
-
-				EndPoints.Value.AddRange(Result.Value.Nodes.Where(node => node.Edges.Count == 1).Select(p =>
-					new PointData
-					{
-						Position = new Vector3(p.Point.x, 0f, p.Point.y), Normal = Vector3.up, Scale = 1f
-					}));
+			NodeInfo = $"{forest.TreeCount} trees, {ends.Value.Count} dead ends";
+			if (forest.Omitted > 0)
+			{
+				NodeInfo += $"\nWarning: {forest.Omitted} disconnected components omitted";
 			}
+			_skipped = forest.Skipped;
+			Result.Value = forest.Result;
+			ends.Publish();
 		}
 
 		public override void DrawPreview(Transform transform)
 		{
 			if (IsEmpty)
+			{
 				return;
+			}
 
-			var gizmosOptions = GetGizmosOptions();
+			var options = GetGizmosOptions();
+			var matrix = Gizmos.matrix;
+			var color = Gizmos.color;
+			try
+			{
+				Gizmos.matrix = transform.localToWorldMatrix;
+				Gizmos.color = new Color(1f, 0.45f, 0.1f, 0.7f);
+				GraphGizmoUtility.DrawGraph(_skipped);
+				DrawSingles(_skipped);
+				Gizmos.color = Color.cyan;
+				GraphGizmoUtility.DrawGraph(Result.Value);
+				DrawSingles(Result.Value);
+			}
+			finally
+			{
+				Gizmos.color = color;
+				Gizmos.matrix = matrix;
+			}
+			GizmosUtility.DrawPoints(this, EndPoints.Value, options, transform);
+		}
 
-			GraphGizmoUtility.DrawGraph(Result.Value, gizmosOptions, transform);
-			GizmosUtility.DrawPoints(this, EndPoints.Value, gizmosOptions, transform);
+		private static void DrawSingles(Graph graph)
+		{
+			foreach (var vertex in graph.Nodes)
+			{
+				if (vertex.Edges.Count == 0)
+				{
+					Gizmos.DrawWireSphere(new Vector3(vertex.Point.x, 0, vertex.Point.y), 0.1f);
+				}
+			}
 		}
 	}
 }

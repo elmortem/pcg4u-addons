@@ -1,25 +1,22 @@
-# MazeMstGraphNode
+# Maze MST Graph
 
-Generates a maze by computing a minimum spanning tree (MST) from an input graph using randomized edge weights.
-Also outputs dead-end points (nodes with single edge).
+Connect a graph to **Graph**. Each component starts at its first input vertex. The node assigns random costs in input edge order and uses Prim's algorithm. Equal costs use queue insertion order. The input graph and its costs stay unchanged.
 
-## Inputs
+Use the same **Seed** to repeat the result. Zero uses `0x9E3779B9`. A negative seed uses its unsigned 32-bit bit pattern. **New Seed** chooses a positive value. Use Undo to restore the previous value. If a connection supplies the seed, change it at the source.
 
-### Graph
+## Disconnected
 
-Input graph to convert into maze.
-
-### Seed
-
-Seed for deterministic randomization of edge weights. Use 0 (or any value ≤ 0) for non-deterministic behavior.
+- **Error** rejects a disconnected graph. This is the default for new nodes.
+- **First With Warning** keeps the component of input vertex zero. The node shows a warning and draws omitted components in orange. Graphs saved before format 2 use this setting.
+- **Forest** keeps each component. The output lists components in order of their first vertex.
 
 ## Outputs
 
-### EndPoints
+**Result** contains the new trees in cyan. A forest with six vertices and three components has three edges. An isolated vertex stays in the result unless its component is omitted. An empty graph gives an empty result.
 
-Dead-end points in the maze (nodes with only one connection).
+**End Points** contains one point per vertex with exactly one incident edge. Use these points for rooms or rewards. An isolated vertex has no incident edge.
 
-### Result
+## Example
 
-Output maze graph (minimum spanning tree).
+Connect the same **Grid Graph** to two **Maze MST Graph** nodes. Set their seeds to 17 and 29. Connect each result to a separate **Graph To Spline**. A change to one seed affects only that branch.
 
