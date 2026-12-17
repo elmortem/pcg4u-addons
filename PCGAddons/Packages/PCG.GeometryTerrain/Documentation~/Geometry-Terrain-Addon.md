@@ -1,6 +1,6 @@
 # PCG Geometry Terrain
 
-Install `com.elmortem.pcg.geometryterrain` 0.1.1 with PCG Geometry 0.2.0 and PCG Terrain 0.2.1. This package adds **Geometry Heights Layer** to Terrain. Install the package only in projects that use both add-ons.
+Install `com.elmortem.pcg.geometryterrain` 0.1.2 with PCG Geometry 0.2.1 and PCG Terrain 0.2.1. This package adds **Geometry Heights Layer** to Terrain. Install the package only in projects that use both add-ons.
 
 ## Sample one surface on adjacent tiles
 

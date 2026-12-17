@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace PCG.Mazes
 {
+	[System.Serializable]
 	[PcgNodeInfo("Builds a rectangular grid graph.",
 		DisplayName = "Grid Graph",
 		Category = "Mazes",

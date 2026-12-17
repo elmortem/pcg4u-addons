@@ -2,7 +2,7 @@
   "displayName": "PCG Mazes",
   "name": "com.elmortem.pcg.mazes",
   "author": "Makar Osokin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "pcgMinimumCore": "2.0.0",
   "unity": "2022.3",
   "description": "Mazes addon for PCG.",
@@ -26,6 +26,6 @@
     "com.unity.mathematics": "1.2.6",
     "com.unity.splines": "2.8.2",
     "com.elmortem.delone": "0.0.1",
-    "com.elmortem.pcg.splines": "0.2.0"
+    "com.elmortem.pcg.splines": "0.2.1"
   }
 }

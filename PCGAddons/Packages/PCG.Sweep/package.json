@@ -2,7 +2,7 @@
   "displayName": "PCG Sweep",
   "name": "com.elmortem.pcg.sweep",
   "author": "Makar Osokin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "pcgMinimumCore": "2.0.0",
   "unity": "2022.3",
   "description": "Sweep a 2D profile along splines to build meshes for PCG.",
@@ -26,7 +26,7 @@
   "dependencies": {
     "com.unity.mathematics": "1.2.6",
     "com.unity.splines": "2.8.2",
-    "com.elmortem.pcg.splines": "0.2.0",
-    "com.elmortem.pcg.polygons": "0.2.0"
+    "com.elmortem.pcg.splines": "0.2.1",
+    "com.elmortem.pcg.polygons": "0.2.1"
   }
 }
