@@ -1,6 +1,6 @@
 # PCG Terrain
 
-Install PCG Splines 0.2.1 with PCG Terrain 0.2.1.
+Install PCG Splines 0.2.1 with PCG Terrain 0.3.0.
 
 Use these nodes to preview a changed surface in a graph. The source terrain stays unchanged. The temporary Surface contains height, terrain paint and holes. Keep the graph as the source of the procedural result. The editor releases Surface when it releases the output.
 
@@ -46,6 +46,49 @@ Leave **Candidates** open for a seeded scatter or supply points to project. One 
 Flatten Around Points uses the world Y of each point. Radius is in meters. Point scale multiplies the radius. Connect multiple point clouds to include all their points. Leave Points disconnected to use Center. An empty connected point cloud has no effect.
 
 Splat Around Points paints the same circular area. Use Holes Around Points to cut or fill openings. Use Cut for a tunnel entrance. Use Fill at a later stage to restore a section of the terrain surface.
+
+## Start a new world
+
+**Terrain Canvas** creates a flat temporary terrain. Set **Offset**, **Size** and **Level** in metres. Add saved Terrain Layers to **Layers** in their final order. Connect **Tile** to **Previous Tile** on the first layers and their stack. The project then needs no empty TerrainData asset.
+
+Connect **Tile** from an earlier stage to **Previous Tile** to copy the surface to a new resolution. Shape mountains and rivers on a coarse canvas. Copy the result to a fine canvas before roads and small stamps.
+
+## Shape land with noise
+
+**Heights By Noise** reads any noise node. Connect Perlin, Simplex, Worley, Ridged or FBM noise to **Noise**. Set **Scale** to 1 on the noise node. **Wavelength** then gives the size of one noise cell in metres.
+
+1. Set **Amplitude** to the height difference in metres. Set **Middle** to 0.5 to raise and cut, or to 0 to raise only.
+2. Set **Warp Distance** to bend straight ridges. **Warp Length** gives the size of the bends.
+3. Set **Terrace Height** to cut the surface into steps. **Terrace Sharpness** 1 makes vertical walls. Leave **Noise** disconnected to cut steps into the existing surface.
+4. Limit the layer with **Heights** in world metres and **Degrees** of slope. Connect **Points** to work only in circles.
+
+The node samples noise at world coordinates. Adjacent tiles get equal heights on their common edge.
+
+## Stamp craters and mounds
+
+**Stamp Around Points** applies the **Profile** curve from the center of each point outwards. Position 0 is the center. Position 1 is **Radius**. The last key ends the stamp. **Height** gives the metres for curve value 1.
+
+Point scale multiplies the radius. It also multiplies the height when **Scale Height** is on. **Irregularity** changes the radius around the stamp. **Lobes** sets the number of bends. In Add mode overlapping stamps add up. In the other modes the point height is the reference level.
+
+## Paint by height
+
+**Splat By Height** paints inside the **Heights** and **Degrees** intervals. Connect noise and set **Height Shift** to move the edge of snow or grass up and down. Set **Coverage** below 1 to paint patches.
+
+## Route roads over the terrain
+
+1. Draw rough lines in a Spline node. Two knots are enough. Add knots where the road must pass. Set the height of the first and last knots.
+2. Connect the lines to **Lines** on **Terrain Route**. For a road network connect a Data Table to **Links** instead. Each row needs Float3 columns `start` and `end`. Turn on **Snap Ends** to take the end heights from the terrain. Connect the stack **Tile** to **Previous Tile**.
+3. Set **Max Grade** to the rise divided by the run that the vehicle can climb. The route becomes longer on steep slopes. Raise **Turn Cost** for fewer hairpin bends.
+4. Connect rivers to **Channels** and sites to **Obstacles**. A line can start or end inside an obstacle.
+5. Connect **Routes** to Flatten Along Spline and Splat By Spline. The output keeps the attributes and the width of each line.
+
+Routes run in input order. A later route follows an earlier one when **Reuse Cost** is below 1. The shared part copies the line and the heights of the earlier route, so two roads on one slope do not cut each other. Put main roads first. **Valid** is false if a line is blocked or if a route exceeds Max Grade. The `grade` and `length` attributes show the values for each route. Connect **Table** to **Tables** on Bake Assets to save these rows for the game.
+
+## Bake one terrain as tiles
+
+Build a large area on one terrain. Rivers, runoff and roads then have no tile borders. Connect the last **Tile** to **Previous Tile** on **Terrain Split**. Set **Columns** and **Rows**. Connect **Tiles** to **Terrain Sources** on Bake Assets.
+
+Each tile needs a side of 32, 64, 128 or another power of two cells. Set **Height Resolution** to resample the heights, for example from 257 to 513 samples. Adjacent tiles share their edge samples. The tiles are temporary. Bake Assets saves copies.
 
 ## Control height and paint
 

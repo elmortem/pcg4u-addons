@@ -14,22 +14,16 @@ namespace PCG.Terrain
 		public override bool IsEmpty => Points.Value == null;
 		public int PointsCount => IsEmpty ? 0 : Points.Value.Count;
 		private TerrainData Source => GetInputValue(nameof(Data.Surface), Data.Surface);
+		private TerrainData Authored => GetInputPort(nameof(Data.Surface)).IsConnected ? null : Data.Surface;
 
 		public override int GetVersionSalt()
 		{
-			if (GetInputPort(nameof(Data.Surface)).Connection?.Owner is TerrainStackSourceNodeExecutor)
-			{
-				return 0;
-			}
-			return TerrainInput.Version(Source, null);
+			return TerrainInput.Version(Authored, null);
 		}
 
 		public override void CollectExternalObjects(List<Object> result)
 		{
-			if (GetInputPort(nameof(Data.Surface)).Connection?.Owner is not TerrainStackSourceNodeExecutor)
-			{
-				TerrainInput.Collect(Source, null, result);
-			}
+			TerrainInput.Collect(Authored, null, result);
 		}
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)

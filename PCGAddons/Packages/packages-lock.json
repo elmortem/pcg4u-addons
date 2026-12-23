@@ -67,7 +67,7 @@
       "source": "embedded",
       "dependencies": {
         "com.elmortem.pcg.geometry": "0.2.1",
-        "com.elmortem.pcg.terrain": "0.2.1",
+        "com.elmortem.pcg.terrain": "0.3.0",
         "com.unity.mathematics": "1.2.6",
         "com.unity.modules.terrain": "1.0.0"
       }

@@ -34,22 +34,29 @@ namespace PCG.Terrain
 		protected virtual float Opacity => 1;
 		protected virtual float[] Profile => Array.Empty<float>();
 		protected virtual bool BySlope => false;
+		protected virtual bool Whole => BySlope;
 		protected virtual Vector2 Degrees => default;
 		protected virtual float Feather => 0;
 		protected abstract UniTask<List<TerrainBrush>> Brushes(CancellationToken ct);
 
+		protected virtual TerrainField Field(TerrainData source, Vector3 origin, IReadOnlyList<TerrainBrush> brushes)
+		{
+			return null;
+		}
+
 		private PcgTerrainTile Previous => GetInputValue(nameof(Data.PreviousTile), Data.PreviousTile);
 		private TerrainData Source => Previous?.Surface ?? GetInputValue(nameof(Data.Terrain), Data.Terrain);
+		private TerrainData Authored => TerrainInput.Authored(GetInputPort(nameof(Data.PreviousTile)), GetInputPort(nameof(Data.Terrain)), Data.Terrain);
 
 		public override int GetVersionSalt()
 		{
-			int salt = TerrainInput.Version(Source, Paint);
+			int salt = TerrainInput.Version(Authored, Paint);
 			return Data is TerrainBankNode ? unchecked(397 * salt ^ 2) : salt;
 		}
 
 		public override void CollectExternalObjects(List<Object> result)
 		{
-			TerrainInput.Collect(Source, Paint, result);
+			TerrainInput.Collect(Authored, Paint, result);
 		}
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)
@@ -100,10 +107,12 @@ namespace PCG.Terrain
 			var holeMode = HoleMode;
 			var splatMode = SplatMode;
 			bool slope = BySlope;
+			bool whole = Whole;
 			var degrees = Degrees;
 			float feather = Feather;
 			int salt = TerrainInput.Version(source, paint);
 			var brushes = await Brushes(ct);
+			var field = Field(source, origin, brushes);
 			var heights = slope ? source.GetHeights(0, 0, source.heightmapResolution, source.heightmapResolution) : null;
 			var work = new PcgTerrainWork(ct, () => PcgComputeSystem.ReportProgress(this));
 			TerrainGrading grading = null;
@@ -140,10 +149,14 @@ namespace PCG.Terrain
 				}
 			}
 			var raster = await PcgWorkerScheduler.RunWithProgressAsync(this,
-				() => new TerrainRaster(grid, resolution, brushes, falloff, offset, heightMode, profile, slope, work, grading), ct);
+				() => new TerrainRaster(grid, resolution, brushes, falloff, offset, heightMode, profile, whole, work, grading), ct);
 			await PcgWorkerScheduler.RunIndexedWithProgressAsync(this, raster.BandCount, band =>
 			{
-				if (slope)
+				if (field != null)
+				{
+					field.Band(raster, band, work);
+				}
+				else if (slope)
 				{
 					raster.SlopeBand(band, heights, size, degrees, feather, work);
 				}
@@ -201,46 +214,9 @@ namespace PCG.Terrain
 
 		private async UniTask<List<TerrainBrush>> RiverBrushes(float width, Vector3 size, int cells, CancellationToken ct)
 		{
-			var brushes = new List<TerrainBrush>();
 			using var scope = OperationScope.Start(this);
-			foreach (var set in GetInputValues<PcgSplineSet>(nameof(TerrainBankNode.Channels)))
-			{
-				if (set == null)
-				{
-					continue;
-				}
-				foreach (var spline in set.Splines)
-				{
-					if (spline.Count < 2)
-					{
-						continue;
-					}
-					float length = spline.GetLength();
-					if (!float.IsFinite(length) || length <= 0 || !float.IsFinite(width) || width <= 0)
-					{
-						throw new ArgumentException("Connect channels with positive length and width.");
-					}
-					float arc = 0;
-					float radius = SplineWidthUtility.Evaluate(spline, 0, width) * 0.5f;
-					int count = spline.Closed ? spline.Count : spline.Count - 1;
-					for (int i = 0; i < count; i++)
-					{
-						int next = (i + 1) % spline.Count;
-						arc += spline.GetCurveLength(i);
-						float end = SplineWidthUtility.Evaluate(spline, next == 0 ? 0 : Mathf.Clamp01(arc / length), width) * 0.5f;
-						Vector3 a = spline[i].Position;
-						Vector3 b = spline[next].Position;
-						float minimum = RiverReach.MinimumRadius(b - a, size.x / cells, size.z / cells);
-						brushes.Add(new TerrainBrush(a, b, Math.Max(minimum, radius), Math.Max(minimum, end)));
-						radius = end;
-						if (scope.ShouldYield(ct: ct))
-						{
-							await scope.YieldAsync(ct);
-						}
-					}
-				}
-			}
-			return brushes;
+			return await TerrainChannels.ReadAsync(GetInputValues<PcgSplineSet>(nameof(TerrainBankNode.Channels)),
+				width, size.x / cells, size.z / cells, scope, ct);
 		}
 
 		protected async UniTask<List<TerrainBrush>> Corridors(float width, bool channel, int segments, CancellationToken ct, float smoothing = 0)

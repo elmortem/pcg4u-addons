@@ -24,7 +24,7 @@ namespace PCG.Terrain
 		private readonly bool _add;
 
 		public TerrainRaster(PcgTerrainGrid grid, int resolution, IReadOnlyList<TerrainBrush> brushes,
-			float falloff, float offset, PcgTerrainHeightMode mode, float[] profile, bool slope, PcgTerrainWork work, TerrainGrading grading = null)
+			float falloff, float offset, PcgTerrainHeightMode mode, float[] profile, bool whole, PcgTerrainWork work, TerrainGrading grading = null)
 		{
 			if (!float.IsFinite(falloff) || falloff < 0 || !float.IsFinite(offset))
 			{
@@ -54,7 +54,7 @@ namespace PCG.Terrain
 				min = Vector2Int.Min(min, bounds.min);
 				max = Vector2Int.Max(max, bounds.max);
 			}
-			if (slope)
+			if (whole)
 			{
 				Window = new RectInt(0, 0, resolution, resolution);
 			}

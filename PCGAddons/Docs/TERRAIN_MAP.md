@@ -1,10 +1,10 @@
 # PCG.Terrain — слои высот, покраски и дыр
 
-Пакет `Packages/PCG.Terrain` 0.2.1 использует PCG4U и PCG.Splines 0.2.1. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
+Пакет `Packages/PCG.Terrain` 0.3.0 использует PCG4U и PCG.Splines 0.2.1. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
 
 ## Перенос высот из Geometry
 
-Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.1 зависит от Geometry 0.2.0 и Terrain 0.2.1. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
+Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.3 зависит от Geometry 0.2.1 и Terrain 0.3.0. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
 
 `SurfaceSnapshot` в Geometry снимает вершины и индексы. `RegularHeightGrid` проверяет решётку и диагонали. Для треугольников используется `SurfaceHeightIndex.TryRange`. `GeometryHeightRaster` считает строки на мировой сетке `PcgTerrainGrid`, сохраняет абсолютный Y в метрах и маску покрытия. `GeometryHeightsLayerTests` сравнивает высоты и края четырёх тайлов, проверяет навес, поворот хоста, ограничение высоты, пустой слой и отмену.
 
@@ -17,6 +17,12 @@
 | Splat Around Points | Вес сохранённого Terrain Layer вокруг точек. |
 | Splat By Spline | Вес Terrain Layer в коридоре сплайна. |
 | Splat By Slope | Вес Terrain Layer по уклону указанной входной поверхности. |
+| Heights By Noise | Высоты из любого шума ядра: холмы, гребни, изгиб координат, террасы. Ограничение по высоте, уклону и кругам вокруг точек. |
+| Splat By Height | Вес Terrain Layer по высоте и уклону. Шум сдвигает границу или оставляет пятна. |
+| Stamp Around Points | Радиальный профиль вокруг точек с неровным контуром: кратеры, валы, ямы. |
+| Terrain Route | Трассы по рельефу вдоль грубых линий: предел уклона, цена поворота, препятствия, броды. Общий участок повторяет линию и высоты уже проложенной трассы. |
+| Terrain Canvas | Создаёт ровный временный террейн без ассета или пересчитывает готовый этап в другое разрешение. |
+| Terrain Split | Разрезает один террейн на сетку тайлов для Bake Assets. |
 | Holes Around Points | Вырез или заполнение отверстий по точкам. |
 | Terrain Stack Source | Принимает несколько Layer. Выдаёт временный TerrainData в Surface, мировое начало в Offset и готовый тайл в Tile. |
 | Watershed Erosion | WatershedPath соединяет притоки с основным руслом. Channels передаёт пути, ширину и уровень воды узлам Flatten и Splat. Высоты русел, стариц и промоин. Выходы Gravel Layer, Stone Layer и Silt Layer дают веса трёх сохранённых материалов. |
@@ -36,6 +42,16 @@
 В Terrain 0.1.2 формат графа меняется с 1 на 2. TerrainUpgraderV2 сохраняет старые ссылки и связи. Граф с ручной записью остаётся ручным. При повторном расчёте Watershed форма берега и размещение по биомам могут измениться. Если требуется сохранить прежнюю форму, сохраните копию результата до генерации.
 
 По умолчанию запись выполняет кнопка Apply Tiles. Для записи при Generate подключите Apply On Generate напрямую ко входу Instances у Result. Просмотр графа ничего не записывает. Clear сохраняет результат на Terrain. Записи возвращаются через Undo.
+
+## Поля, маршруты и нарезка
+
+`TerrainLayerExecutor.Field` подключает произвольный расчёт полосы вместо кистей. `TerrainNoiseField` проверяет высоту и уклон по `TerrainHeights` и передаёт отсчёт в `HeightsByNoiseField` или `SplatByHeightField`. Шум берётся в мировых координатах, поэтому края соседних тайлов совпадают. `TerrainStampField` считает радиальный профиль по окнам кистей.
+
+`TerrainRouter` ищет путь на сетке с шагом Step. Из ячейки ведут 16 направлений. Цена учитывает уклон относительно Max Grade, поворот, русла и уже проложенные трассы. Затем путь сглаживается, а `Limit` ограничивает продольный уклон и сохраняет высоты концов. Трассы считаются по порядку входа: следующая видит высоты и скидку предыдущей.
+
+`TerrainTileCut` вырезает высоты тайла и при смене разрешения использует кубическую интерполяцию по исходной сетке. `TerrainSplitNodeExecutor` владеет временными TerrainData через `TerrainProxyLifetime` и выдаёт `PcgTerrainSource` с атрибутами `tile`, `tileX`, `tileZ`.
+
+Тесты: `TerrainFieldTests`, `TerrainRouterTests`, `TerrainNodesTests`.
 
 ## Последовательные этапы для одного тайла
 

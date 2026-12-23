@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PCG.Exec;
 using PCG.Utilities;
 using UnityEditor;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace PCG.Terrain
 {
 	internal static class TerrainProxyLifetime
 	{
-		private static readonly Dictionary<TerrainData, WeakReference<TerrainStackSourceNodeExecutor>> Entries = new();
+		private static readonly Dictionary<TerrainData, WeakReference<PcgNodeExecutor>> Entries = new();
 
 		static TerrainProxyLifetime()
 		{
@@ -18,10 +19,10 @@ namespace PCG.Terrain
 			EditorApplication.projectChanged += Sweep;
 		}
 
-		public static void Track(TerrainStackSourceNodeExecutor owner, TerrainData terrain)
+		public static void Track(PcgNodeExecutor owner, TerrainData terrain)
 		{
 			Sweep();
-			Entries.Add(terrain, new WeakReference<TerrainStackSourceNodeExecutor>(owner));
+			Entries.Add(terrain, new WeakReference<PcgNodeExecutor>(owner));
 		}
 
 		public static void Release(TerrainData terrain)

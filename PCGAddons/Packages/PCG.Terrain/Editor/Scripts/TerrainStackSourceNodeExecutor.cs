@@ -22,6 +22,7 @@ namespace PCG.Terrain
 		private int _previewCount;
 		private PcgTerrainTile Previous => GetInputValue(nameof(Data.PreviousTile), Data.PreviousTile);
 		private TerrainData Source => Previous?.Surface ?? GetInputValue(nameof(Data.Terrain), Data.Terrain);
+		private TerrainData Authored => TerrainInput.Authored(GetInputPort(nameof(Data.PreviousTile)), GetInputPort(nameof(Data.Terrain)), Data.Terrain);
 		public override bool IsEmpty => Surface.Value == null;
 		public override bool CanCache => false;
 		public bool HasNodeInfo => !string.IsNullOrEmpty(NodeInfo);
@@ -40,12 +41,12 @@ namespace PCG.Terrain
 
 		public override int GetVersionSalt()
 		{
-			return TerrainInput.Version(Source, null);
+			return TerrainInput.Version(Authored, null);
 		}
 
 		public override void CollectExternalObjects(List<Object> result)
 		{
-			TerrainInput.Collect(Source, null, result);
+			TerrainInput.Collect(Authored, null, result);
 		}
 
 		protected override async UniTask DoComputeAsync(CancellationToken ct)

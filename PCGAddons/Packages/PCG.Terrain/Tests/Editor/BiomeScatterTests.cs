@@ -296,6 +296,27 @@ namespace PCG.Terrain.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator ComputingTheConnectedSurfaceKeepsTheVersion()
+		{
+			return UniTask.ToCoroutine(async () =>
+			{
+				var canvas = (TerrainCanvasNode)_graph.AddNode(typeof(TerrainCanvasNode), Vector2.zero);
+				canvas.Terrain = _terrain;
+				canvas.HeightResolution = 65;
+				canvas.PaintResolution = 64;
+				_node.Surface = null;
+				var source = _graph.GetExecutor(canvas);
+				Assert.IsTrue(_graph.Connect(source.GetOutputPort("Surface"), _executor.GetInputPort("Surface")));
+				_graph.RecomputeAllVersions(true);
+				int version = _executor.EffectiveVersion;
+				await source.ComputeAsync(CancellationToken.None);
+				await _executor.ComputeAsync(CancellationToken.None);
+				_graph.RecomputeAllVersions(true);
+				Assert.AreEqual(version, _executor.EffectiveVersion);
+			});
+		}
+
+		[UnityTest]
 		public IEnumerator BenchmarksValleyScaleWithTwelveRules()
 		{
 			return UniTask.ToCoroutine(async () =>

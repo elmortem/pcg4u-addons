@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using PCG.Exec;
 using PCG.Terrains;
 using UnityEditor;
 using UnityEngine;
@@ -7,18 +8,27 @@ namespace PCG.Terrain
 {
 	public static class TerrainInput
 	{
+		public static TerrainData Authored(PcgPort previous, PcgPort terrain, TerrainData value)
+		{
+			if (previous.IsConnected || terrain.IsConnected)
+			{
+				return null;
+			}
+			return value;
+		}
+
 		public static int Version(TerrainData terrain, TerrainLayer paint)
 		{
-			if (terrain == null)
+			int hash = 0;
+			if (terrain != null)
 			{
-				return 0;
-			}
-			int hash = Key(terrain, PcgTerrainContentVersion.Get(terrain));
-			foreach (var layer in terrain.terrainLayers)
-			{
-				if (layer != null)
+				hash = Key(terrain, PcgTerrainContentVersion.Get(terrain));
+				foreach (var layer in terrain.terrainLayers)
 				{
-					hash = unchecked(hash * 397 ^ Key(layer, PcgTerrainContentVersion.Get(layer)));
+					if (layer != null)
+					{
+						hash = unchecked(hash * 397 ^ Key(layer, PcgTerrainContentVersion.Get(layer)));
+					}
 				}
 			}
 			if (paint != null)
