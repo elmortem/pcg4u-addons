@@ -5,7 +5,7 @@ PCG4U Addons
 
 Use **Tools → PCG → First Scene** for the [woodland lesson](PCGAddons/Assets/Plugins/PCG4U/Documentation/FirstScene.md). It comes with PCG4U 2.1.0 and works without add-ons.
 
-For an Asset Store project, follow [Install or update add-ons](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md). Import the matching Extras archive, then use **Tools → PCG → Extras...**. The **PCGAddons** project already contains embedded packages. Keep those packages in place when you work on the examples.
+For an Asset Store project, follow [Install or update add-ons](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md). Use **Tools → PCG → Extras...** to install add-ons from Git. The **PCGAddons** project already contains embedded packages. Keep those packages in place when you work on the examples.
 
 To study the HDRP examples, open the **PCGAddons** project with Unity 2022.3.62f2. Select a scene under **Tools → PCG → Examples** and press **Generate**. The sample scenes and the model graphs live in this repository, separately from the package code.
 
@@ -15,7 +15,7 @@ To study the HDRP examples, open the **PCGAddons** project with Unity 2022.3.62f
 - [Wetland plants](PCGAddons/Docs/notes/river-valley/Wetland.md) show how to adjust three plants and use one material per mesh.
 - [Meridian](PCGAddons/Docs/notes/meridian/README.md) lets you edit the city boundary, building models and traffic. [Street Network](PCGAddons/Docs/notes/meridian/Street-Network.md) explains how to draw streets and subdivide lots.
 
-The sample project contains PCG4U 2.1.0, Terrain 0.3.1, Geometry Terrain 0.1.4, BRG and Octree 0.2.0, and a local MCP 0.1.0 archive. The other add-ons use 0.2.2. Keep the archive in `Packages/PCG4UArchives~` when you copy the project. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers local packages and dependencies.
+The sample project contains PCG4U 2.1.0, Terrain 0.3.1, Geometry Terrain 0.1.4, BRG and Octree 0.2.0, and MCP 0.1.0. The other add-ons use 0.2.2. The project reads MCP from a local path. Keep the `pcg4u-mcp` repository in the same parent folder as `pcg4u-addons`. The [installation guide](PCGAddons/Assets/Plugins/PCG4U/Documentation/Addons.md) covers dependencies.
 
 ## Splines
 

@@ -96,9 +96,9 @@
       }
     },
     "com.elmortem.pcg.mcp": {
-      "version": "file:PCG4UArchives~/com.elmortem.pcg.mcp-0.1.0.tgz",
+      "version": "file:../../../pcg4u-mcp/PCG4UMCPUnity/Packages/PCG.Mcp",
       "depth": 0,
-      "source": "local-tarball",
+      "source": "local",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       }

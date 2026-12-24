@@ -5,7 +5,7 @@
     "com.elmortem.brg": "https://github.com/elmortem/brg.git?path=Packages/BRG",
     "com.elmortem.delone": "https://github.com/elmortem/triangulation-delone.git?path=Packages/triangulation-delone",
     "com.elmortem.octree": "https://github.com/elmortem/octree.git?path=Packages/Octree",
-    "com.elmortem.pcg.mcp": "file:PCG4UArchives~/com.elmortem.pcg.mcp-0.1.0.tgz",
+    "com.elmortem.pcg.mcp": "file:../../../pcg4u-mcp/PCG4UMCPUnity/Packages/PCG.Mcp",
     "com.unity.2d.spriteshape": "9.1.0",
     "com.unity.collab-proxy": "2.7.1",
     "com.unity.collections": "2.6.7",
