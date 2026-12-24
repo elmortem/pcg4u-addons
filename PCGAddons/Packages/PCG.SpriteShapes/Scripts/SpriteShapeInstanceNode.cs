@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine.U2D;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.SpriteShapes
 {
+	[Serializable]
 	[PcgNodeInfo("Builds SpriteShape instance data from splines.",
 		DisplayName = "Sprite Shape Instance",
 		Category = "Instances",

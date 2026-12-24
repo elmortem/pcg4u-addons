@@ -22,9 +22,12 @@ namespace PCG.Polygons.City
 		{
 			var openPaths = new List<float2[]>();
 			var closedPaths = new List<float2[]>();
+			var openDeltas = new List<float[]>();
+			var closedDeltas = new List<float[]>();
 			var inputs = GetInputValues(nameof(Data.Splines), Data.Splines);
 			float maxSegmentLength = math.max(0.1f, GetInputValue(nameof(Data.MaxSegmentLength), Data.MaxSegmentLength));
 			float width = math.max(0.01f, GetInputValue(nameof(Data.Width), Data.Width));
+			bool useWidthChannel = GetInputValue(nameof(Data.UseWidthChannel), Data.UseWidthChannel);
 			float planeY = 0f;
 			bool hasPlane = false;
 
@@ -43,11 +46,14 @@ namespace PCG.Polygons.City
 						int segmentCount = math.max(1, Mathf.CeilToInt(length / maxSegmentLength));
 						int count = spline.Closed ? segmentCount : segmentCount + 1;
 						var path = new float2[count];
+						var deltas = new float[count];
 						for (int i = 0; i < count; i++)
 						{
 							float t = spline.Closed ? i / (float)segmentCount : i / (float)(count - 1);
 							spline.Evaluate(t, out float3 position, out _, out _);
 							path[i] = new float2(position.x, position.z);
+							float pointWidth = useWidthChannel ? math.max(0.01f, SplineWidthUtility.Evaluate(spline, t, width)) : width;
+							deltas[i] = pointWidth * 0.5f;
 							if (!hasPlane)
 							{
 								planeY = position.y;
@@ -55,17 +61,16 @@ namespace PCG.Polygons.City
 							}
 						}
 						(spline.Closed ? closedPaths : openPaths).Add(path);
+						(spline.Closed ? closedDeltas : openDeltas).Add(deltas);
 					}
 				}
 			}
 
-			var regions = PolygonClipper.InflatePolylines(
-				openPaths,
-				closedPaths,
-				width * 0.5f,
-				ToJoinType(Data.Join),
-				ToEndType(Data.Cap),
-				2f);
+			var join = ToJoinType(Data.Join);
+			var cap = ToEndType(Data.Cap);
+			var regions = useWidthChannel
+				? PolygonClipper.InflatePolylines(openPaths, openDeltas, closedPaths, closedDeltas, join, cap, 2f)
+				: PolygonClipper.InflatePolylines(openPaths, closedPaths, width * 0.5f, join, cap, 2f);
 			Result.Value = new RegionSet
 			{
 				PlaneY = planeY,

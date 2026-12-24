@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.Points;
 using UnityEngine.Splines;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.SelectPoints
 {
+	[Serializable]
 	[PcgNodeInfo("Selects points that fall inside closed splines.",
 		DisplayName = "Points By Spline",
 		Category = "Select Points/Spline",

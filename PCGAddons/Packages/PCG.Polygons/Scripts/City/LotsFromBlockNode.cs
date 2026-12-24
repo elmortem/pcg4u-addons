@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Slices city blocks into lots along their long edge.",
 		DisplayName = "Lots From Block",
 		Category = "Polygons/City",

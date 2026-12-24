@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using UnityEngine;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Assigns road width to block edges by their cut depth class.",
 		DisplayName = "Assign Road Class By Depth",
 		Category = "Polygons/City",

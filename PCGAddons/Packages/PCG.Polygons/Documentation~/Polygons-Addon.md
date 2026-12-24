@@ -17,6 +17,7 @@ City pipeline: Spline To Region -> Subdivide Region (blocks, cut edges tagged wi
 * [[Lots From Block Node|PCG.Polygons/City/Lots-From-Block-Node]]
 * [[Polygon Boolean Node|PCG.Polygons/City/Polygon-Boolean-Node]]
 * [[Region To Points Node|PCG.Polygons/City/Region-To-Points-Node]]
+* [[Spline Corridor Region Node|PCG.Polygons/City/Spline-Corridor-Region-Node]]
 * [[Region To Terrain Node|PCG.Polygons/City/Region-To-Terrain-Node]]
 
 ### Select Points

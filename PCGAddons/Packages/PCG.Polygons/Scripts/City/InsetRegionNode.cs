@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Insets or outsets each region by a delta.",
 		DisplayName = "Inset Region",
 		Category = "Polygons/City",

@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Finds splines in the scene by name or tag.",
 		DisplayName = "Find Splines",
 		Category = "Splines",

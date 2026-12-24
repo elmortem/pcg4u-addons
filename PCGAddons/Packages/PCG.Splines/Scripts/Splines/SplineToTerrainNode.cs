@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine;
@@ -6,6 +7,7 @@ using UnityEngine.Splines;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Projects spline knots onto a terrain surface.",
 		DisplayName = "Spline To Terrain",
 		Category = "Splines",

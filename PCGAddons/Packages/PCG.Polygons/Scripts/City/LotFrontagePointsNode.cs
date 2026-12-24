@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Points;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Places one point per lot on its street-facing edge with a setback.",
 		DisplayName = "Lot Frontage Points",
 		Category = "Polygons/City",

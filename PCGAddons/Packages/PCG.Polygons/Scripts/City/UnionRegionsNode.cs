@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Unions multiple region streams into a single non-overlapping region set.",
 		DisplayName = "Union Regions",
 		Category = "Polygons/City",

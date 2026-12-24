@@ -63,6 +63,23 @@ namespace PCG.Polygons
 			return ToPolygons(solution);
 		}
 
+		public static List<Polygon2D> InflatePolylines(IList<float2[]> openPaths, IList<float[]> openDeltas, IList<float2[]> closedPaths, IList<float[]> closedDeltas, JoinType joinType, EndType endType, float miterLimit)
+		{
+			var co = new ClipperOffset(miterLimit);
+			for (int i = 0; i < openPaths.Count; i++)
+			{
+				co.AddPath(ToPath(openPaths[i], openDeltas[i]), joinType, endType);
+			}
+			for (int i = 0; i < closedPaths.Count; i++)
+			{
+				co.AddPath(ToPath(closedPaths[i], closedDeltas[i]), joinType, EndType.Joined);
+			}
+
+			var solution = new Paths64();
+			co.Execute((path, normals, current, previous) => path[current].Z, solution);
+			return ToPolygons(solution);
+		}
+
 		public static int RemoveSmallHoles(IList<Polygon2D> polygons, float minimumArea)
 		{
 			if (polygons == null || minimumArea <= 0f)
@@ -163,6 +180,17 @@ namespace PCG.Polygons
 			for (int i = 0; i < ring.Length; i++)
 			{
 				path.Add(new Point64((long)(ring[i].x * Scale), (long)(ring[i].y * Scale)));
+			}
+
+			return path;
+		}
+
+		private static Path64 ToPath(float2[] line, float[] deltas)
+		{
+			var path = new Path64(line.Length);
+			for (int i = 0; i < line.Length; i++)
+			{
+				path.Add(new Point64((long)(line[i].x * Scale), (long)(line[i].y * Scale), (long)(deltas[i] * Scale)));
 			}
 
 			return path;

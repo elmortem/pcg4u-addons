@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -7,6 +8,7 @@ using PCG.Splines;
 
 namespace PCG.TransformPoints
 {
+	[Serializable]
 	[PcgNodeInfo("Changes point density by distance to the nearest spline.",
 		DisplayName = "Density By Distance To Splines",
 		Category = "Transform Points/Spline",

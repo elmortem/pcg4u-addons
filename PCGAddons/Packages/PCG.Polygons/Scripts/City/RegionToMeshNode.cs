@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using PCG.Instances;
@@ -5,6 +6,7 @@ using UnityEngine;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Builds a crack-free mesh draped over the terrain from regions.",
 		DisplayName = "Region To Mesh",
 		Category = "Polygons/City",

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine.Splines;
@@ -5,6 +6,7 @@ using PCG.Splines;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Builds road strips from block edges that carry a width.",
 		DisplayName = "Blocks To Roads",
 		Category = "Polygons/City",

@@ -4,7 +4,13 @@
 	"references": [
 		"UnityEngine.TestRunner",
 		"UnityEditor.TestRunner",
+		"PCG",
+		"PCG.Editors",
+		"PCG.Splines",
 		"PCG.Polygons",
+		"PCG.Polygons.Editor",
+		"UniTask",
+		"Unity.Splines",
 		"Unity.Mathematics"
 	],
 	"includePlatforms": [

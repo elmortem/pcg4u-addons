@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
 
 namespace PCG.Mazes
 {
+	[Serializable]
 	[PcgNodeInfo("Subtracts one graph's edges from another.",
 		DisplayName = "Graph Minus Graph",
 		Category = "Mazes",

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using PCG.Instances;
@@ -5,6 +6,7 @@ using UnityEngine;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Extrudes polygon regions into top and side meshes.",
 		DisplayName = "Region Extrude",
 		Category = "Polygons/City",

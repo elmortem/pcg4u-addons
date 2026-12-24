@@ -1,9 +1,11 @@
+using System;
 using PCG.GraphModel;
 using PCG.Points;
 using PCG.Polygons;
 
 namespace PCG.SelectPoints
 {
+	[Serializable]
 	[PcgNodeInfo("Selects points close to regions within a radius.",
 		DisplayName = "Points Near Regions",
 		Category = "Select Points/Region",

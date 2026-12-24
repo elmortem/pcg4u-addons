@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
 
 namespace PCG.Polygons.Convert
 {
+	[Serializable]
 	[PcgNodeInfo("Extracts bounded faces of a planar graph as polygon regions.",
 		DisplayName = "Graph To Regions",
 		Category = "Polygons/Convert",

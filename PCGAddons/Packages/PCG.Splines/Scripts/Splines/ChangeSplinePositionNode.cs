@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -5,6 +6,7 @@ using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Randomly offsets each spline knot within a range.",
 		DisplayName = "Change Spline Position",
 		Category = "Splines",

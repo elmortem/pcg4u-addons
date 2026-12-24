@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Points;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Generates points inside regions with optional road orientation.",
 		DisplayName = "Region To Points",
 		Category = "Polygons/City",

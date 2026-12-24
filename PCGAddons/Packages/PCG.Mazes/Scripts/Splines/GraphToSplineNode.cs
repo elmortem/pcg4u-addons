@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.Mazes.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Converts graph edges into bezier splines.",
 		DisplayName = "Graph To Spline",
 		Category = "Mazes",

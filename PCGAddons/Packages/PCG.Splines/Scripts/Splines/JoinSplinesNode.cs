@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Joins open splines whose ends are close together.",
 		DisplayName = "Join Splines",
 		Category = "Splines",

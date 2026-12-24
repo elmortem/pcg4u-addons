@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine.Splines;
@@ -5,6 +6,7 @@ using PCG.Splines;
 
 namespace PCG.Polygons
 {
+	[Serializable]
 	[PcgNodeInfo("Converts closed splines into polygon regions.",
 		DisplayName = "Spline To Region",
 		Category = "Polygons",

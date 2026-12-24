@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
@@ -5,6 +6,7 @@ using PCG.Points;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Builds a spline that passes through a point cloud.",
 		DisplayName = "Spline From Points",
 		Category = "Splines",

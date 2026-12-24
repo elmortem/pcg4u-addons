@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
 
 namespace PCG.Polygons.Convert
 {
+	[Serializable]
 	[PcgNodeInfo("Converts region boundaries into a planar graph.",
 		DisplayName = "Regions To Graph",
 		Category = "Polygons/Convert",

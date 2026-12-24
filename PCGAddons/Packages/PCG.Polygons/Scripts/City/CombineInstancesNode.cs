@@ -5,6 +5,7 @@ using PCG.Instances;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Combines multiple instance streams into one output.",
 		DisplayName = "Combine Instances",
 		Category = "Instances",

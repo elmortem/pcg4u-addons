@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using UnityEngine.Splines;
@@ -5,6 +6,7 @@ using PCG.Splines;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Builds a unified polygon corridor around open and closed splines.",
 		DisplayName = "Spline Corridor Region",
 		Category = "Polygons/City",
@@ -16,8 +18,12 @@ namespace PCG.Polygons.City
 		public PcgSplineSet Splines = new();
 
 		[Input]
-		[PcgMemberInfo("Full corridor width in world units.", Tags = new[] { "width", "road" })]
+		[PcgMemberInfo("Full corridor width in world units when the spline has no width channel.", Tags = new[] { "width", "road" })]
 		public float Width = 6f;
+
+		[Input]
+		[PcgMemberInfo("Use the pcg.width channel where available.", Tags = new[] { "width", "road" })]
+		public bool UseWidthChannel;
 
 		[Input]
 		[PcgMemberInfo("Maximum distance between contour samples.", Tags = new[] { "step", "resolution" })]

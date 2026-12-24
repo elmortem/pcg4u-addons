@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Points;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Moves projected points vertically so instance roots sit on a raised generated surface.",
 		DisplayName = "Surface Lift Points",
 		Category = "Polygons/City",

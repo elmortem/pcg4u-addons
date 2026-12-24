@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG;
@@ -5,6 +6,7 @@ using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Editable spline authored directly in the graph.",
 		DisplayName = "Spline",
 		Category = "Splines",

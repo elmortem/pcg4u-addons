@@ -249,12 +249,12 @@ namespace PCG.Terrain
 					{
 						ranges.Add((brushes.Count, spline.Closed));
 					}
+					var times = channel ? NormalizedTimes(spline, positions, segments) : null;
 					float r = Width(0);
 					for (int i = 1; i < positions.Length; i++)
 					{
 						int sample = i % segments;
-						float t = i / segments + sample / (segments - 1f);
-						float next = Width(t);
+						float next = Width(i);
 						if (sample > 0)
 						{
 							brushes.Add(new TerrainBrush(positions[i - 1], positions[i], r, next));
@@ -266,14 +266,13 @@ namespace PCG.Terrain
 						}
 					}
 
-					float Width(float knot)
+					float Width(int index)
 					{
 						if (!channel)
 						{
 							return width * 0.5f;
 						}
-						float t = SplineUtility.ConvertIndexUnit(spline, knot, PathIndexUnit.Knot, PathIndexUnit.Normalized);
-						return SplineWidthUtility.Evaluate(spline, t, width) * 0.5f;
+						return SplineWidthUtility.Evaluate(spline, times[index], width) * 0.5f;
 					}
 				}
 			}
@@ -292,6 +291,34 @@ namespace PCG.Terrain
 				}, ct);
 			}
 			return brushes;
+		}
+
+		private static float[] NormalizedTimes(Spline spline, Vector3[] positions, int segments)
+		{
+			var times = new float[positions.Length];
+			float length = spline.GetLength();
+			if (length <= 0)
+			{
+				return times;
+			}
+			float start = 0;
+			for (int first = 0; first < positions.Length; first += segments)
+			{
+				float chord = 0;
+				for (int i = first + 1; i < first + segments; i++)
+				{
+					chord += Vector3.Distance(positions[i - 1], positions[i]);
+					times[i] = chord;
+				}
+				float curve = spline.GetCurveLength(first / segments);
+				float scale = chord > 0 ? curve / chord : 0;
+				for (int i = first; i < first + segments; i++)
+				{
+					times[i] = Mathf.Clamp01((start + times[i] * scale) / length);
+				}
+				start += curve;
+			}
+			return times;
 		}
 
 		public override void DrawPreview(Transform transform)

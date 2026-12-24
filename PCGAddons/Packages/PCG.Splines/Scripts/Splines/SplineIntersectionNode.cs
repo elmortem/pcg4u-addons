@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.Points;
 using UnityEngine.Splines;
@@ -5,6 +6,7 @@ using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Finds junctions of a spline network in the XZ plane.",
 		DisplayName = "Spline Intersection",
 		Category = "Splines",

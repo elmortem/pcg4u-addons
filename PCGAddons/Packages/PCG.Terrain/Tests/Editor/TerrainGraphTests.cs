@@ -108,6 +108,54 @@ namespace PCG.Terrain.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator SplineWidthFollowsDistanceOnUnevenCurves()
+		{
+			return UniTask.ToCoroutine(async () =>
+			{
+				var graph = new PcgExecGraph();
+				graph.Bind(new PcgGraphData(), "terrain-spline-distance");
+				var terrain = new TerrainData { heightmapResolution = 65, alphamapResolution = 64, size = new Vector3(64, 100, 64) };
+				try
+				{
+					var spline = new Spline();
+					spline.Add(new BezierKnot(new float3(2, 25, 30), float3.zero, new float3(1, 0, 0)), TangentMode.Broken);
+					spline.Add(new BezierKnot(new float3(62, 25, 30), new float3(-40, 0, 0), float3.zero), TangentMode.Broken);
+					SplineWidthUtility.SetSamples(spline, new[] { 0f, 1f }, new[] { 4f, 20f });
+					var path = (SplineNode)graph.AddNode(typeof(SplineNode), Vector2.zero);
+					path.Splines.Add(spline);
+					var road = (FlattenAlongSplineNode)graph.AddNode(typeof(FlattenAlongSplineNode), Vector2.zero);
+					road.Terrain = terrain;
+					road.Falloff = 0;
+					var reader = (TerrainStackSourceNode)graph.AddNode(typeof(TerrainStackSourceNode), Vector2.zero);
+					reader.Terrain = terrain;
+					var pathExec = graph.GetExecutor(path);
+					var roadExec = graph.GetExecutor(road);
+					var source = (TerrainStackSourceNodeExecutor)graph.GetExecutor(reader);
+					Assert.IsTrue(graph.Connect(pathExec.GetOutputPort("Results"), roadExec.GetInputPort("Splines")));
+					Assert.IsTrue(graph.Connect(roadExec.GetOutputPort("Layer"), source.GetInputPort("Layers")));
+					foreach (var node in graph.Data.Nodes)
+					{
+						await graph.GetExecutor(node).ComputeAsync(CancellationToken.None);
+					}
+					var heights = source.Surface.Value.GetHeights(0, 0, 65, 65);
+					foreach (var (x, inside, outside) in new[] { (17, 33, 35), (32, 35, 37), (47, 37, 39) })
+					{
+						Assert.AreEqual(0.25f, heights[inside, x], 1e-4f, $"inside at {x}");
+						Assert.AreEqual(0, heights[outside, x], $"outside at {x}");
+					}
+				}
+				finally
+				{
+					foreach (var executor in graph.Executors)
+					{
+						executor.ReleaseOutputs();
+					}
+					Object.DestroyImmediate(terrain);
+				}
+			});
+		}
+
+		[UnityTest]
 		public IEnumerator SplineWidthFeedsARealTerrainPort()
 		{
 			return UniTask.ToCoroutine(async () =>

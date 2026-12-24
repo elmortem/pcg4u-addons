@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.CreatePoints
 {
+	[Serializable]
 	[PcgNodeInfo("Creates points along splines offset to the side.",
 		DisplayName = "Points Offset Splines",
 		Category = "Create Points/Spline",

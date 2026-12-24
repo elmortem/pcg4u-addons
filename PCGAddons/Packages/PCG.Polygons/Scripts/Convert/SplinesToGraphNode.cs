@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.Polygons.Convert
 {
+	[Serializable]
 	[PcgNodeInfo("Converts spline paths into a planar graph.",
 		DisplayName = "Splines To Graph",
 		Category = "Polygons/Convert",

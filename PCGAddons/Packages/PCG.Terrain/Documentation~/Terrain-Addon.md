@@ -1,6 +1,6 @@
 # PCG Terrain
 
-Install PCG Splines 0.2.1 with PCG Terrain 0.3.0.
+Install PCG Splines 0.2.2 with PCG Terrain 0.3.1.
 
 Use these nodes to preview a changed surface in a graph. The source terrain stays unchanged. The temporary Surface contains height, terrain paint and holes. Keep the graph as the source of the procedural result. The editor releases Surface when it releases the output.
 
@@ -9,7 +9,7 @@ Use these nodes to preview a changed surface in a graph. The source terrain stay
 1. Create a Spline node. Draw the road center in world space. Set the elevation of each knot.
 2. Add Flatten Along Spline and Splat By Spline. Connect Spline Results to Splines on both nodes.
 3. Set Terrain on both nodes to the same TerrainData. Set Offset to the world position of the terrain.
-4. Set Width on both nodes. The width is the full width in meters. Enable Use Width Channel to use `pcg.width` where available.
+4. Set Width on both nodes. The width is the full width in meters. Enable Use Width Channel to use `pcg.width` where available. The nodes read the channel by distance along the spline.
 5. Set Falloff to the width of the shoulder outside the road. Set the Profile curve on Flatten Along Spline. At X = 0 the curve gives the vertical offset at the road center. X = −1 is the right edge. X = 1 is the left edge.
 6. Select a saved Terrain Layer in Paint on Splat By Spline. Set the paint stage to 1. Keep the height stage at 0.
 7. Add Terrain Stack Source. Set Terrain and Terrain Offset to the same terrain and world origin. Connect both Layer outputs to Layers.

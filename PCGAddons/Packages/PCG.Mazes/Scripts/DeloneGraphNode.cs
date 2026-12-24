@@ -1,9 +1,11 @@
+using System;
 using PCG.GraphModel;
 using PCG.Mazes.Graphs;
 using PCG.Points;
 
 namespace PCG.Mazes
 {
+	[Serializable]
 	[PcgNodeInfo("Builds a Delaunay triangulation graph from points.",
 		DisplayName = "Delone Graph",
 		Category = "Mazes",

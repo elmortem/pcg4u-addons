@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Performs a boolean operation between two region sets.",
 		DisplayName = "Polygon Boolean",
 		Category = "Polygons/City",

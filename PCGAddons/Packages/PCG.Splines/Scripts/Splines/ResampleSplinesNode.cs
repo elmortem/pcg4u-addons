@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Resamples splines with a fixed spacing between knots.",
 		DisplayName = "Resample Splines",
 		Category = "Splines",

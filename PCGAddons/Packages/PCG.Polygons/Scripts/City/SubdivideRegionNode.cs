@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Recursively splits regions into city blocks.",
 		DisplayName = "Subdivide Region",
 		Category = "Polygons/City",

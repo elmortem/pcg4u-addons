@@ -1,8 +1,10 @@
+using System;
 using PCG.GraphModel;
 using PCG.Points;
 
 namespace PCG.TransformPoints
 {
+	[Serializable]
 	[PcgNodeInfo("Filters unsuitable slopes, reduces terrain-driven point tilt, and sinks corrected roots into the surface.",
 		DisplayName = "Stabilize Terrain Points",
 		Category = "Transform Points/Terrain",

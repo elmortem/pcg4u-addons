@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.Points;
@@ -6,6 +7,7 @@ using PCG.Splines;
 
 namespace PCG.SelectPoints
 {
+	[Serializable]
 	[PcgNodeInfo("Selects points close to splines within a distance.",
 		DisplayName = "Points Near Splines",
 		Category = "Select Points/Spline",

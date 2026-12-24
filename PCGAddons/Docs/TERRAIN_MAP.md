@@ -1,10 +1,10 @@
 # PCG.Terrain — слои высот, покраски и дыр
 
-Пакет `Packages/PCG.Terrain` 0.3.0 использует PCG4U и PCG.Splines 0.2.1. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
+Пакет `Packages/PCG.Terrain` 0.3.1 использует PCG4U и PCG.Splines 0.2.2. Ноды находятся в категории Terrain. В графе храните параметры нод и ссылки на исходную поверхность и материалы. Выходы вычисляются в редакторе.
 
 ## Перенос высот из Geometry
 
-Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.3 зависит от Geometry 0.2.1 и Terrain 0.3.0. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
+Опциональный пакет `com.elmortem.pcg.geometryterrain` 0.1.4 зависит от Geometry 0.2.2 и Terrain 0.3.1. [Geometry Heights Layer](../Packages/PCG.GeometryTerrain/Documentation~/Geometry-Terrain-Addon.md) создаёт один обычный слой высот на тайл. `TerrainInput.Version`, `TerrainInput.Collect` и `PcgTerrainTile.IsCurrent` проверяют входы. Применение и Undo остаются в Terrain Tiles Output.
 
 `SurfaceSnapshot` в Geometry снимает вершины и индексы. `RegularHeightGrid` проверяет решётку и диагонали. Для треугольников используется `SurfaceHeightIndex.TryRange`. `GeometryHeightRaster` считает строки на мировой сетке `PcgTerrainGrid`, сохраняет абсолютный Y в метрах и маску покрытия. `GeometryHeightsLayerTests` сравнивает высоты и края четырёх тайлов, проверяет навес, поворот хоста, ограничение высоты, пустой слой и отмену.
 

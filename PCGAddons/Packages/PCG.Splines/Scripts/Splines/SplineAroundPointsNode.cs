@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PCG.Points;
 using UnityEngine;
@@ -6,6 +7,7 @@ using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Builds a closed spline around each point.",
 		DisplayName = "Spline Around Points",
 		Category = "Splines",

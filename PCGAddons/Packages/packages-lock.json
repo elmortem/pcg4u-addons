@@ -56,9 +56,9 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.unity.collections": "2.5.1",
-        "com.elmortem.pcg.polygons": "0.2.1",
-        "com.elmortem.pcg.splines": "0.2.1",
-        "com.elmortem.pcg.sweep": "0.2.1"
+        "com.elmortem.pcg.polygons": "0.2.2",
+        "com.elmortem.pcg.splines": "0.2.2",
+        "com.elmortem.pcg.sweep": "0.2.2"
       }
     },
     "com.elmortem.pcg.geometryterrain": {
@@ -66,8 +66,8 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.geometry": "0.2.1",
-        "com.elmortem.pcg.terrain": "0.3.0",
+        "com.elmortem.pcg.geometry": "0.2.2",
+        "com.elmortem.pcg.terrain": "0.3.1",
         "com.unity.mathematics": "1.2.6",
         "com.unity.modules.terrain": "1.0.0"
       }
@@ -77,11 +77,11 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.geometry": "0.2.1",
-        "com.elmortem.pcg.polygons": "0.2.1",
+        "com.elmortem.pcg.geometry": "0.2.2",
+        "com.elmortem.pcg.polygons": "0.2.2",
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.2.1"
+        "com.elmortem.pcg.splines": "0.2.2"
       }
     },
     "com.elmortem.pcg.mazes": {
@@ -92,7 +92,7 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.elmortem.delone": "0.0.1",
-        "com.elmortem.pcg.splines": "0.2.1"
+        "com.elmortem.pcg.splines": "0.2.2"
       }
     },
     "com.elmortem.pcg.mcp": {
@@ -119,8 +119,8 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.2.1",
-        "com.elmortem.pcg.mazes": "0.2.1"
+        "com.elmortem.pcg.splines": "0.2.2",
+        "com.elmortem.pcg.mazes": "0.2.2"
       }
     },
     "com.elmortem.pcg.splines": {
@@ -140,7 +140,7 @@
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
         "com.unity.2d.spriteshape": "9.1.0",
-        "com.elmortem.pcg.splines": "0.2.1"
+        "com.elmortem.pcg.splines": "0.2.2"
       }
     },
     "com.elmortem.pcg.sweep": {
@@ -150,8 +150,8 @@
       "dependencies": {
         "com.unity.mathematics": "1.2.6",
         "com.unity.splines": "2.8.2",
-        "com.elmortem.pcg.splines": "0.2.1",
-        "com.elmortem.pcg.polygons": "0.2.1"
+        "com.elmortem.pcg.splines": "0.2.2",
+        "com.elmortem.pcg.polygons": "0.2.2"
       }
     },
     "com.elmortem.pcg.terrain": {
@@ -159,7 +159,7 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.elmortem.pcg.splines": "0.2.1",
+        "com.elmortem.pcg.splines": "0.2.2",
         "com.unity.splines": "2.8.2",
         "com.unity.mathematics": "1.2.6",
         "com.unity.burst": "1.8.21",

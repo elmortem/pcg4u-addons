@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Splines;
 using PCG.GraphModel;
 
 namespace PCG.Splines
 {
+	[Serializable]
 	[PcgNodeInfo("Smooths splines with Laplacian relaxation.",
 		DisplayName = "Smooth Splines",
 		Category = "Splines",

@@ -1,7 +1,9 @@
+using System;
 using PCG.GraphModel;
 
 namespace PCG.Polygons.City
 {
+	[Serializable]
 	[PcgNodeInfo("Rounds convex and concave corners of polygon regions.",
 		DisplayName = "Round Region",
 		Category = "Polygons/City",
