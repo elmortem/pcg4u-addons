@@ -1,5 +1,6 @@
 {
 	"name": "PCG.Terrain",
 	"rootNamespace": "PCG.Terrain",
-	"references": ["PCG", "PCG.Splines", "Unity.Mathematics"]
+	"references": ["PCG", "PCG.Splines", "Unity.Mathematics"],
+	"defineConstraints": ["UNITY_EDITOR"]
 }

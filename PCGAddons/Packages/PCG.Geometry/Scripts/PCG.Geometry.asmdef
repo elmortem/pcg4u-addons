@@ -1,5 +1,6 @@
 {
 	"name": "PCG.Geometry",
 	"rootNamespace": "PCG.Geometry",
-	"references": ["PCG", "PCG.Splines", "PCG.Sweep", "Unity.Mathematics", "UniTask"]
+	"references": ["PCG", "PCG.Splines", "PCG.Sweep", "Unity.Mathematics", "UniTask"],
+	"defineConstraints": ["UNITY_EDITOR"]
 }

@@ -1,5 +1,6 @@
 {
 	"name": "PCG.GeometryTerrain",
 	"rootNamespace": "PCG.GeometryTerrain",
-	"references": ["PCG", "PCG.Geometry", "PCG.Terrain"]
+	"references": ["PCG", "PCG.Geometry", "PCG.Terrain"],
+	"defineConstraints": ["UNITY_EDITOR"]
 }

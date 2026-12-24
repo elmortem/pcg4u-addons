@@ -2,7 +2,7 @@
   "displayName": "PCG Octree",
   "name": "com.elmortem.pcg.octree",
   "author": "Makar Osokin",
-  "version": "0.2.0",
+  "version": "0.2.1",
 	"pcgMinimumCore": "2.0.0",
   "unity": "2022.3",
   "description": "Octree addon for PCG.",

@@ -11,5 +11,5 @@
 	],
 	"includePlatforms": [],
 	"autoReferenced": true,
-	"defineConstraints": []
+	"defineConstraints": ["UNITY_EDITOR"]
 }
